@@ -2,6 +2,7 @@ import Peer, { type DataConnection } from 'peerjs';
 import {
   MAX_MULTIPLAYER_PLAYERS,
   buildCopsRobbersSpawns,
+  createEmptyScoreboard,
   type ChatNetMessage,
   type CombatHitEvent,
   type GadgetNetEvent,
@@ -12,6 +13,7 @@ import {
   type PlayerNetState,
   type RoomConfig,
   type RoomPlayerInfo,
+  type SessionScoreboard,
 } from './MultiplayerTypes';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -34,6 +36,7 @@ export interface MultiplayerCallbacks {
     config: RoomConfig;
     players: RoomPlayerInfo[];
     status: 'lobby' | 'playing';
+    scoreboard: SessionScoreboard;
   }) => void;
   onMatchStart: (config: RoomConfig, spawns: MatchSpawnAssignment[], localId: string) => void;
   onRemoteState: (state: PlayerNetState) => void;
@@ -56,6 +59,7 @@ export class MultiplayerClient {
   private roomStatus: 'lobby' | 'playing' = 'lobby';
   private config: RoomConfig = { durationSec: 120, lighting: 'day' };
   private players: RoomPlayerInfo[] = [];
+  private scoreboard: SessionScoreboard = createEmptyScoreboard();
   private lastChatSentAt = 0;
 
   private readonly callbacks: MultiplayerCallbacks;
@@ -86,6 +90,10 @@ export class MultiplayerClient {
 
   getConfig(): RoomConfig {
     return this.config;
+  }
+
+  getScoreboard(): SessionScoreboard {
+    return this.scoreboard;
   }
 
   createRoom(profile: {
@@ -326,11 +334,41 @@ export class MultiplayerClient {
     }
   }
 
-  broadcastMatchEnd(result: MatchEndPayload): void {
+  broadcastMatchEnd(result: Omit<MatchEndPayload, 'scoreboard'>): void {
     if (!this.isHostFlag) return;
     this.roomStatus = 'lobby';
-    this.broadcastFromHost({ type: 'match_end', result });
-    this.callbacks.onMatchEnd(result);
+    this.scoreboard.roundsPlayed += 1;
+    if (result.winner === 'cops') this.scoreboard.copsWins += 1;
+    else this.scoreboard.robbersWins += 1;
+
+    const payload: MatchEndPayload = {
+      ...result,
+      scoreboard: {
+        ...this.scoreboard,
+        takedowns: { ...this.scoreboard.takedowns },
+      },
+    };
+    this.broadcastFromHost({ type: 'match_end', result: payload });
+    this.broadcastLobbyState();
+    this.callbacks.onMatchEnd(payload);
+  }
+
+  sendTakedownEvent(killerId: string, killerName: string): void {
+    if (!this.isConnected()) return;
+    if (this.isHostFlag) {
+      this.recordHostTakedown(killerId, killerName);
+    } else {
+      this.sendToHost({ type: 'takedown_event', killerId, killerName });
+    }
+  }
+
+  private recordHostTakedown(killerId: string, killerName: string): void {
+    if (!killerId) return;
+    const prev = this.scoreboard.takedowns[killerId];
+    this.scoreboard.takedowns[killerId] = {
+      name: killerName.slice(0, 12) || prev?.name || 'PLAYER',
+      count: (prev?.count ?? 0) + 1,
+    };
   }
 
   returnToLobby(swapRoles = false): void {
@@ -378,6 +416,7 @@ export class MultiplayerClient {
     this.isHostFlag = false;
     this.roomStatus = 'lobby';
     this.players = [];
+    this.scoreboard = createEmptyScoreboard();
   }
 
   private sendToHost(msg: NetMessage): void {
@@ -403,6 +442,7 @@ export class MultiplayerClient {
       config: this.config,
       players: this.players,
       status: this.roomStatus,
+      scoreboard: this.scoreboard,
     });
   }
 
@@ -414,6 +454,7 @@ export class MultiplayerClient {
       config: this.config,
       players: this.players,
       status: this.roomStatus,
+      scoreboard: this.scoreboard,
     });
   }
 
@@ -466,6 +507,9 @@ export class MultiplayerClient {
       };
       this.callbacks.onChatMessage(safeChat);
       this.broadcastFromHost({ type: 'chat', msg: safeChat });
+    } else if (msg.type === 'takedown_event') {
+      const killer = this.players.find((pl) => pl.id === msg.killerId);
+      this.recordHostTakedown(msg.killerId, killer?.name ?? msg.killerName ?? 'PLAYER');
     } else if (msg.type === 'player_state') {
       this.callbacks.onRemoteState(msg.state);
       this.broadcastFromHost(msg, conn.peer);
@@ -485,6 +529,7 @@ export class MultiplayerClient {
       this.config = msg.config;
       this.players = msg.players;
       this.roomStatus = msg.status;
+      if (msg.scoreboard) this.scoreboard = msg.scoreboard;
       this.emitLobbyUpdate();
     } else if (msg.type === 'match_start') {
       this.roomStatus = 'playing';
@@ -501,6 +546,7 @@ export class MultiplayerClient {
       }
     } else if (msg.type === 'match_end') {
       this.roomStatus = 'lobby';
+      if (msg.result.scoreboard) this.scoreboard = msg.result.scoreboard;
       this.callbacks.onMatchEnd(msg.result);
     } else if (msg.type === 'return_lobby') {
       this.roomStatus = 'lobby';

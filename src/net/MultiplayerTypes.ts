@@ -77,10 +77,22 @@ export interface GadgetNetEvent {
   yaw: number;
 }
 
+export interface SessionScoreboard {
+  copsWins: number;
+  robbersWins: number;
+  roundsPlayed: number;
+  takedowns: Record<string, { name: string; count: number }>;
+}
+
+export function createEmptyScoreboard(): SessionScoreboard {
+  return { copsWins: 0, robbersWins: 0, roundsPlayed: 0, takedowns: {} };
+}
+
 export interface MatchEndPayload {
   winner: 'cops' | 'robbers';
   reason: string;
   durationSec: number;
+  scoreboard: SessionScoreboard;
 }
 
 export type NetMessage =
@@ -103,6 +115,7 @@ export type NetMessage =
       config: RoomConfig;
       players: RoomPlayerInfo[];
       status: 'lobby' | 'playing';
+      scoreboard: SessionScoreboard;
     }
   | {
       type: 'match_start';
@@ -136,6 +149,11 @@ export type NetMessage =
   | {
       type: 'chat';
       msg: ChatNetMessage;
+    }
+  | {
+      type: 'takedown_event';
+      killerId: string;
+      killerName: string;
     };
 
 export const MAX_MULTIPLAYER_PLAYERS = 6;

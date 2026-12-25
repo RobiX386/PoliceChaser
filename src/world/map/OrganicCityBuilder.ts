@@ -27,6 +27,8 @@ export interface OccluderBuilding {
   maxZ: number;
   materials: THREE.MeshStandardMaterial[];
   opacity: number;
+  isCanopy?: boolean;
+  meshes?: THREE.Mesh[];
 }
 
 export interface DistrictBuildContext {

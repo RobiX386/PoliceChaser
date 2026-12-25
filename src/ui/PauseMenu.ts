@@ -1,6 +1,7 @@
 export interface PauseMenuCallbacks {
   getContext: () => { mode: 'pursuit' | 'freeroam' | 'multiplayer'; subtitle: string };
   onResume: () => void;
+  onUnstuck: () => void;
   onRestart: () => void;
   onOpenGarage: () => void;
   onOpenMissions: () => void;
@@ -32,6 +33,7 @@ export class PauseMenu {
 
   private render(): void {
     const ctx = this.callbacks.getContext();
+    const isMp = ctx.mode === 'multiplayer';
     const showRestart = ctx.mode === 'pursuit';
 
     this.container.innerHTML = `
@@ -43,9 +45,11 @@ export class PauseMenu {
 
         <nav class="pause-nav">
           <button type="button" class="pause-btn pause-btn-primary" id="pause-resume">RESUME</button>
+          <button type="button" class="pause-btn" id="pause-unstuck">UNSTUCK (ROAD)</button>
           ${showRestart ? `<button type="button" class="pause-btn" id="pause-restart">RESTART</button>` : ''}
-          <button type="button" class="pause-btn" id="pause-garage">GARAGE</button>
-          <button type="button" class="pause-btn" id="pause-missions">MISSIONS</button>
+          ${isMp ? `<button type="button" class="pause-btn" id="pause-restart">ROOM LOBBY</button>` : ''}
+          ${!isMp ? `<button type="button" class="pause-btn" id="pause-garage">GARAGE</button>` : ''}
+          ${!isMp ? `<button type="button" class="pause-btn" id="pause-missions">MISSIONS</button>` : ''}
           <button type="button" class="pause-btn" id="pause-settings">SETTINGS</button>
           <button type="button" class="pause-btn pause-btn-quit" id="pause-mainmenu">MAIN MENU</button>
         </nav>
@@ -55,6 +59,10 @@ export class PauseMenu {
     this.container.querySelector('#pause-resume')?.addEventListener('click', () => {
       this.setVisible(false);
       this.callbacks.onResume();
+    });
+    this.container.querySelector('#pause-unstuck')?.addEventListener('click', () => {
+      this.setVisible(false);
+      this.callbacks.onUnstuck();
     });
     this.container.querySelector('#pause-restart')?.addEventListener('click', () => {
       this.setVisible(false);

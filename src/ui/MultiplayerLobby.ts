@@ -1,10 +1,12 @@
 import type { LightingPreset } from '../core/EventBus';
 import {
   MAX_MULTIPLAYER_PLAYERS,
+  createEmptyScoreboard,
   type ChatNetMessage,
   type LobbyRoleChoice,
   type RoomConfig,
   type RoomPlayerInfo,
+  type SessionScoreboard,
 } from '../net/MultiplayerTypes';
 
 const NAME_STORAGE_KEY = 'police_chaser_mp_name_v1';
@@ -80,6 +82,7 @@ export class MultiplayerLobby {
   private localId = '';
   private config: RoomConfig = { durationSec: 120, lighting: 'day' };
   private players: RoomPlayerInfo[] = [];
+  private scoreboard: SessionScoreboard = createEmptyScoreboard();
   private chatMessages: ChatNetMessage[] = [];
   private chatDraft = '';
 
@@ -126,12 +129,14 @@ export class MultiplayerLobby {
     localId: string;
     config: RoomConfig;
     players: RoomPlayerInfo[];
+    scoreboard?: SessionScoreboard;
   }): void {
     this.roomCode = state.roomCode;
     this.isHost = state.isHost;
     this.localId = state.localId;
     this.config = state.config;
     this.players = state.players;
+    if (state.scoreboard) this.scoreboard = state.scoreboard;
     if (this.visible) this.render();
   }
 
@@ -140,6 +145,7 @@ export class MultiplayerLobby {
     this.isHost = false;
     this.localId = '';
     this.players = [];
+    this.scoreboard = createEmptyScoreboard();
     this.chatMessages = [];
     this.chatDraft = '';
     this.copiedHint = false;
@@ -194,6 +200,24 @@ export class MultiplayerLobby {
     const readyCount = this.players.filter((p) => p.ready).length;
     const allReady = this.players.length > 0 && readyCount === this.players.length;
 
+    const tdList = Object.values(this.scoreboard.takedowns).sort((a, b) => b.count - a.count);
+    const topTd = tdList[0];
+    const scoreHtml =
+      this.scoreboard.roundsPlayed > 0
+        ? `
+          <div class="mp-scoreboard-strip">
+            <span class="mp-sc-cops">COPS ${this.scoreboard.copsWins}</span>
+            <span class="mp-sc-sep">—</span>
+            <span class="mp-sc-robbers">${this.scoreboard.robbersWins} ROBBERS</span>
+            ${
+              topTd
+                ? `<span class="mp-sc-mvp">MVP: ${escapeHtml(topTd.name)} (${topTd.count} TD)</span>`
+                : ''
+            }
+          </div>
+        `
+        : '';
+
     const statusHtml = this.statusMsg
       ? `<div class="mp-status ${this.statusError ? 'mp-status-err' : ''}">${escapeHtml(this.statusMsg)}</div>`
       : '';
@@ -245,6 +269,7 @@ export class MultiplayerLobby {
                 ${this.copiedHint ? '✓ LINK COPIED' : 'COPY INVITE LINK'}
               </button>
             </div>
+            ${scoreHtml}
 
             <div class="dock-section-label">PLAYERS (${this.players.length}/${MAX_MULTIPLAYER_PLAYERS}) · READY ${readyCount}/${this.players.length}</div>
             <div class="mp-player-list">

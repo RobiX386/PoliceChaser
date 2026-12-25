@@ -155,6 +155,10 @@ export class GameEngine {
   private mpRobberNextGadget: 'oil_slick' | 'smoke_screen' = 'oil_slick';
   private mpEmpStunTimer = 0;
   private mpSpikeStunTimer = 0;
+  private mpCountdownTimer = 0;
+  private mpCopHoldTimer = 0;
+  private mpLastCountdownNum = 0;
+  private unstuckCooldown = 0;
   private mpMatchActive = false;
 
   // Persisted graphics preferences (auto-tuned for Mobile vs Laptop!)
@@ -511,6 +515,10 @@ export class GameEngine {
       }),
       onResume: () => {
         this.audio.playUiClick();
+      },
+      onUnstuck: () => {
+        this.audio.playUiClick();
+        this.unstuckPlayerToNearestRoad();
       },
       onRestart: () => {
         this.audio.playUiClick();
@@ -1187,6 +1195,9 @@ export class GameEngine {
     this.mpRobberNextGadget = 'oil_slick';
     this.mpEmpStunTimer = 0;
     this.mpSpikeStunTimer = 0;
+    this.mpCountdownTimer = 3.0;
+    this.mpCopHoldTimer = 2.8;
+    this.mpLastCountdownNum = 4;
     this.oilSlipTimer = 0;
 
     // Clear single-player entities & hide NPC traffic for zero-desync 60 FPS on phones!
@@ -1269,11 +1280,65 @@ export class GameEngine {
 
     this.hud.showBanner(
       mySpawn.role === 'cop'
-        ? 'COPS VS ROBBERS · PRINDE INFRACTORII!'
-        : 'COPS VS ROBBERS · SCAPĂ DE POLIȚIE! [E] OIL/SMOKE',
+        ? 'GET READY! ROBBERS GET 3s HEAD START'
+        : 'GET READY! ESCAPE ON GO!',
       mySpawn.role === 'cop' ? 'info' : 'hit',
-      2.4,
+      1.6,
     );
+  }
+
+  private isInRiverWater(x: number, y: number, z: number): boolean {
+    // Elevated cars on bridges/highway are safely above water!
+    if (y > 1.45) return false;
+    // Also exempt cars driving over the two urban bridge decks
+    for (const br of this.blueprint.bridges) {
+      const bdx = br.end.x - br.start.x;
+      const bdz = br.end.z - br.start.z;
+      const bLenSq = bdx * bdx + bdz * bdz;
+      if (bLenSq < 1) continue;
+      const t = ((x - br.start.x) * bdx + (z - br.start.z) * bdz) / bLenSq;
+      if (t >= 0.04 && t <= 0.96) {
+        const perp = Math.hypot(x - (br.start.x + bdx * t), z - (br.start.z + bdz * t));
+        if (perp <= br.width * 0.5 + 1.0) return false;
+      }
+    }
+    const waterHalfW = this.blueprint.riverWidth * 0.5 - 0.8;
+    const pts = this.blueprint.riverPoints;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const lenSq = dx * dx + dz * dz;
+      if (lenSq < 1e-4) continue;
+      const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / lenSq));
+      const d = Math.hypot(x - (a.x + dx * t), z - (a.z + dz * t));
+      if (d < waterHalfW) return true;
+    }
+    return false;
+  }
+
+  private unstuckPlayerToNearestRoad(bypassCooldown = false, bannerText = 'REPOSITIONED TO NEAREST ROAD'): void {
+    if (!bypassCooldown && this.mode === 'multiplayer' && this.unstuckCooldown > 0) {
+      this.hud.showBanner(`UNSTUCK READY IN ${Math.ceil(this.unstuckCooldown)}s`, 'info', 1.1);
+      return;
+    }
+    const pPos = this.playerVehicle.getPosition();
+    const curY = Math.max(0, pPos.y - 0.7);
+    const node = this.blueprint.roadGraph.getNearestNode(pPos.x, pPos.z, curY);
+    if (!node) return;
+
+    let yaw = this.playerVehicle.getYaw();
+    const firstNeighborId = node.neighbors[0];
+    if (firstNeighborId) {
+      const nb = this.blueprint.roadGraph.nodes.get(firstNeighborId);
+      if (nb) yaw = Math.atan2(nb.x - node.x, nb.z - node.z);
+    }
+    const groundY = this.blueprint.getSurfaceHeightAt(node.x, node.z, node.y ?? 0);
+    this.playerVehicle.resetTransform(node.x, node.z, yaw, groundY);
+    this.camera.snapTo(node.x, node.z);
+    if (!bypassCooldown && this.mode === 'multiplayer') this.unstuckCooldown = 6.0;
+    this.hud.showBanner(bannerText, 'success', 1.25);
   }
 
   private openMultiplayerLobbyFromMatch(): void {
@@ -1433,6 +1498,7 @@ export class GameEngine {
 
     if (this.playerHp <= 0) {
       this.mpLocalAlive = false;
+      this.mpClient.sendTakedownEvent(hit.attackerId, hit.attackerName);
       this.vfx.spawnTakedownExplosion(pPos.x, Math.max(0, pPos.y - 0.6), pPos.z, this.currentVehicleConfig.colors.primary);
       this.audio.playTakedownExplosion();
       this.hud.showTakedownFlash(
@@ -1494,12 +1560,19 @@ export class GameEngine {
     }
 
     const title = result.winner === 'cops' ? 'COPS WIN!' : 'ROBBERS ESCAPE!';
+    const sb = result.scoreboard;
+    const topTd = sb
+      ? Object.values(sb.takedowns).sort((a, b) => b.count - a.count)[0]
+      : undefined;
+    const scorePart = sb
+      ? ` · SCOR: COPS ${sb.copsWins} — ${sb.robbersWins} ROBBERS${topTd ? ` (MVP: ${topTd.name} ${topTd.count} TD)` : ''}`
+      : '';
     const hostHint = this.mpClient.isHost()
       ? 'Apasă Swap Roles & Rematch pentru runda următoare!'
       : 'Așteaptă ca Host-ul să pornească revanșa în Lobby.';
     this.hud.showEndModal(
       title,
-      `${result.reason} (${result.durationSec.toFixed(1)}s) · ${hostHint}`,
+      `${result.reason} (${result.durationSec.toFixed(1)}s)${scorePart} · ${hostHint}`,
       weWon ? 3 : 1,
       false,
       {
@@ -1809,13 +1882,53 @@ export class GameEngine {
     if (this.mpRobberGadgetCooldown > 0) this.mpRobberGadgetCooldown = Math.max(0, this.mpRobberGadgetCooldown - dt);
     if (this.mpEmpStunTimer > 0) this.mpEmpStunTimer = Math.max(0, this.mpEmpStunTimer - dt);
     if (this.mpSpikeStunTimer > 0) this.mpSpikeStunTimer = Math.max(0, this.mpSpikeStunTimer - dt);
+    if (this.unstuckCooldown > 0) this.unstuckCooldown = Math.max(0, this.unstuckCooldown - dt);
     if (this.oilSlipTimer > 0) this.oilSlipTimer = Math.max(0, this.oilSlipTimer - dt);
+
+    // Multiplayer 3-2-1-GO! Start Grid Countdown + 3s Robber Head Start!
+    if (this.mode === 'multiplayer' && this.mpMatchActive && this.chaseState === 'active') {
+      if (this.mpCountdownTimer > 0) {
+        this.mpCountdownTimer = Math.max(0, this.mpCountdownTimer - dt);
+        const step = Math.ceil(this.mpCountdownTimer);
+        if (step > 0 && step < this.mpLastCountdownNum) {
+          this.mpLastCountdownNum = step;
+          this.audio.playUiClick();
+          this.hud.showBanner(`START IN ${step}...`, 'info', 0.95);
+        } else if (this.mpCountdownTimer === 0 && this.mpLastCountdownNum !== 0) {
+          this.mpLastCountdownNum = 0;
+          if (this.mpLocalRole === 'robber') {
+            this.audio.playRankUp();
+            this.hud.showBanner('GO! ESCAPE NOW!', 'success', 1.4);
+          } else {
+            this.audio.playRadioChirp();
+            this.hud.showBanner('ROBBERS HEAD START: 3s...', 'hit', 1.1);
+          }
+        }
+      } else if (this.mpCopHoldTimer > 0) {
+        const prevStep = Math.ceil(this.mpCopHoldTimer);
+        this.mpCopHoldTimer = Math.max(0, this.mpCopHoldTimer - dt);
+        const curStep = Math.ceil(this.mpCopHoldTimer);
+        if (this.mpLocalRole === 'cop') {
+          if (curStep > 0 && curStep < prevStep) {
+            this.audio.playUiClick();
+            this.hud.showBanner(`PURSUIT IN ${curStep}...`, 'hit', 0.95);
+          } else if (this.mpCopHoldTimer === 0) {
+            this.audio.playBoostBurst();
+            this.hud.showBanner('GO! CHASE THE ROBBERS!', 'success', 1.4);
+          }
+        }
+      }
+    }
+
+    const mpStartHold =
+      this.mode === 'multiplayer' &&
+      (this.mpCountdownTimer > 0 || (this.mpLocalRole === 'cop' && this.mpCopHoldTimer > 0));
 
     const canControl =
       this.chaseState === 'active' &&
       !this.pauseMenu.isVisible() &&
       !this.fullMap.isVisible() &&
-      (this.mode !== 'multiplayer' || (this.mpLocalAlive && this.mpEmpStunTimer <= 0));
+      (this.mode !== 'multiplayer' || (this.mpLocalAlive && this.mpEmpStunTimer <= 0 && !mpStartHold));
 
     const pInput = canControl
       ? this.input.getVehicleInput()
@@ -1883,6 +1996,13 @@ export class GameEngine {
 
     const pPos = this.playerVehicle.getPosition();
     const pVelPre = this.playerVehicle.getVelocity();
+
+    // Automatic Water Rescue safety net: if a car ever lands in the river canal, splash & place it cleanly back on the road!
+    if (this.isInRiverWater(pPos.x, pPos.y, pPos.z)) {
+      this.vfx.spawnSparks(pPos.x, 0.5, pPos.z, 20, 0x38bdf8);
+      this.audio.playImpact(0.45);
+      this.unstuckPlayerToNearestRoad(true, 'WATER RESCUE! BACK ON ROAD');
+    }
     const trafficObstacles = this.traffic.getPositions();
 
     // Identify Convoy Leader (armored van or heaviest alive target) & player's active primary target
@@ -2435,7 +2555,9 @@ export class GameEngine {
 
     // Mission timer, extraction checks, mid-chase radio comms & Multiplayer Host Referee
     if (this.chaseState === 'active') {
-      this.chaseElapsed += dt;
+      if (this.mode !== 'multiplayer' || this.mpCountdownTimer <= 0) {
+        this.chaseElapsed += dt;
+      }
       if (this.mode === 'multiplayer' && this.mpMatchActive && this.mpClient.isHost()) {
         const remotes = this.remotePlayers.getAll();
         let totalRobbers = this.mpLocalRole === 'robber' ? 1 : 0;

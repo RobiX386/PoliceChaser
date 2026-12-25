@@ -72,10 +72,10 @@ export interface TacticalMapMarkers {
 }
 
 export const STUNT_JUMPS: StuntJumpDef[] = [
-  { id: 'jump_mall', name: 'Midtown Mall Launch', x: 104, z: 147, yaw: Math.PI / 2, width: 5.2, length: 9.2, peakHeight: 2.0 },
-  { id: 'jump_port', name: 'Warehouse Express Jump', x: -148, z: 158, yaw: Math.PI / 2, width: 5.2, length: 9.2, peakHeight: 2.1 },
-  { id: 'jump_spine', name: 'Grand Central Ramp', x: -14, z: -10, yaw: 0, width: 5.4, length: 9.6, peakHeight: 2.1 },
-  { id: 'jump_east', name: 'Harborview Ramp', x: 188, z: 62, yaw: 0, width: 5.2, length: 9.2, peakHeight: 2.0 },
+  { id: 'jump_mall', name: 'Midtown Mall Launch', x: 104, z: 147, yaw: Math.PI / 2, width: 5.2, length: 12.0, peakHeight: 1.9 },
+  { id: 'jump_port', name: 'Warehouse Express Jump', x: -148, z: 158, yaw: Math.PI / 2, width: 5.2, length: 12.0, peakHeight: 2.0 },
+  { id: 'jump_spine', name: 'Grand Central Ramp', x: -14, z: -10, yaw: 0, width: 5.4, length: 12.4, peakHeight: 2.0 },
+  { id: 'jump_east', name: 'Harborview Ramp', x: 188, z: 62, yaw: 0, width: 5.2, length: 12.0, peakHeight: 1.9 },
 ];
 
 export const EXPLOSIVE_SPOTS: ExplosiveSpotDef[] = [
@@ -133,16 +133,16 @@ function createChevronRampTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function buildRampWedgeGeometry(width: number, length: number, peakHeight: number): THREE.BufferGeometry {
-  // Side profile in 2D (x = along length [-L/2..+L/2], y = height [0..peakHeight])
+function buildBidirectionalRampGeometry(width: number, length: number, peakHeight: number): THREE.BufferGeometry {
+  // Symmetrical double-sided stunt ramp profile: climbs smoothly from BOTH -L/2 and +L/2 to peak at 0!
   const shape = new THREE.Shape();
   shape.moveTo(-length * 0.5, 0);
   shape.lineTo(length * 0.5, 0);
-  shape.lineTo(length * 0.5, peakHeight);
+  shape.lineTo(0, peakHeight);
   shape.closePath();
 
   const geo = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: false });
-  // Center extrusion width around Z=0, then rotate so ramp climbs toward +Z!
+  // Center extrusion width around Z=0, then rotate so slopes align along +-Z!
   geo.translate(0, 0, -width * 0.5);
   geo.rotateY(-Math.PI / 2);
   geo.computeVertexNormals();
@@ -196,26 +196,43 @@ export class TacticalWorldSystem {
 
     for (const j of STUNT_JUMPS) {
       const rg = new THREE.Group();
-      const wedge = new THREE.Mesh(buildRampWedgeGeometry(j.width, j.length, j.peakHeight), sideMat);
+      const wedge = new THREE.Mesh(buildBidirectionalRampGeometry(j.width, j.length, j.peakHeight), sideMat);
       wedge.castShadow = true;
       wedge.receiveShadow = true;
       rg.add(wedge);
 
-      // Sloped chevron top deck plane sitting cleanly flush on the wedge hypotenuse
-      const slopeLen = Math.hypot(j.length, j.peakHeight);
-      const slopeAngle = Math.atan2(j.peakHeight, j.length);
-      const deck = new THREE.Mesh(new THREE.PlaneGeometry(j.width, slopeLen), deckMat);
-      deck.rotation.x = -Math.PI / 2 - slopeAngle;
-      deck.position.set(0, j.peakHeight * 0.5 + 0.03, 0);
-      deck.receiveShadow = true;
-      rg.add(deck);
+      // Two symmetrical sloped chevron top decks climbing toward the center crest from BOTH directions!
+      const halfL = j.length * 0.5;
+      const slopeLen = Math.hypot(halfL, j.peakHeight);
+      const slopeAngle = Math.atan2(j.peakHeight, halfL);
 
-      // Glowing cyan guide bars on left/right edges
+      // Slope A (-Z -> 0, chevrons pointing toward +Z peak)
+      const deckA = new THREE.Mesh(new THREE.PlaneGeometry(j.width, slopeLen), deckMat);
+      deckA.rotation.x = -Math.PI / 2 - slopeAngle;
+      deckA.position.set(0, j.peakHeight * 0.5 + 0.03, -halfL * 0.5);
+      deckA.receiveShadow = true;
+      rg.add(deckA);
+
+      // Slope B (+Z -> 0, rotated 180 deg so chevrons point toward -Z peak!)
+      const deckB = new THREE.Mesh(new THREE.PlaneGeometry(j.width, slopeLen), deckMat);
+      deckB.rotation.order = 'YXZ';
+      deckB.rotation.y = Math.PI;
+      deckB.rotation.x = -Math.PI / 2 - slopeAngle;
+      deckB.position.set(0, j.peakHeight * 0.5 + 0.03, halfL * 0.5);
+      deckB.receiveShadow = true;
+      rg.add(deckB);
+
+      // Glowing cyan guide bars along both left/right edges on both slopes
       for (const side of [-1, 1]) {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, slopeLen), railMat);
-        rail.position.set(side * (j.width * 0.5 + 0.05), j.peakHeight * 0.5 + 0.12, 0);
-        rail.rotation.x = -slopeAngle;
-        rg.add(rail);
+        const railA = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, slopeLen), railMat);
+        railA.position.set(side * (j.width * 0.5 + 0.05), j.peakHeight * 0.5 + 0.12, -halfL * 0.5);
+        railA.rotation.x = -slopeAngle;
+        rg.add(railA);
+
+        const railB = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, slopeLen), railMat);
+        railB.position.set(side * (j.width * 0.5 + 0.05), j.peakHeight * 0.5 + 0.12, halfL * 0.5);
+        railB.rotation.x = slopeAngle;
+        rg.add(railB);
       }
 
       rg.position.set(j.x, 0.01, j.z);
@@ -477,17 +494,17 @@ export class TacticalWorldSystem {
 
         const localFwd = dx * rFwdX + dz * rFwdZ;
         const localLat = dx * rRightX + dz * rRightZ;
-        const movingForward = v.vx * rFwdX + v.vz * rFwdZ;
+        const alongSpeed = v.vx * rFwdX + v.vz * rFwdZ;
+        const absAlong = Math.abs(alongSpeed);
 
-        if (
-          Math.abs(localLat) <= j.width * 0.55 &&
-          localFwd >= 0.4 &&
-          localFwd <= j.length * 0.56 &&
-          movingForward > 12
-        ) {
-          const upward = Math.min(13.8, 7.2 + movingForward * 0.19);
+        // Bidirectional crest trigger: launches cleanly from EITHER direction at the center peak!
+        const hittingFromNeg = alongSpeed > 12 && localFwd >= -0.8 && localFwd <= 2.4;
+        const hittingFromPos = alongSpeed < -12 && localFwd <= 0.8 && localFwd >= -2.4;
+
+        if (Math.abs(localLat) <= j.width * 0.56 && (hittingFromNeg || hittingFromPos)) {
+          const upward = Math.min(13.8, 7.2 + absAlong * 0.19);
           v.launchJump(upward);
-          this.jumpCooldowns.set(v.id, 1.1);
+          this.jumpCooldowns.set(v.id, 1.15);
           onJumpLaunch(v.id, v.isPlayer, j.name);
           break;
         }

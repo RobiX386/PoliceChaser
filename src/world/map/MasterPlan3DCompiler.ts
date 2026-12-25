@@ -424,54 +424,60 @@ export function buildMasterPlan3DCity(
   waterMesh.receiveShadow = true;
   group.add(waterMesh);
 
-  // Riverbank low concrete curb barriers — analytically clipped flush against every bridge's exact side walls!
+  // Riverbank continuous concrete curb barriers — smooth vertex-averaged offset polyline clipped flush into every bridge rail!
   const curbMat = new THREE.MeshStandardMaterial({ map: textures.sidewalk, color: 0xd6d1c4, roughness: 0.84 });
-  const riverCurbOffset = blueprint.riverWidth * 0.5 + 1.2;
-  for (let i = 0; i < blueprint.riverPoints.length - 1; i++) {
-    const a = blueprint.riverPoints[i];
-    const b = blueprint.riverPoints[i + 1];
-    const dx = b.x - a.x;
-    const dz = b.z - a.z;
-    const segLen = Math.hypot(dx, dz);
-    if (segLen < 1) continue;
-    const ux = dx / segLen;
-    const uz = dz / segLen;
-    const nx = -uz;
-    const nz = ux;
-    const yaw = Math.atan2(dx, dz);
+  const riverCurbOffset = blueprint.riverWidth * 0.5 + 1.1;
+  const rPts = blueprint.riverPoints;
 
-    for (const side of [-1, 1]) {
-      const sx = a.x + nx * side * riverCurbOffset;
-      const sz = a.z + nz * side * riverCurbOffset;
+  const isBlockedCurbPt = (px: number, pz: number): boolean => {
+    // Stay clear of the Elevated Highway retaining wall footprint (inner face sits at ±246m)
+    if (Math.abs(px) > 246.2 || Math.abs(pz) > 246.2) return true;
+    for (const br of blueprint.bridges) {
+      const bdx = br.end.x - br.start.x;
+      const bdz = br.end.z - br.start.z;
+      const bLenSq = bdx * bdx + bdz * bdz;
+      if (bLenSq < 1) continue;
+      const t = ((px - br.start.x) * bdx + (pz - br.start.z) * bdz) / bLenSq;
+      if (t < 0.02 || t > 0.98) continue;
+      const projX = br.start.x + bdx * t;
+      const projZ = br.start.z + bdz * t;
+      const perpDist = Math.hypot(px - projX, pz - projZ);
+      // Clip right at the bridge's side railing centerline (halfW + 0.32m) — 0mm gap & 0mm road overlap!
+      if (perpDist < br.width * 0.5 + 0.32) return true;
+    }
+    return false;
+  };
 
-      // Sample along this riverbank segment to find exact cutout intervals inside bridges or highway embankment
+  for (const side of [-1, 1]) {
+    // Build continuous vertex-averaged riverbank polyline (zero V-gaps on outer curves!)
+    const bankPts = rPts.map((p, idx) => {
+      const prev = rPts[Math.max(0, idx - 1)];
+      const next = rPts[Math.min(rPts.length - 1, idx + 1)];
+      const tdx = next.x - prev.x;
+      const tdz = next.z - prev.z;
+      const tLen = Math.hypot(tdx, tdz) || 1;
+      const nx = -tdz / tLen;
+      const nz = tdx / tLen;
+      return { x: p.x + nx * side * riverCurbOffset, z: p.z + nz * side * riverCurbOffset };
+    });
+
+    for (let i = 0; i < bankPts.length - 1; i++) {
+      const a = bankPts[i];
+      const b = bankPts[i + 1];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const segLen = Math.hypot(dx, dz);
+      if (segLen < 0.4) continue;
+      const ux = dx / segLen;
+      const uz = dz / segLen;
+      const yaw = Math.atan2(dx, dz);
+
       const cutouts: Array<[number, number]> = [];
-      const sampleStep = 0.5;
-      const numSamples = Math.max(2, Math.ceil(segLen / sampleStep));
+      const numSamples = Math.max(4, Math.ceil(segLen / 0.25));
       let cutOpen: number | null = null;
-
-      const isBlockedCurbPt = (px: number, pz: number): boolean => {
-        // Stay clear of the Elevated Highway embankment perimeter
-        if (Math.abs(px) > 243 || Math.abs(pz) > 243) return true;
-        for (const br of blueprint.bridges) {
-          const bdx = br.end.x - br.start.x;
-          const bdz = br.end.z - br.start.z;
-          const bLenSq = bdx * bdx + bdz * bdz;
-          if (bLenSq < 1) continue;
-          const t = ((px - br.start.x) * bdx + (pz - br.start.z) * bdz) / bLenSq;
-          if (t < 0.04 || t > 0.96) continue;
-          const projX = br.start.x + bdx * t;
-          const projZ = br.start.z + bdz * t;
-          const perpDist = Math.hypot(px - projX, pz - projZ);
-          // Flush right up to the bridge's outer railing face (halfW + 0.55m) — zero overhang into road, zero gap!
-          if (perpDist < br.width * 0.5 + 0.65) return true;
-        }
-        return false;
-      };
-
       for (let k = 0; k <= numSamples; k++) {
         const d = (k / numSamples) * segLen;
-        const blocked = isBlockedCurbPt(sx + ux * d, sz + uz * d);
+        const blocked = isBlockedCurbPt(a.x + ux * d, a.z + uz * d);
         if (blocked && cutOpen === null) {
           cutOpen = d;
         } else if (!blocked && cutOpen !== null) {
@@ -481,15 +487,16 @@ export function buildMasterPlan3DCity(
       }
       if (cutOpen !== null) cutouts.push([cutOpen, segLen]);
 
-      const spans = subtractWallIntervals(segLen, cutouts, 0.8);
+      const spans = subtractWallIntervals(segLen, cutouts, 0.15);
       for (let spIdx = 0; spIdx < spans.length; spIdx++) {
         const [d0, d1] = spans[spIdx];
         const spanLen = d1 - d0;
         const dMid = (d0 + d1) * 0.5;
-        const bx = sx + ux * dMid;
-        const bz = sz + uz * dMid;
+        const bx = a.x + ux * dMid;
+        const bz = a.z + uz * dMid;
 
-        const curb = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.78, spanLen + 0.12), curbMat);
+        // Extend slightly into adjacent miter/bridge railing (+0.32m) for an airtight seal!
+        const curb = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.78, spanLen + 0.32), curbMat);
         curb.position.set(bx, 0.39, bz);
         curb.rotation.y = yaw;
         curb.castShadow = true;
@@ -497,11 +504,12 @@ export function buildMasterPlan3DCity(
         group.add(curb);
 
         const rb = physics.rapier.RigidBodyDesc.fixed()
-          .setTranslation(bx, 0.9, bz)
+          .setTranslation(bx, 3.6, bz)
           .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) });
         const body = physics.world.createRigidBody(rb);
+        // Full-height 7.2m invisible river safety barrier (+0.2m seam overlap) so high-speed jumps NEVER enter the canal!
         const col = physics.world.createCollider(
-          physics.rapier.ColliderDesc.cuboid(0.62, 0.9, spanLen * 0.5),
+          physics.rapier.ColliderDesc.cuboid(0.68, 3.6, spanLen * 0.5 + 0.2),
           body,
         );
         physics.registerTag(col.handle, { kind: 'building', id: `m_river_wall_${i}_${side}_${spIdx}` });
@@ -588,7 +596,7 @@ export function buildMasterPlan3DCity(
         group.add(slab);
       }
 
-      if (br.id === 'bridge_south_highway' || (frac >= 0.14 && frac <= 0.86)) {
+      if (br.id === 'bridge_south_highway' || (frac >= 0.08 && frac <= 0.92)) {
         for (const side of [-1, 1]) {
           const rail = new THREE.Mesh(new THREE.BoxGeometry(0.48, 1.05, segLen + 0.15), steelMat);
           rail.position.set(mx + nx * side * (br.width * 0.5 + 0.32), my + 0.52, mz + nz * side * (br.width * 0.5 + 0.32));
@@ -619,8 +627,8 @@ export function buildMasterPlan3DCity(
     crossBeam.castShadow = true;
     group.add(crossBeam);
 
-    const railColHalfH = br.id === 'bridge_south_highway' ? 5.0 : 2.8;
-    const railColHalfLen = br.id === 'bridge_south_highway' ? totalLen * 0.5 : totalLen * 0.36;
+    const railColHalfH = br.id === 'bridge_south_highway' ? 5.0 : 4.2;
+    const railColHalfLen = br.id === 'bridge_south_highway' ? totalLen * 0.5 : totalLen * 0.42;
     for (const side of [-1, 1]) {
       const rx = midX + nx * side * (br.width * 0.5 + 0.35);
       const rz = midZ + nz * side * (br.width * 0.5 + 0.35);
@@ -1229,32 +1237,46 @@ export function buildMasterPlan3DCity(
       // Open overhead canopy / Drive-Through Warehouse bridge (y = 5.4..7.8m, ZERO blocking collider underneath!)
       const canopyY = b.kind === 'warehouse_bay' ? 7.6 : 5.4;
       topY = canopyY + 0.8;
+      roofMat.transparent = true;
+      let canopyMesh: THREE.Mesh;
       if (Array.isArray(b.polygon) && b.polygon.length >= 3) {
-        const mesh = new THREE.Mesh(createExtrudedPolygonGeo(b.polygon, 0.7), roofMat);
-        mesh.position.y = canopyY;
-        mesh.castShadow = true;
-        group.add(mesh);
+        canopyMesh = new THREE.Mesh(createExtrudedPolygonGeo(b.polygon, 0.7), roofMat);
+        canopyMesh.position.y = canopyY;
+        canopyMesh.castShadow = true;
+        group.add(canopyMesh);
         minX = Math.min(...b.polygon.map((p) => p[0]));
         maxX = Math.max(...b.polygon.map((p) => p[0]));
         minZ = Math.min(...b.polygon.map((p) => p[1]));
         maxZ = Math.max(...b.polygon.map((p) => p[1]));
       } else if (typeof b.radius === 'number') {
-        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(b.radius, b.radius, 0.65, 18), roofMat);
-        mesh.position.set(b.x, canopyY, b.z);
-        mesh.castShadow = true;
-        group.add(mesh);
+        canopyMesh = new THREE.Mesh(new THREE.CylinderGeometry(b.radius, b.radius, 0.65, 18), roofMat);
+        canopyMesh.position.set(b.x, canopyY, b.z);
+        canopyMesh.castShadow = true;
+        group.add(canopyMesh);
         minX = b.x - b.radius; maxX = b.x + b.radius; minZ = b.z - b.radius; maxZ = b.z + b.radius;
       } else {
         const w = b.w ?? 14;
         const d = b.d ?? 10;
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, d), roofMat);
-        mesh.position.set(b.x, canopyY, b.z);
-        if (b.angle) mesh.rotation.y = -b.angle;
-        mesh.castShadow = true;
-        group.add(mesh);
+        canopyMesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.7, d), roofMat);
+        canopyMesh.position.set(b.x, canopyY, b.z);
+        if (b.angle) canopyMesh.rotation.y = -b.angle;
+        canopyMesh.castShadow = true;
+        group.add(canopyMesh);
         minX = b.x - w * 0.5; maxX = b.x + w * 0.5; minZ = b.z - d * 0.5; maxZ = b.z + d * 0.5;
       }
-      occluders.push({ minX, maxX, minY: 0, maxY: topY + 1, minZ, maxZ, materials: bMaterials, opacity: 1 });
+      // Pad trigger bounds by 6m so the canopy fades transparently BEFORE the car enters the tunnel!
+      occluders.push({
+        minX: minX - 6,
+        maxX: maxX + 6,
+        minY: 0,
+        maxY: topY + 2,
+        minZ: minZ - 6,
+        maxZ: maxZ + 6,
+        materials: [roofMat],
+        opacity: 1,
+        isCanopy: true,
+        meshes: [canopyMesh],
+      });
       return;
     }
 
@@ -2523,23 +2545,40 @@ export function buildMasterPlan3DCity(
     targets: Array<{ x: number; y: number; z: number }>,
     dt: number,
   ): void => {
-    const fadeSpeed = 10 * dt;
+    const fadeSpeed = 12 * dt;
     for (const b of occluders) {
       let occluded = false;
       for (const t of targets) {
+        if (
+          b.isCanopy &&
+          t.x >= b.minX &&
+          t.x <= b.maxX &&
+          t.z >= b.minZ &&
+          t.z <= b.maxZ
+        ) {
+          occluded = true;
+          break;
+        }
         if (segmentIntersectsAABB(camPos.x, camPos.y, camPos.z, t.x, t.y + 0.8, t.z, b)) {
           occluded = true;
           break;
         }
       }
-      const targetOpacity = occluded ? 0.2 : 1.0;
+      const targetOpacity = occluded ? (b.isCanopy ? 0.12 : 0.2) : 1.0;
       if (Math.abs(b.opacity - targetOpacity) > 0.005) {
         b.opacity += (targetOpacity - b.opacity) * Math.min(1, fadeSpeed);
-        const isTrans = b.opacity < 0.98;
+        const isTrans = b.isCanopy ? true : b.opacity < 0.98;
         for (const mat of b.materials) {
-          mat.transparent = isTrans;
+          if (mat.transparent !== isTrans) {
+            mat.transparent = isTrans;
+            mat.needsUpdate = true;
+          }
           mat.opacity = b.opacity;
-          mat.depthWrite = !isTrans;
+          mat.depthWrite = b.opacity >= 0.98;
+        }
+        if (b.meshes) {
+          const cast = b.opacity > 0.65;
+          for (const m of b.meshes) m.castShadow = cast;
         }
       }
     }
