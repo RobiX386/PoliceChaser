@@ -77,6 +77,12 @@ export interface MissionDef {
   stuntFullCharge?: boolean;
   roadblockCount?: number;
   extractionPoint?: ExtractionPointDef;
+  /** Optional dynamic reroute: when suspect nears first extraction or drops <55% HP, police block it & suspect diverts! */
+  fallbackExtraction?: {
+    extractionPoint: ExtractionPointDef;
+    radio: RadioLineDef;
+    banner: string;
+  };
   playerSpawn: { x: number; z: number; yaw: number };
   suspects: SuspectSpawnSpec[];
   /** Optional Phase-2 Boss or Wave-2 reinforcement triggered once initial units are neutralized! */
@@ -224,16 +230,29 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
       z: -248,
       radius: 16,
     },
-    playerSpawn: { x: 88, z: 22, yaw: Math.PI },
+    fallbackExtraction: {
+      extractionPoint: {
+        label: 'SOUTH MIDTOWN EXTRACTION',
+        x: 58,
+        z: 248,
+        radius: 16,
+      },
+      radio: {
+        callsign: 'CHOPPER-04',
+        text: 'North Ramp sealed by SWAT! Mirage is doubling back south toward Midtown South Ramp — stay on him!',
+      },
+      banner: 'NORTH RAMP BLOCKED! MIRAGE REROUTING SOUTH!',
+    },
+    playerSpawn: { x: 188, z: 148, yaw: Math.PI },
     suspects: [
       {
         vehicleId: 'muscle_bandit',
         codename: 'MIRAGE',
-        x: 96,
-        z: -24,
+        x: 188,
+        z: 122,
         yaw: Math.PI,
         hpMultiplier: 1.0,
-        speedMultiplier: 0.96,
+        speedMultiplier: 0.94,
         gadgets: ['oil_slick'],
       },
     ],
@@ -376,7 +395,20 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
       z: 248,
       radius: 17,
     },
-    playerSpawn: { x: -196, z: 122, yaw: Math.PI / 2 },
+    fallbackExtraction: {
+      extractionPoint: {
+        label: 'EAST LIBERTY EXTRACTION',
+        x: 248,
+        z: -78,
+        radius: 17,
+      },
+      radio: {
+        callsign: 'CHOPPER-04',
+        text: 'South Ramp locked down! Smugglers are cutting east toward Liberty Ramp — intercept them!',
+      },
+      banner: 'SOUTH RAMP BLOCKED! CONVOY REROUTING EAST!',
+    },
+    playerSpawn: { x: -168, z: 102, yaw: Math.PI / 2 },
     suspects: [
       { vehicleId: 'armored_van', codename: 'SMUGGLER ALPHA', x: -140, z: 100, yaw: Math.PI / 2, speedMultiplier: 0.97 },
       { vehicleId: 'street_racer', codename: 'SCOUT', x: -102, z: 126, yaw: 0, speedMultiplier: 0.97, gadgets: ['oil_slick', 'smoke_screen'] },

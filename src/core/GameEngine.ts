@@ -122,6 +122,7 @@ export class GameEngine {
   private activeExtraction: ExtractionPointDef | null = null;
   private extractionBeacon!: THREE.Group;
   private phase2Triggered = false;
+  private fallbackExtractionTriggered = false;
   private midRadioSent = false;
   private missionStats = {
     stuntJumps: 0,
@@ -1083,6 +1084,7 @@ export class GameEngine {
     this.mode = 'pursuit';
     this.traffic.group.visible = true;
     this.phase2Triggered = false;
+    this.fallbackExtractionTriggered = false;
     this.midRadioSent = false;
     this.missionStats = { stuntJumps: 0, explosiveHits: 0, roadblockAssists: 0, nearMisses: 0 };
     this.clearSuspects();
@@ -2588,6 +2590,26 @@ export class GameEngine {
           if (hurt) {
             this.midRadioSent = true;
             this.triggerRadio(this.activeMission.radioMid.callsign, this.activeMission.radioMid.text);
+          }
+        }
+
+        // Dynamic Extraction Reroute (e.g. M3 & M6): first ramp is sealed by SWAT when target nears it or drops <55% HP!
+        if (this.activeExtraction && this.activeMission.fallbackExtraction && !this.fallbackExtractionTriggered) {
+          const shouldReroute = this.suspects.some((s) => {
+            if (!s.alive) return false;
+            const sp = s.vehicle.getPosition();
+            const nearFirst =
+              Math.hypot(sp.x - this.activeExtraction!.x, sp.z - this.activeExtraction!.z) <= 62;
+            const lowHp = s.hp <= s.maxHp * 0.55;
+            return nearFirst || lowHp;
+          });
+          if (shouldReroute) {
+            const fb = this.activeMission.fallbackExtraction;
+            this.fallbackExtractionTriggered = true;
+            this.setActiveExtraction(fb.extractionPoint);
+            this.triggerRadio(fb.radio.callsign, fb.radio.text);
+            this.hud.showBanner(fb.banner, 'hit', 2.6);
+            this.recalculateGps();
           }
         }
 
