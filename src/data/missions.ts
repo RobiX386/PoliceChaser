@@ -343,18 +343,18 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     lighting: 'sunset',
     rain: true,
     roadblockCount: 2,
-    playerSpawn: { x: -14, z: 96, yaw: -Math.PI / 2 },
+    playerSpawn: { x: -196, z: 118, yaw: 0 },
     suspects: [
       {
         vehicleId: 'armored_van',
         codename: 'IRONCLAD',
-        x: -102,
-        z: 120,
+        x: -196,
+        z: 168,
         yaw: 0,
         hpMultiplier: 1.2,
         heavyPlating: true,
       },
-      { vehicleId: 'muscle_bandit', codename: 'ESCORT-1', x: -196, z: 130, yaw: 0, gadgets: ['oil_slick'] },
+      { vehicleId: 'muscle_bandit', codename: 'ESCORT-1', x: -196, z: 144, yaw: 0, gadgets: ['oil_slick'] },
     ],
     radioIntro: {
       callsign: 'DISPATCH',

@@ -2091,6 +2091,20 @@ export class GameEngine {
           },
           dt,
         );
+        if (s.ai.consumeEmergencyUnstuck()) {
+          const sp = s.vehicle.getPosition();
+          const sGround = Math.max(0, sp.y - 0.7);
+          const nearNode = this.blueprint.roadGraph.getNearestNode(sp.x, sp.z, sGround);
+          if (nearNode) {
+            const targetNode = s.ai.getTargetNode();
+            const firstNb = nearNode.neighbors[0] ? this.blueprint.roadGraph.nodes.get(nearNode.neighbors[0]) : undefined;
+            const aim = targetNode && targetNode.id !== nearNode.id ? targetNode : firstNb;
+            const yaw = aim ? Math.atan2(aim.x - nearNode.x, aim.z - nearNode.z) : s.vehicle.getYaw();
+            const gy = this.blueprint.getSurfaceHeightAt(nearNode.x, nearNode.z, nearNode.y ?? 0);
+            s.vehicle.resetTransform(nearNode.x, nearNode.z, yaw, gy);
+          }
+          continue;
+        }
         if (s.spikeTimer > 0) {
           sInput.throttle *= 0.42;
           sInput.drift = true;

@@ -45,6 +45,9 @@ export class SuspectAI {
   private stuckTimer = 0;
   private reverseTimer = 0;
   private reverseSteer = 1;
+  private consecutiveStucks = 0;
+  private cleanDriveTimer = 0;
+  private emergencyUnstuckRequested = false;
   private lastAnchorX = 0;
   private lastAnchorZ = 0;
   private anchorCheckTimer = 0;
@@ -74,6 +77,9 @@ export class SuspectAI {
     this.previousNodeId = null;
     this.stuckTimer = 0;
     this.reverseTimer = 0;
+    this.consecutiveStucks = 0;
+    this.cleanDriveTimer = 0;
+    this.emergencyUnstuckRequested = false;
     this.lastAnchorX = x;
     this.lastAnchorZ = z;
     this.anchorCheckTimer = 0;
@@ -104,6 +110,15 @@ export class SuspectAI {
 
   getConvoyRoute(): { currentNode: RoadNode | null; afterNode: RoadNode | null } {
     return { currentNode: this.currentNode, afterNode: this.afterNode };
+  }
+
+  consumeEmergencyUnstuck(): boolean {
+    if (!this.emergencyUnstuckRequested) return false;
+    this.emergencyUnstuckRequested = false;
+    this.consecutiveStucks = 0;
+    this.stuckTimer = 0;
+    this.reverseTimer = 0;
+    return true;
   }
 
   computeInput(
@@ -157,26 +172,66 @@ export class SuspectAI {
       }
     }
 
-    if (Math.abs(vehicle.speed) < 1.8) {
+    if (Math.abs(vehicle.speed) < 2.2) {
       this.stuckTimer += dt;
+      this.cleanDriveTimer = 0;
     } else {
       this.stuckTimer = Math.max(0, this.stuckTimer - dt * 1.4);
+      this.cleanDriveTimer += dt;
+      if (this.cleanDriveTimer > 3.5) {
+        this.consecutiveStucks = 0;
+      }
     }
 
     if (this.stuckTimer > 1.05) {
       this.stuckTimer = 0;
-      this.reverseTimer = 0.72;
-      // Steer away from player or nearest forward blocker while backing up
-      const toPx = playerPos.x - pos.x;
-      const toPz = playerPos.z - pos.z;
-      const rightDot = toPx * right.x + toPz * right.z;
-      this.reverseSteer = rightDot >= 0 ? 1 : -1;
-      // Force fresh escape target once unstuck
+      this.consecutiveStucks += 1;
+
+      if (this.consecutiveStucks >= 3) {
+        // Hard-wedged against a wall/roadblock after 2 reverse attempts -> trigger clean road reposition!
+        this.emergencyUnstuckRequested = true;
+        return { throttle: 0, brake: 0, steer: 0, drift: false, boost: false };
+      }
+
+      const isHeavyVan = this.personality === 'armored_van';
+      this.reverseTimer =
+        this.consecutiveStucks >= 2
+          ? isHeavyVan
+            ? 1.55
+            : 1.25
+          : isHeavyVan
+            ? 1.2
+            : 0.9;
+
+      if (this.consecutiveStucks >= 2) {
+        // Flip steer direction on second try so we don't repeat the exact same wedge angle
+        this.reverseSteer = -this.reverseSteer;
+        if (this.currentNode) this.recordVisitedNode(this.currentNode.id);
+      } else {
+        // Prefer steering away from the blocked wall if obstacle sensor sees one; else away from player
+        let steerPick = 1;
+        if (sampleObstacleAvoidance) {
+          const probe = sampleObstacleAvoidance(pos.x + fwd.x * 2.5, pos.z + fwd.z * 2.5, fwd.x, fwd.z, 2.2);
+          if (probe.pushX !== 0 || probe.pushZ !== 0) {
+            const repelRight = probe.pushX * right.x + probe.pushZ * right.z;
+            steerPick = repelRight >= 0 ? -1 : 1;
+          } else {
+            const rightDot = (playerPos.x - pos.x) * right.x + (playerPos.z - pos.z) * right.z;
+            steerPick = rightDot >= 0 ? 1 : -1;
+          }
+        } else {
+          const rightDot = (playerPos.x - pos.x) * right.x + (playerPos.z - pos.z) * right.z;
+          steerPick = rightDot >= 0 ? 1 : -1;
+        }
+        this.reverseSteer = steerPick;
+      }
+
+      // Force fresh escape target once unstuck (avoiding previously blocked node!)
       const nearest = this.graph.getNearestNode(pos.x, pos.z, Math.max(0, pos.y - 0.7));
       if (nearest) {
         const fresh = this.graph.pickSmartFleeRoute({
           currentId: nearest.id,
-          previousId: null,
+          previousId: this.consecutiveStucks >= 2 ? (this.currentNode?.id ?? null) : null,
           threatX: playerPos.x,
           threatZ: playerPos.z,
           threatVx: playerVel.x,
