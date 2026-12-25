@@ -1290,12 +1290,15 @@ export class GameEngine {
     return best;
   }
 
-  private handleMultiplayerRamCollision(remote: RemotePlayerEntity): void {
+  private handleMultiplayerRamCollision(
+    remote: RemotePlayerEntity,
+    preImpactVel?: { x: number; z: number },
+  ): void {
     // Only opposing teams deal combat damage (friendly fire OFF!)
     if (remote.role === this.mpLocalRole) return;
 
     const pPos = this.playerVehicle.getPosition();
-    const pVel = this.playerVehicle.getVelocity();
+    const pVel = preImpactVel ?? this.playerVehicle.getVelocity();
     const juggernaut = this.mpLocalRole === 'cop' && this.abilitySystem.isJuggernautActive();
 
     const rFwd = { x: Math.sin(remote.yaw), z: Math.cos(remote.yaw) };
@@ -1310,28 +1313,37 @@ export class GameEngine {
       defenderMass: 1.35,
     });
 
-    if (result.defenderDamage <= 0) return;
+    // Guarantee crisp contact damage on solid scrapes/boost slams even with slight P2P jitter
+    const relSpeed = Math.hypot(pVel.x - remote.vx, pVel.z - remote.vz);
+    const boostMin = this.playerVehicle.isBoosting || juggernaut ? 18 : relSpeed > 6 ? 10 : 0;
+    const rawDamage = Math.max(result.defenderDamage, boostMin);
+    if (rawDamage <= 0) return;
 
     remote.hitCooldown = RAMMING_CONFIG.HIT_COOLDOWN_SEC;
 
     // Cops deal full ramming damage to Robbers; Robbers deal lighter defensive shoves to Cops
     const roleScale = this.mpLocalRole === 'cop' ? 1.0 : 0.45;
-    const dmg = Math.max(6, Math.round(result.defenderDamage * roleScale));
+    const dmg = Math.max(8, Math.round(rawDamage * roleScale));
+    // Optimistic local HP update so attacker sees the enemy HP bar & HUD drop immediately (0ms lag)!
+    remote.hp = Math.max(0, remote.hp - dmg);
+
     const dx = remote.x - pPos.x;
     const dz = remote.z - pPos.z;
     const len = Math.max(0.1, Math.hypot(dx, dz));
-    const push = (result.isHeavyHit ? 11.5 : 6.5) * roleScale;
+    const push = (result.isHeavyHit || this.playerVehicle.isBoosting ? 12.5 : 7.5) * roleScale;
 
     this.playerVehicle.addBoostCharge(BOOST_CONFIG.HIT_CHARGE);
     const midX = (pPos.x + remote.x) * 0.5;
     const midY = Math.max(0.9, (pPos.y + remote.y) * 0.5);
     const midZ = (pPos.z + remote.z) * 0.5;
-    this.vfx.spawnSparks(midX, midY, midZ, result.isHeavyHit ? 22 : 12, juggernaut ? 0xf59e0b : 0xffd166);
-    if (result.isHeavyHit || result.isPitManeuver) {
-      this.vfx.spawnShockwave(midX, Math.max(0, midY - 0.6), midZ, 0x38bdf8, 5.2);
+    const midGroundY = Math.max(0, midY - 0.65);
+    this.vfx.spawnSparks(midX, midY, midZ, result.isHeavyHit ? 24 : 14, juggernaut ? 0xf59e0b : 0xffd166);
+    this.vfx.spawnDebris(midX, midY, midZ, result.isHeavyHit ? 8 : 4, remote.primaryColor, midGroundY + 0.1);
+    if (result.isHeavyHit || result.isPitManeuver || this.playerVehicle.isBoosting) {
+      this.vfx.spawnShockwave(midX, midGroundY, midZ, 0x38bdf8, 5.4);
     }
-    this.camera.addShake(0.28 + result.impactIntensity * 0.55);
-    this.audio.playImpact(result.impactIntensity);
+    this.camera.addShake(0.28 + Math.max(0.25, result.impactIntensity) * 0.55);
+    this.audio.playImpact(Math.max(0.4, result.impactIntensity));
 
     this.hud.showBanner(
       result.isPitManeuver ? `PIT ON ${remote.name.toUpperCase()}! -${dmg}` : `RAM HIT! -${dmg} HP`,
@@ -1345,7 +1357,7 @@ export class GameEngine {
       targetId: remote.id,
       damage: dmg,
       isPit: result.isPitManeuver,
-      isHeavy: result.isHeavyHit,
+      isHeavy: result.isHeavyHit || this.playerVehicle.isBoosting,
       impulseX: (dx / len) * push,
       impulseZ: (dz / len) * push,
       spin: result.isPitManeuver ? (Math.random() > 0.5 ? 1 : -1) * 5.2 : 0,
@@ -1355,10 +1367,19 @@ export class GameEngine {
   private handleIncomingCombatHit(hit: CombatHitEvent): void {
     if (this.mode !== 'multiplayer' || !this.mpMatchActive) return;
 
-    // Visual feedback if a remote target was hit by someone else
+    // Visual + optimistic HP feedback if a remote target was hit by someone else
     const remoteTarget = this.remotePlayers.getById(hit.targetId);
     if (remoteTarget) {
-      this.vfx.spawnSparks(remoteTarget.x, remoteTarget.y + 0.4, remoteTarget.z, 14, 0xffd166);
+      if (hit.attackerId !== this.mpClient.getLocalId()) {
+        remoteTarget.hp = Math.max(0, remoteTarget.hp - hit.damage);
+      }
+      this.vfx.spawnSparks(remoteTarget.x, remoteTarget.y + 0.4, remoteTarget.z, 16, 0xffd166);
+      this.vfx.spawnDebris(remoteTarget.x, remoteTarget.y + 0.3, remoteTarget.z, 5, remoteTarget.primaryColor, Math.max(0.1, remoteTarget.y - 0.5));
+      if (remoteTarget.hp <= 0 && remoteTarget.alive) {
+        remoteTarget.alive = false;
+        this.vfx.spawnTakedownExplosion(remoteTarget.x, Math.max(0, remoteTarget.y - 0.6), remoteTarget.z, remoteTarget.primaryColor);
+        this.audio.playTakedownExplosion();
+      }
       return;
     }
 
@@ -1970,7 +1991,7 @@ export class GameEngine {
           const remoteId = remoteTag.id.slice('remote_'.length);
           const remote = this.remotePlayers.getById(remoteId);
           if (remote && remote.alive && remote.hitCooldown <= 0 && this.mpLocalAlive) {
-            this.handleMultiplayerRamCollision(remote);
+            this.handleMultiplayerRamCollision(remote, pVelPre);
           }
         }
       } else if (this.mode === 'pursuit' && this.chaseState === 'active') {
@@ -2005,6 +2026,19 @@ export class GameEngine {
     // Update Remote Players (20 Hz -> 60 FPS smooth interpolation + kinematic bodies) & broadcast local state!
     if (this.mode === 'multiplayer') {
       this.remotePlayers.update(dt, isNight, this.simTime);
+
+      // Proximity ramming safety check: guarantees crisp high-speed slams & side-swipes register even across 50ms P2P jitter!
+      if (this.mpMatchActive && this.chaseState === 'active' && this.mpLocalAlive) {
+        const curPos = this.playerVehicle.getPosition();
+        for (const remote of this.remotePlayers.getAll()) {
+          if (!remote.alive || remote.role === this.mpLocalRole || remote.hitCooldown > 0) continue;
+          if (Math.abs(curPos.y - remote.y) > 2.2) continue;
+          const dist = Math.hypot(remote.x - curPos.x, remote.z - curPos.z);
+          if (dist < 3.45) {
+            this.handleMultiplayerRamCollision(remote, pVelPre);
+          }
+        }
+      }
 
       this.mpSyncAccum += dt;
       if (this.mpSyncAccum >= 0.05 && this.mpClient.isConnected()) {
@@ -2334,6 +2368,32 @@ export class GameEngine {
         } else if (ratio < 0.65) {
           // Moderate damage: white radiator steam
           this.vfx.spawnSmoke(hoodX, hoodY, hoodZ, 1, false);
+        }
+      }
+
+      // Progressive engine smoke, sparks & fire on remote multiplayer cars too!
+      if (this.mode === 'multiplayer') {
+        for (const r of this.remotePlayers.getAll()) {
+          const rFwdX = Math.sin(r.yaw);
+          const rFwdZ = Math.cos(r.yaw);
+          const hoodX = r.x + rFwdX * 1.4;
+          const hoodZ = r.z + rFwdZ * 1.4;
+          const hoodY = r.y + 0.45;
+          const ratio = r.maxHp > 0 ? r.hp / r.maxHp : 1;
+
+          if (!r.alive) {
+            this.vfx.spawnSmoke(hoodX, hoodY, hoodZ, 2, true);
+            this.vfx.spawnFire(hoodX, hoodY - 0.1, hoodZ, 2);
+          } else if (ratio < 0.28) {
+            this.vfx.spawnSmoke(hoodX, hoodY, hoodZ, 2, true);
+            this.vfx.spawnFire(hoodX, hoodY - 0.1, hoodZ, 2);
+            if (Math.random() < 0.45) this.vfx.spawnSparks(hoodX, hoodY, hoodZ, 3, 0xffd166);
+          } else if (ratio < 0.5) {
+            this.vfx.spawnSmoke(hoodX, hoodY, hoodZ, 2, true);
+            if (Math.random() < 0.25) this.vfx.spawnSparks(hoodX, hoodY, hoodZ, 2, 0xf59e0b);
+          } else if (ratio < 0.72) {
+            this.vfx.spawnSmoke(hoodX, hoodY, hoodZ, 1, false);
+          }
         }
       }
 

@@ -121,9 +121,11 @@ export type NetMessage =
       swapRoles?: boolean;
     };
 
+export const MAX_MULTIPLAYER_PLAYERS = 6;
+
 /**
  * Clean, deterministic Cops vs Robbers role assignment + road-verified Downtown/Midtown spawns.
- * Ensures at least 1 Robber and 1 Cop when 2+ players are in the room!
+ * Supports 2–6 players and ensures at least 1 Robber and 1 Cop when 2+ players are in the room!
  */
 export function buildCopsRobbersSpawns(
   players: RoomPlayerInfo[],
@@ -138,8 +140,8 @@ export function buildCopsRobbersSpawns(
     else autos.push(p);
   }
 
-  // Fill balanced roles for 'auto' players (aim for 1 Robber in 2-3p, 1-2 Robbers in 4p)
-  const targetRobbers = players.length >= 4 ? 2 : 1;
+  // Fill balanced roles for 'auto' players (1 Robber in 2-3p, 2 Robbers in 4-5p, 2-3 in 6p)
+  const targetRobbers = players.length >= 6 ? 3 : players.length >= 4 ? 2 : 1;
   for (const p of autos) {
     if (robbers.length < targetRobbers) robbers.push(p);
     else cops.push(p);
@@ -154,18 +156,22 @@ export function buildCopsRobbersSpawns(
     }
   }
 
-  // Verified clear main-road spawn slots around Grand Central Blvd / Downtown Plaza
+  // 6 verified clear main-road spawn slots around Grand Central Blvd / Downtown Plaza
   const robberSpawns = [
     { x: -14, z: -20, yaw: 0 },
     { x: 62, z: -20, yaw: 0 },
     { x: -14, z: 22, yaw: Math.PI / 2 },
     { x: 88, z: 22, yaw: 0 },
+    { x: 24, z: -20, yaw: Math.PI / 2 },
+    { x: 62, z: 22, yaw: 0 },
   ];
   const copSpawns = [
     { x: -14, z: -78, yaw: 0 },
     { x: -14, z: -102, yaw: 0 },
     { x: 62, z: -78, yaw: 0 },
     { x: 96, z: -78, yaw: 0 },
+    { x: 24, z: -78, yaw: 0 },
+    { x: 62, z: -104, yaw: 0 },
   ];
 
   const out: MatchSpawnAssignment[] = [];

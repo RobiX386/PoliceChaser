@@ -1,5 +1,6 @@
 import Peer, { type DataConnection } from 'peerjs';
 import {
+  MAX_MULTIPLAYER_PLAYERS,
   buildCopsRobbersSpawns,
   type CombatHitEvent,
   type GadgetNetEvent,
@@ -125,7 +126,7 @@ export class MultiplayerClient {
     });
 
     peer.on('connection', (conn) => {
-      if (this.guestConns.size >= 3) {
+      if (this.guestConns.size >= MAX_MULTIPLAYER_PLAYERS - 1) {
         conn.on('open', () => conn.close());
         return;
       }
@@ -377,9 +378,13 @@ export class MultiplayerClient {
     if (msg.type === 'hello') {
       const existing = this.players.find((p) => p.id === conn.peer);
       if (!existing) {
+        const safeName = String(msg.name ?? '')
+          .replace(/[^A-Za-z0-9 _.-]/g, '')
+          .trim()
+          .slice(0, 12);
         this.players.push({
           id: conn.peer,
-          name: msg.name.slice(0, 14) || 'PLAYER',
+          name: safeName || 'PLAYER',
           roleChoice: msg.roleChoice,
           assignedRole: msg.roleChoice === 'robber' ? 'robber' : 'cop',
           copVehicleId: msg.copVehicleId,

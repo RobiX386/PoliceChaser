@@ -93,7 +93,7 @@ export class MainMenu {
             </button>
             <button type="button" class="mm-btn mm-btn-mp" id="mm-multiplayer">
               <span>MULTIPLAYER</span>
-              <span class="mm-tag">2–4P</span>
+              <span class="mm-tag">2–6P</span>
             </button>
             <button type="button" class="mm-btn" id="mm-freeroam">
               <span>FREE ROAM</span>

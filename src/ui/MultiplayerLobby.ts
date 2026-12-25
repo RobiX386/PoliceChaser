@@ -1,7 +1,32 @@
 import type { LightingPreset } from '../core/EventBus';
-import type { LobbyRoleChoice, RoomConfig, RoomPlayerInfo } from '../net/MultiplayerTypes';
+import {
+  MAX_MULTIPLAYER_PLAYERS,
+  type LobbyRoleChoice,
+  type RoomConfig,
+  type RoomPlayerInfo,
+} from '../net/MultiplayerTypes';
 
 const NAME_STORAGE_KEY = 'police_chaser_mp_name_v1';
+
+const MP_COP_PRESETS: Array<{ id: string; label: string }> = [
+  { id: 'patrol_t2', label: 'PATROL · EMP' },
+  { id: 'heavy_t2', label: 'HEAVY · JUG' },
+  { id: 'muscle_t2', label: 'MUSCLE · SPIKE' },
+  { id: 'hyper_t2', label: 'HYPER · EMP' },
+];
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeName(raw: string): string {
+  return raw.replace(/[^A-Za-z0-9 _.-]/g, '').toUpperCase().slice(0, 12);
+}
 
 export interface MultiplayerLobbyCallbacks {
   getSelectedCopVehicleId: () => string;
@@ -22,6 +47,7 @@ export interface MultiplayerLobbyCallbacks {
   ) => void;
   onUpdateProfile: (patch: {
     roleChoice?: LobbyRoleChoice;
+    copVehicleId?: string;
     robberVehicleId?: 'street_racer' | 'muscle_bandit';
   }) => void;
   onUpdateConfig: (patch: Partial<RoomConfig>) => void;
@@ -36,6 +62,7 @@ export class MultiplayerLobby {
   private playerName = 'OFFICER';
   private joinCode = '';
   private roleChoice: LobbyRoleChoice = 'auto';
+  private copVehicleId = 'patrol_t2';
   private robberVehicleId: 'street_racer' | 'muscle_bandit' = 'street_racer';
 
   private statusMsg = '';
@@ -120,9 +147,9 @@ export class MultiplayerLobby {
 
   private buildProfile() {
     return {
-      name: this.playerName.trim() || 'PLAYER',
+      name: sanitizeName(this.playerName).trim() || 'PLAYER',
       roleChoice: this.roleChoice,
-      copVehicleId: this.callbacks.getSelectedCopVehicleId(),
+      copVehicleId: this.copVehicleId || this.callbacks.getSelectedCopVehicleId(),
       robberVehicleId: this.robberVehicleId,
     };
   }
@@ -131,7 +158,7 @@ export class MultiplayerLobby {
     const inRoom = this.roomCode.length > 0 && this.players.length > 0;
 
     const statusHtml = this.statusMsg
-      ? `<div class="mp-status ${this.statusError ? 'mp-status-err' : ''}">${this.statusMsg}</div>`
+      ? `<div class="mp-status ${this.statusError ? 'mp-status-err' : ''}">${escapeHtml(this.statusMsg)}</div>`
       : '';
 
     const bodyHtml = !inRoom
@@ -182,11 +209,12 @@ export class MultiplayerLobby {
               </button>
             </div>
 
-            <div class="dock-section-label">PLAYERS (${this.players.length}/4)</div>
+            <div class="dock-section-label">PLAYERS (${this.players.length}/${MAX_MULTIPLAYER_PLAYERS})</div>
             <div class="mp-player-list">
               ${this.players
                 .map((p) => {
                   const isMe = p.id === this.localId;
+                  const safeName = escapeHtml(p.name);
                   const roleTag =
                     p.roleChoice === 'robber'
                       ? '<span class="mp-role-pill role-robber">ROBBER</span>'
@@ -195,7 +223,7 @@ export class MultiplayerLobby {
                         : '<span class="mp-role-pill role-auto">AUTO</span>';
                   return `
                     <div class="mp-player-row ${isMe ? 'me' : ''}">
-                      <span class="mp-player-name">${p.isHost ? '★ ' : ''}${p.name}${isMe ? ' (YOU)' : ''}</span>
+                      <span class="mp-player-name">${p.isHost ? '★ ' : ''}${safeName}${isMe ? ' (YOU)' : ''}</span>
                       ${roleTag}
                     </div>
                   `;
@@ -212,6 +240,14 @@ export class MultiplayerLobby {
               <button type="button" class="studio-toggle ${this.roleChoice === 'cop' ? 'on' : ''}" data-role="cop">COP</button>
               <button type="button" class="studio-toggle ${this.roleChoice === 'robber' ? 'on' : ''}" data-role="robber">ROBBER</button>
               <button type="button" class="studio-toggle ${this.roleChoice === 'auto' ? 'on' : ''}" data-role="auto">AUTO</button>
+            </div>
+
+            <div class="dock-section-label">COP CLASS</div>
+            <div class="mp-seg-row">
+              ${MP_COP_PRESETS.map(
+                (c) =>
+                  `<button type="button" class="studio-toggle ${this.copVehicleId === c.id ? 'on' : ''}" data-ccar="${c.id}">${c.label}</button>`,
+              ).join('')}
             </div>
 
             <div class="dock-section-label">ROBBER CAR</div>
@@ -271,7 +307,8 @@ export class MultiplayerLobby {
 
     const nameEl = this.container.querySelector<HTMLInputElement>('#mp-name-input');
     nameEl?.addEventListener('input', () => {
-      this.playerName = nameEl.value.toUpperCase().slice(0, 12);
+      this.playerName = sanitizeName(nameEl.value);
+      nameEl.value = this.playerName;
       this.saveName();
     });
 
@@ -323,6 +360,14 @@ export class MultiplayerLobby {
       btn.addEventListener('click', () => {
         this.roleChoice = btn.dataset.role as LobbyRoleChoice;
         this.callbacks.onUpdateProfile({ roleChoice: this.roleChoice });
+        this.render();
+      });
+    });
+
+    this.container.querySelectorAll<HTMLButtonElement>('[data-ccar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.copVehicleId = btn.dataset.ccar ?? 'patrol_t2';
+        this.callbacks.onUpdateProfile({ copVehicleId: this.copVehicleId });
         this.render();
       });
     });

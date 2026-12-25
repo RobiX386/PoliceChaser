@@ -494,22 +494,25 @@ describe('Multiplayer Cops vs. Robbers', () => {
     }
   });
 
-  it('balances Cop and Robber assignments for 2-4 players even when everyone picks the same role', () => {
+  it('balances Cop and Robber assignments for 2-6 players with unique road spawns', () => {
     const players: RoomPlayerInfo[] = [
-      { id: 'p1', name: 'Robert', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'patrol_t1', robberVehicleId: 'street_racer', isHost: true },
-      { id: 'p2', name: 'Verisor1', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'heavy_t1', robberVehicleId: 'muscle_bandit', isHost: false },
-      { id: 'p3', name: 'Verisor2', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'muscle_t1', robberVehicleId: 'street_racer', isHost: false },
+      { id: 'p1', name: 'Robert', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: true },
+      { id: 'p2', name: 'Verisor1', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false },
+      { id: 'p3', name: 'Verisor2', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'muscle_t2', robberVehicleId: 'street_racer', isHost: false },
+      { id: 'p4', name: 'Verisor3', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'hyper_t2', robberVehicleId: 'muscle_bandit', isHost: false },
+      { id: 'p5', name: 'Verisor4', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: false },
+      { id: 'p6', name: 'Verisor5', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false },
     ];
     const spawns = buildCopsRobbersSpawns(players);
-    expect(spawns.length).toBe(3);
+    expect(spawns.length).toBe(6);
     const cops = spawns.filter((s) => s.role === 'cop');
     const robbers = spawns.filter((s) => s.role === 'robber');
-    expect(cops.length).toBeGreaterThanOrEqual(1);
-    expect(robbers.length).toBeGreaterThanOrEqual(1);
+    expect(cops.length).toBe(3);
+    expect(robbers.length).toBe(3);
 
     // Every spawn should have distinct coordinates and valid maxHp
     const coords = new Set(spawns.map((s) => `${s.x},${s.z}`));
-    expect(coords.size).toBe(3);
+    expect(coords.size).toBe(6);
     for (const s of spawns) {
       expect(s.maxHp).toBeGreaterThanOrEqual(100);
     }

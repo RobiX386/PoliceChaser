@@ -62,8 +62,8 @@ function createNameplateSprite(name: string, role: MatchRole): THREE.Sprite {
   tex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
   const sprite = new THREE.Sprite(mat);
-  sprite.scale.set(4.8, 1.2, 1);
-  sprite.position.set(0, 3.1, 0);
+  sprite.scale.set(4.4, 1.05, 1);
+  sprite.position.set(0, 3.85, 0);
   return sprite;
 }
 
@@ -153,12 +153,12 @@ export class RemotePlayerManager {
         .setRotation({ x: 0, y: Math.sin(a.yaw * 0.5), z: 0, w: Math.cos(a.yaw * 0.5) });
       const body = physics.world.createRigidBody(rbDesc);
       const colDesc = physics.rapier.ColliderDesc.cuboid(
-        dims.width * 0.5,
+        dims.width * 0.46,
         dims.height * 0.45,
-        dims.length * 0.5,
+        dims.length * 0.46,
       )
-        .setRestitution(0.35)
-        .setFriction(0.05)
+        .setRestitution(0.12)
+        .setFriction(0.02)
         .setActiveEvents(physics.rapier.ActiveEvents.COLLISION_EVENTS);
       const collider = physics.world.createCollider(colDesc, body);
       physics.registerTag(collider.handle, {
