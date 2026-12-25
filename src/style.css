@@ -374,7 +374,21 @@ kbd {
   bottom: 24px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.mm-version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  color: #cbd5e1;
+  opacity: 0.36;
+  transition: opacity 0.16s ease;
+}
+
+.mm-version:hover {
+  opacity: 0.78;
 }
 
 .mm-corner-keys {

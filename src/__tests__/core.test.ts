@@ -16,6 +16,7 @@ import { ProgressionStore, getRankProgress, isVehicleUnlockedByRank } from '../g
 import { getRankForXp } from '../data/ranks';
 import { generateRoomCode } from '../net/MultiplayerClient';
 import { buildCopsRobbersSpawns, type RoomPlayerInfo } from '../net/MultiplayerTypes';
+import { APP_VERSION, APP_VERSION_SHORT } from '../data/version';
 
 describe('DamageSystem', () => {
   it('deals zero damage on gentle bumps below minimum closing speed', () => {
@@ -540,5 +541,12 @@ describe('Highway & Bridge Wall Clipping', () => {
       const distFromHwCenter = (1 - exactCornerT) * len;
       expect(Math.abs(distFromHwCenter - 10.35)).toBeLessThan(0.01);
     }
+  });
+});
+
+describe('Internal Versioning', () => {
+  it('exposes a valid semantic version string', () => {
+    expect(APP_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(APP_VERSION_SHORT).toBe(`v${APP_VERSION}`);
   });
 });

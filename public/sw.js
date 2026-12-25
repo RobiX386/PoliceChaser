@@ -1,5 +1,5 @@
-// Lightweight PWA Service Worker (Network-first so game updates load immediately, with offline cache fallback)
-const CACHE_NAME = 'policechaser-v1';
+// Lightweight PWA Service Worker (Network-first with no-cache HTML check so updates appear immediately on reopen!)
+const CACHE_NAME = 'policechaser-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,8 +22,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isNav = event.request.mode === 'navigate' || url.pathname.endsWith('.html');
+  const fetchReq = isNav ? new Request(event.request, { cache: 'no-cache' }) : event.request;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(fetchReq)
       .then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();

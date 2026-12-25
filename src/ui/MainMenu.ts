@@ -1,4 +1,5 @@
 import { CAMPAIGN_MISSIONS } from '../data/missions';
+import { APP_VERSION_LABEL, APP_VERSION_SHORT } from '../data/version';
 import { getRankProgress, type ProgressionStore } from '../gameplay/Progression';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -126,6 +127,7 @@ export class MainMenu {
         </div>
 
         <div class="mm-bottom-right">
+          <span class="mm-version" title="${APP_VERSION_LABEL}">${APP_VERSION_SHORT}</span>
           <button type="button" class="mm-dev-pill" id="mm-dev-btn" title="Developer Tools">DEV</button>
         </div>
       </div>
