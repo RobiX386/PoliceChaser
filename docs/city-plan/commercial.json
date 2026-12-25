@@ -1,0 +1,7755 @@
+{
+  "district": "commercial",
+  "summary": "Sunlit coastal California commercial & midtown core anchored by the U-shaped Bayview Plaza Shopping Mall with central glass atrium dome and food-court fountain, a 64-stall landscaped Grand Parking Lot with open Auto Repair canopy, retro Sunset Chrome Diner & Coffee drive-thrus, Exotic Auto Showroom with canalfront promenade, Art-Deco Cinema & boutiques, Expressway Gas & Car Wash, and a neighborhood retail strip with gazebo mini-park.",
+  "surfaces": [
+    {
+      "id": "com_p1_base",
+      "kind": "concrete_plaza",
+      "x": 35.94,
+      "z": 60,
+      "w": 73.88,
+      "d": 52,
+      "angle": 0,
+      "points": [
+        [
+          -1,
+          34
+        ],
+        [
+          72.88,
+          34
+        ],
+        [
+          58.58,
+          86
+        ],
+        [
+          -1,
+          86
+        ]
+      ],
+      "color": "#dbd3c5"
+    },
+    {
+      "id": "com_p1_canal_lawn",
+      "kind": "lawn",
+      "x": 1.5,
+      "z": 60,
+      "w": 5,
+      "d": 52,
+      "angle": 0,
+      "color": "#6ca44c"
+    },
+    {
+      "id": "com_p1_canal_walk",
+      "kind": "walkway",
+      "x": 6.5,
+      "z": 60,
+      "w": 5,
+      "d": 52,
+      "angle": 0,
+      "color": "#cec2ac"
+    },
+    {
+      "id": "com_p1_planter_n",
+      "kind": "flowerbed",
+      "x": 10.2,
+      "z": 46,
+      "w": 2.2,
+      "d": 18,
+      "angle": 0,
+      "color": "#9c6b49"
+    },
+    {
+      "id": "com_p1_planter_s",
+      "kind": "flowerbed",
+      "x": 10.2,
+      "z": 72,
+      "w": 2.2,
+      "d": 18,
+      "angle": 0,
+      "color": "#9c6b49"
+    },
+    {
+      "id": "com_p1_east_lawn",
+      "kind": "lawn",
+      "x": 62.94,
+      "z": 60,
+      "w": 19.88,
+      "d": 52,
+      "angle": 0,
+      "points": [
+        [
+          59,
+          34
+        ],
+        [
+          72.88,
+          34
+        ],
+        [
+          58.58,
+          86
+        ],
+        [
+          53,
+          86
+        ],
+        [
+          57,
+          60
+        ]
+      ],
+      "color": "#6ea54f"
+    },
+    {
+      "id": "com_p1_east_flowers",
+      "kind": "flowerbed",
+      "x": 65.44,
+      "z": 46,
+      "w": 10.88,
+      "d": 18,
+      "angle": 0,
+      "points": [
+        [
+          61,
+          37
+        ],
+        [
+          70.88,
+          37
+        ],
+        [
+          65,
+          55
+        ],
+        [
+          60,
+          55
+        ]
+      ],
+      "color": "#a46c48"
+    },
+    {
+      "id": "com_p1_parking_lot",
+      "kind": "asphalt_lot",
+      "x": 27.5,
+      "z": 73.5,
+      "w": 31,
+      "d": 21,
+      "angle": 0,
+      "color": "#48505b"
+    },
+    {
+      "id": "com_p1_south_apron",
+      "kind": "driveway",
+      "x": 28,
+      "z": 84.5,
+      "w": 9,
+      "d": 4,
+      "angle": 0,
+      "color": "#545d6a"
+    },
+    {
+      "id": "com_p1_drivethru_lane",
+      "kind": "driveway",
+      "x": 45.13,
+      "z": 59.42,
+      "w": 23.93,
+      "d": 54.52,
+      "angle": 0,
+      "points": [
+        [
+          33.16,
+          35.84
+        ],
+        [
+          37.11,
+          39.44
+        ],
+        [
+          45.33,
+          40.51
+        ],
+        [
+          51.02,
+          42.68
+        ],
+        [
+          51.91,
+          48.17
+        ],
+        [
+          51.42,
+          55.7
+        ],
+        [
+          49.94,
+          64.53
+        ],
+        [
+          47.97,
+          74.4
+        ],
+        [
+          44.99,
+          85.32
+        ],
+        [
+          50.01,
+          86.68
+        ],
+        [
+          53.03,
+          75.6
+        ],
+        [
+          55.06,
+          65.47
+        ],
+        [
+          56.58,
+          56.3
+        ],
+        [
+          57.09,
+          47.83
+        ],
+        [
+          54.98,
+          39.32
+        ],
+        [
+          46.67,
+          35.49
+        ],
+        [
+          38.89,
+          34.56
+        ],
+        [
+          36.84,
+          32.16
+        ]
+      ],
+      "color": "#58606d"
+    },
+    {
+      "id": "com_p1_patio",
+      "kind": "patio",
+      "x": 18,
+      "z": 52,
+      "w": 13,
+      "d": 18,
+      "angle": 0,
+      "color": "#e8cfa9"
+    },
+    {
+      "id": "com_p2_base",
+      "kind": "concrete_plaza",
+      "x": 129.06,
+      "z": 62,
+      "w": 95.88,
+      "d": 56,
+      "angle": 0,
+      "points": [
+        [
+          96.52,
+          34
+        ],
+        [
+          177,
+          34
+        ],
+        [
+          177,
+          90
+        ],
+        [
+          81.12,
+          90
+        ]
+      ],
+      "color": "#e3dacb"
+    },
+    {
+      "id": "com_p2_west_lawn",
+      "kind": "lawn",
+      "x": 92.31,
+      "z": 61.25,
+      "w": 22.38,
+      "d": 54.5,
+      "angle": 0,
+      "points": [
+        [
+          96.52,
+          34
+        ],
+        [
+          103.5,
+          34
+        ],
+        [
+          91.5,
+          88.5
+        ],
+        [
+          81.12,
+          88.5
+        ]
+      ],
+      "color": "#6ba44c"
+    },
+    {
+      "id": "com_p2_west_walk",
+      "kind": "walkway",
+      "x": 93.51,
+      "z": 62.05,
+      "w": 16.3,
+      "d": 54.79,
+      "angle": 0,
+      "points": [
+        [
+          98.34,
+          34.65
+        ],
+        [
+          94.34,
+          53.62
+        ],
+        [
+          89.35,
+          73.58
+        ],
+        [
+          85.36,
+          88.56
+        ],
+        [
+          88.64,
+          89.44
+        ],
+        [
+          92.65,
+          74.42
+        ],
+        [
+          97.66,
+          54.38
+        ],
+        [
+          101.66,
+          35.35
+        ]
+      ],
+      "color": "#d3c7b2"
+    },
+    {
+      "id": "com_p2_service_lot",
+      "kind": "asphalt_lot",
+      "x": 140,
+      "z": 37.8,
+      "w": 72,
+      "d": 7.2,
+      "angle": 0,
+      "color": "#4d5460"
+    },
+    {
+      "id": "com_p2_east_lot",
+      "kind": "asphalt_lot",
+      "x": 171.5,
+      "z": 56,
+      "w": 10,
+      "d": 32,
+      "angle": 0,
+      "color": "#4d5460"
+    },
+    {
+      "id": "com_p2_foodcourt_patio",
+      "kind": "patio",
+      "x": 132,
+      "z": 80.5,
+      "w": 76,
+      "d": 18.5,
+      "angle": 0,
+      "color": "#ecd9bd"
+    },
+    {
+      "id": "com_p2_entry_carpet",
+      "kind": "walkway",
+      "x": 132,
+      "z": 80,
+      "w": 12,
+      "d": 20,
+      "angle": 0,
+      "color": "#d6c6ad"
+    },
+    {
+      "id": "com_p2_fountain_ring",
+      "kind": "concrete_plaza",
+      "x": 132,
+      "z": 79.5,
+      "w": 11.6,
+      "d": 11.6,
+      "angle": 0,
+      "points": [
+        [
+          137.8,
+          79.5
+        ],
+        [
+          137.52,
+          81.29
+        ],
+        [
+          136.69,
+          82.91
+        ],
+        [
+          135.41,
+          84.19
+        ],
+        [
+          133.79,
+          85.02
+        ],
+        [
+          132,
+          85.3
+        ],
+        [
+          130.21,
+          85.02
+        ],
+        [
+          128.59,
+          84.19
+        ],
+        [
+          127.31,
+          82.91
+        ],
+        [
+          126.48,
+          81.29
+        ],
+        [
+          126.2,
+          79.5
+        ],
+        [
+          126.48,
+          77.71
+        ],
+        [
+          127.31,
+          76.09
+        ],
+        [
+          128.59,
+          74.81
+        ],
+        [
+          130.21,
+          73.98
+        ],
+        [
+          132,
+          73.7
+        ],
+        [
+          133.79,
+          73.98
+        ],
+        [
+          135.41,
+          74.81
+        ],
+        [
+          136.69,
+          76.09
+        ],
+        [
+          137.52,
+          77.71
+        ]
+      ],
+      "color": "#f3ece0"
+    },
+    {
+      "id": "com_p2_planter_0",
+      "kind": "flowerbed",
+      "x": 105,
+      "z": 84,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p2_planter_1",
+      "kind": "flowerbed",
+      "x": 119,
+      "z": 86.5,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p2_planter_2",
+      "kind": "flowerbed",
+      "x": 145,
+      "z": 86.5,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p2_planter_3",
+      "kind": "flowerbed",
+      "x": 159,
+      "z": 84,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p2_planter_4",
+      "kind": "flowerbed",
+      "x": 125,
+      "z": 74,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p2_planter_5",
+      "kind": "flowerbed",
+      "x": 139,
+      "z": 74,
+      "w": 4.6,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p3_base",
+      "kind": "concrete_plaza",
+      "x": 218.5,
+      "z": 62,
+      "w": 39,
+      "d": 56,
+      "angle": 0,
+      "color": "#ddd5c7"
+    },
+    {
+      "id": "com_p3_walkway",
+      "kind": "walkway",
+      "x": 203.5,
+      "z": 62,
+      "w": 9,
+      "d": 56,
+      "angle": 0,
+      "color": "#d2c6b3"
+    },
+    {
+      "id": "com_p3_cinema_patio",
+      "kind": "patio",
+      "x": 204.5,
+      "z": 46.5,
+      "w": 7,
+      "d": 17,
+      "angle": 0,
+      "color": "#e2b9a4"
+    },
+    {
+      "id": "com_p3_rear_lot",
+      "kind": "asphalt_lot",
+      "x": 232.5,
+      "z": 62,
+      "w": 7,
+      "d": 52,
+      "angle": 0,
+      "color": "#4b525e"
+    },
+    {
+      "id": "com_p3_hw_buffer",
+      "kind": "lawn",
+      "x": 237.5,
+      "z": 62,
+      "w": 4,
+      "d": 56,
+      "angle": 0,
+      "color": "#6ba34b"
+    },
+    {
+      "id": "com_p3_south_planter",
+      "kind": "flowerbed",
+      "x": 204.5,
+      "z": 87.5,
+      "w": 7.5,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p4_base",
+      "kind": "concrete_plaza",
+      "x": 26.34,
+      "z": 146,
+      "w": 54.67,
+      "d": 68,
+      "angle": 0,
+      "points": [
+        [
+          -1,
+          112
+        ],
+        [
+          53.67,
+          112
+        ],
+        [
+          47.62,
+          180
+        ],
+        [
+          -1,
+          180
+        ]
+      ],
+      "color": "#dad3c7"
+    },
+    {
+      "id": "com_p4_canal_lawn",
+      "kind": "lawn",
+      "x": 2.2,
+      "z": 146,
+      "w": 6.4,
+      "d": 68,
+      "angle": 0,
+      "color": "#69a34b"
+    },
+    {
+      "id": "com_p4_canal_walk",
+      "kind": "walkway",
+      "x": 8.5,
+      "z": 146,
+      "w": 6.2,
+      "d": 68,
+      "angle": 0,
+      "color": "#d1c4ae"
+    },
+    {
+      "id": "com_p4_canal_flowers_n",
+      "kind": "flowerbed",
+      "x": 12.6,
+      "z": 128,
+      "w": 2,
+      "d": 22,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p4_canal_flowers_s",
+      "kind": "flowerbed",
+      "x": 12.6,
+      "z": 162,
+      "w": 2,
+      "d": 22,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p4_showroom_lot",
+      "kind": "asphalt_lot",
+      "x": 33.34,
+      "z": 146,
+      "w": 38.67,
+      "d": 66,
+      "angle": 0,
+      "points": [
+        [
+          14,
+          113
+        ],
+        [
+          52.67,
+          113
+        ],
+        [
+          46.62,
+          179
+        ],
+        [
+          14,
+          179
+        ]
+      ],
+      "color": "#434a55"
+    },
+    {
+      "id": "com_p4_display_plinth",
+      "kind": "patio",
+      "x": 42.23,
+      "z": 145.5,
+      "w": 18.47,
+      "d": 61,
+      "angle": 0,
+      "points": [
+        [
+          37,
+          115
+        ],
+        [
+          51.47,
+          115
+        ],
+        [
+          45.42,
+          176
+        ],
+        [
+          33,
+          176
+        ]
+      ],
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "com_p5_lawn_border",
+      "kind": "lawn",
+      "x": 123.73,
+      "z": 147,
+      "w": 106.53,
+      "d": 67,
+      "angle": 0,
+      "points": [
+        [
+          76.42,
+          113.5
+        ],
+        [
+          177,
+          113.5
+        ],
+        [
+          177,
+          180.5
+        ],
+        [
+          70.47,
+          180.5
+        ]
+      ],
+      "color": "#6aa34c"
+    },
+    {
+      "id": "com_p5_asphalt",
+      "kind": "asphalt_lot",
+      "x": 123.74,
+      "z": 147,
+      "w": 102.13,
+      "d": 62,
+      "angle": 0,
+      "points": [
+        [
+          78.62,
+          116
+        ],
+        [
+          174.8,
+          116
+        ],
+        [
+          174.8,
+          178
+        ],
+        [
+          72.67,
+          178
+        ]
+      ],
+      "color": "#414852"
+    },
+    {
+      "id": "com_p5_entry_n_main",
+      "kind": "driveway",
+      "x": 125,
+      "z": 115,
+      "w": 12,
+      "d": 4,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_entry_n_west",
+      "kind": "driveway",
+      "x": 96,
+      "z": 115,
+      "w": 9,
+      "d": 4,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_entry_n_east",
+      "kind": "driveway",
+      "x": 154,
+      "z": 115,
+      "w": 9,
+      "d": 4,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_entry_s_main",
+      "kind": "driveway",
+      "x": 125,
+      "z": 179,
+      "w": 12,
+      "d": 4,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_entry_e",
+      "kind": "driveway",
+      "x": 175.8,
+      "z": 147,
+      "w": 4,
+      "d": 10,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_entry_w",
+      "kind": "driveway",
+      "x": 74.25,
+      "z": 147,
+      "w": 5,
+      "d": 10,
+      "angle": 0,
+      "color": "#4c5460"
+    },
+    {
+      "id": "com_p5_repair_pad",
+      "kind": "concrete_plaza",
+      "x": 125,
+      "z": 147,
+      "w": 16,
+      "d": 12,
+      "angle": 0,
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "com_p5_island_lawn_0",
+      "kind": "lawn",
+      "x": 80.8,
+      "z": 120.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_0",
+      "kind": "flowerbed",
+      "x": 80.8,
+      "z": 120.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_1",
+      "kind": "lawn",
+      "x": 117.2,
+      "z": 120.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_1",
+      "kind": "flowerbed",
+      "x": 117.2,
+      "z": 120.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_2",
+      "kind": "lawn",
+      "x": 132.8,
+      "z": 120.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_2",
+      "kind": "flowerbed",
+      "x": 132.8,
+      "z": 120.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_3",
+      "kind": "lawn",
+      "x": 169.4,
+      "z": 120.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_3",
+      "kind": "flowerbed",
+      "x": 169.4,
+      "z": 120.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_4",
+      "kind": "lawn",
+      "x": 80.8,
+      "z": 135.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_4",
+      "kind": "flowerbed",
+      "x": 80.8,
+      "z": 135.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_5",
+      "kind": "lawn",
+      "x": 107.8,
+      "z": 135.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_5",
+      "kind": "flowerbed",
+      "x": 107.8,
+      "z": 135.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_6",
+      "kind": "lawn",
+      "x": 142.2,
+      "z": 135.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_6",
+      "kind": "flowerbed",
+      "x": 142.2,
+      "z": 135.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_7",
+      "kind": "lawn",
+      "x": 169.4,
+      "z": 135.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_7",
+      "kind": "flowerbed",
+      "x": 169.4,
+      "z": 135.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_8",
+      "kind": "lawn",
+      "x": 80.8,
+      "z": 158.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_8",
+      "kind": "flowerbed",
+      "x": 80.8,
+      "z": 158.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_9",
+      "kind": "lawn",
+      "x": 107.8,
+      "z": 158.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_9",
+      "kind": "flowerbed",
+      "x": 107.8,
+      "z": 158.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_10",
+      "kind": "lawn",
+      "x": 142.2,
+      "z": 158.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_10",
+      "kind": "flowerbed",
+      "x": 142.2,
+      "z": 158.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_11",
+      "kind": "lawn",
+      "x": 169.4,
+      "z": 158.2,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_11",
+      "kind": "flowerbed",
+      "x": 169.4,
+      "z": 158.2,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_12",
+      "kind": "lawn",
+      "x": 80.8,
+      "z": 173.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_12",
+      "kind": "flowerbed",
+      "x": 80.8,
+      "z": 173.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_13",
+      "kind": "lawn",
+      "x": 117.2,
+      "z": 173.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_13",
+      "kind": "flowerbed",
+      "x": 117.2,
+      "z": 173.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_14",
+      "kind": "lawn",
+      "x": 132.8,
+      "z": 173.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_14",
+      "kind": "flowerbed",
+      "x": 132.8,
+      "z": 173.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p5_island_lawn_15",
+      "kind": "lawn",
+      "x": 169.4,
+      "z": 173.8,
+      "w": 3.4,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#6aa44c"
+    },
+    {
+      "id": "com_p5_island_bed_15",
+      "kind": "flowerbed",
+      "x": 169.4,
+      "z": 173.8,
+      "w": 2.4,
+      "d": 3.8,
+      "angle": 0,
+      "color": "#9d6b47"
+    },
+    {
+      "id": "com_p6_base",
+      "kind": "concrete_plaza",
+      "x": 218.5,
+      "z": 147,
+      "w": 39,
+      "d": 66,
+      "angle": 0,
+      "color": "#ddd5c7"
+    },
+    {
+      "id": "com_p6_hw_lawn",
+      "kind": "lawn",
+      "x": 237.2,
+      "z": 147,
+      "w": 4.4,
+      "d": 66,
+      "angle": 0,
+      "color": "#6ba34b"
+    },
+    {
+      "id": "com_p6_coffee_drivethru",
+      "kind": "driveway",
+      "x": 215.74,
+      "z": 129.75,
+      "w": 32.47,
+      "d": 27.5,
+      "angle": 0,
+      "points": [
+        [
+          199.5,
+          121
+        ],
+        [
+          213.91,
+          121
+        ],
+        [
+          226.03,
+          121.81
+        ],
+        [
+          227.04,
+          125.42
+        ],
+        [
+          227.03,
+          133.59
+        ],
+        [
+          225.97,
+          137.72
+        ],
+        [
+          213.91,
+          138.5
+        ],
+        [
+          199.5,
+          138.5
+        ],
+        [
+          199.5,
+          143.5
+        ],
+        [
+          214.09,
+          143.5
+        ],
+        [
+          228.03,
+          142.28
+        ],
+        [
+          231.97,
+          134.41
+        ],
+        [
+          231.96,
+          124.58
+        ],
+        [
+          227.97,
+          117.19
+        ],
+        [
+          214.09,
+          116
+        ],
+        [
+          199.5,
+          116
+        ]
+      ],
+      "color": "#58606d"
+    },
+    {
+      "id": "com_p6_coffee_patio",
+      "kind": "patio",
+      "x": 206.5,
+      "z": 129.5,
+      "w": 11.5,
+      "d": 14,
+      "angle": 0,
+      "color": "#ead0aa"
+    },
+    {
+      "id": "com_p6_coffee_flowers_n",
+      "kind": "flowerbed",
+      "x": 207,
+      "z": 115,
+      "w": 14,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p6_arcade_lot",
+      "kind": "asphalt_lot",
+      "x": 216,
+      "z": 151.5,
+      "w": 32,
+      "d": 13,
+      "angle": 0,
+      "color": "#48505b"
+    },
+    {
+      "id": "com_p6_arcade_patio",
+      "kind": "patio",
+      "x": 207,
+      "z": 169.5,
+      "w": 14,
+      "d": 19,
+      "angle": 0,
+      "color": "#e0d2be"
+    },
+    {
+      "id": "com_p6_arcade_planter",
+      "kind": "flowerbed",
+      "x": 203,
+      "z": 177.5,
+      "w": 6.5,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p7_west_lawn",
+      "kind": "lawn",
+      "x": 1.2,
+      "z": 220,
+      "w": 4.4,
+      "d": 32,
+      "angle": 0,
+      "color": "#6aa34b"
+    },
+    {
+      "id": "com_p7_west_walk",
+      "kind": "walkway",
+      "x": 5.2,
+      "z": 220,
+      "w": 3.6,
+      "d": 32,
+      "angle": 0,
+      "color": "#d0c4ae"
+    },
+    {
+      "id": "com_p7_asphalt",
+      "kind": "asphalt_lot",
+      "x": 27,
+      "z": 220,
+      "w": 40,
+      "d": 32,
+      "angle": 0,
+      "color": "#454c57"
+    },
+    {
+      "id": "com_p7_fuel_pad",
+      "kind": "concrete_plaza",
+      "x": 23.5,
+      "z": 214.5,
+      "w": 19,
+      "d": 12.5,
+      "angle": 0,
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "com_p7_carwash_lane",
+      "kind": "driveway",
+      "x": 26,
+      "z": 231.5,
+      "w": 36,
+      "d": 5.5,
+      "angle": 0,
+      "color": "#596370"
+    },
+    {
+      "id": "com_p7_nw_bed",
+      "kind": "flowerbed",
+      "x": 10.5,
+      "z": 205.8,
+      "w": 6.5,
+      "d": 2.8,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p7_ne_bed",
+      "kind": "flowerbed",
+      "x": 42.5,
+      "z": 205.8,
+      "w": 6.5,
+      "d": 2.8,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p8_retail_base",
+      "kind": "concrete_plaza",
+      "x": 103,
+      "z": 220,
+      "w": 66,
+      "d": 32,
+      "angle": 0,
+      "color": "#dcd3c4"
+    },
+    {
+      "id": "com_p8_retail_lot",
+      "kind": "asphalt_lot",
+      "x": 103,
+      "z": 210,
+      "w": 60,
+      "d": 11,
+      "angle": 0,
+      "color": "#49505c"
+    },
+    {
+      "id": "com_p8_retail_walk",
+      "kind": "walkway",
+      "x": 103,
+      "z": 217.8,
+      "w": 63,
+      "d": 4.6,
+      "angle": 0,
+      "color": "#e8decd"
+    },
+    {
+      "id": "com_p8_entry_w",
+      "kind": "driveway",
+      "x": 83,
+      "z": 204.8,
+      "w": 8,
+      "d": 3,
+      "angle": 0,
+      "color": "#545c68"
+    },
+    {
+      "id": "com_p8_entry_e",
+      "kind": "driveway",
+      "x": 123,
+      "z": 204.8,
+      "w": 8,
+      "d": 3,
+      "angle": 0,
+      "color": "#545c68"
+    },
+    {
+      "id": "com_p8_park_lawn",
+      "kind": "lawn",
+      "x": 156.5,
+      "z": 220,
+      "w": 41,
+      "d": 32,
+      "angle": 0,
+      "color": "#69a54c"
+    },
+    {
+      "id": "com_p8_park_walk_ew",
+      "kind": "walkway",
+      "x": 156.5,
+      "z": 220,
+      "w": 41,
+      "d": 3.4,
+      "angle": 0,
+      "color": "#d9cdb7"
+    },
+    {
+      "id": "com_p8_park_walk_ns",
+      "kind": "walkway",
+      "x": 156,
+      "z": 220,
+      "w": 3.4,
+      "d": 32,
+      "angle": 0,
+      "color": "#d9cdb7"
+    },
+    {
+      "id": "com_p8_gazebo_patio",
+      "kind": "patio",
+      "x": 156,
+      "z": 220,
+      "w": 12.8,
+      "d": 12.8,
+      "angle": 0,
+      "points": [
+        [
+          162.4,
+          220
+        ],
+        [
+          162.09,
+          221.98
+        ],
+        [
+          161.18,
+          223.76
+        ],
+        [
+          159.76,
+          225.18
+        ],
+        [
+          157.98,
+          226.09
+        ],
+        [
+          156,
+          226.4
+        ],
+        [
+          154.02,
+          226.09
+        ],
+        [
+          152.24,
+          225.18
+        ],
+        [
+          150.82,
+          223.76
+        ],
+        [
+          149.91,
+          221.98
+        ],
+        [
+          149.6,
+          220
+        ],
+        [
+          149.91,
+          218.02
+        ],
+        [
+          150.82,
+          216.24
+        ],
+        [
+          152.24,
+          214.82
+        ],
+        [
+          154.02,
+          213.91
+        ],
+        [
+          156,
+          213.6
+        ],
+        [
+          157.98,
+          213.91
+        ],
+        [
+          159.76,
+          214.82
+        ],
+        [
+          161.18,
+          216.24
+        ],
+        [
+          162.09,
+          218.02
+        ]
+      ],
+      "color": "#ebd9bd"
+    },
+    {
+      "id": "com_p8_fountain_pad",
+      "kind": "concrete_plaza",
+      "x": 170,
+      "z": 211,
+      "w": 8,
+      "d": 8,
+      "angle": 0,
+      "points": [
+        [
+          174,
+          211
+        ],
+        [
+          173.7,
+          212.53
+        ],
+        [
+          172.83,
+          213.83
+        ],
+        [
+          171.53,
+          214.7
+        ],
+        [
+          170,
+          215
+        ],
+        [
+          168.47,
+          214.7
+        ],
+        [
+          167.17,
+          213.83
+        ],
+        [
+          166.3,
+          212.53
+        ],
+        [
+          166,
+          211
+        ],
+        [
+          166.3,
+          209.47
+        ],
+        [
+          167.17,
+          208.17
+        ],
+        [
+          168.47,
+          207.3
+        ],
+        [
+          170,
+          207
+        ],
+        [
+          171.53,
+          207.3
+        ],
+        [
+          172.83,
+          208.17
+        ],
+        [
+          173.7,
+          209.47
+        ]
+      ],
+      "color": "#e4dccd"
+    },
+    {
+      "id": "com_p8_flowerbed_0",
+      "kind": "flowerbed",
+      "x": 146,
+      "z": 212,
+      "w": 5.5,
+      "d": 3.4,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p8_flowerbed_1",
+      "kind": "flowerbed",
+      "x": 146,
+      "z": 228,
+      "w": 5.5,
+      "d": 3.4,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p8_flowerbed_2",
+      "kind": "flowerbed",
+      "x": 166,
+      "z": 228,
+      "w": 5.5,
+      "d": 3.4,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p8_flowerbed_3",
+      "kind": "flowerbed",
+      "x": 171,
+      "z": 227,
+      "w": 5.5,
+      "d": 3.4,
+      "angle": 0,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p9_lawn",
+      "kind": "lawn",
+      "x": 219.5,
+      "z": 221.75,
+      "w": 40,
+      "d": 35.5,
+      "angle": 0,
+      "points": [
+        [
+          199.5,
+          204
+        ],
+        [
+          239.5,
+          204
+        ],
+        [
+          239.5,
+          206
+        ],
+        [
+          239.09,
+          211.24
+        ],
+        [
+          237.86,
+          216.35
+        ],
+        [
+          235.85,
+          221.21
+        ],
+        [
+          233.1,
+          225.69
+        ],
+        [
+          229.69,
+          229.69
+        ],
+        [
+          225.69,
+          233.1
+        ],
+        [
+          221.21,
+          235.85
+        ],
+        [
+          216.35,
+          237.86
+        ],
+        [
+          211.24,
+          239.09
+        ],
+        [
+          206,
+          239.5
+        ],
+        [
+          199.5,
+          239.5
+        ]
+      ],
+      "color": "#6ca44c"
+    },
+    {
+      "id": "com_p9_plaza",
+      "kind": "concrete_plaza",
+      "x": 216.25,
+      "z": 218.5,
+      "w": 30.5,
+      "d": 26,
+      "angle": 0,
+      "points": [
+        [
+          201,
+          205.5
+        ],
+        [
+          231.5,
+          205.5
+        ],
+        [
+          231.42,
+          208.04
+        ],
+        [
+          230.67,
+          212.47
+        ],
+        [
+          229.15,
+          216.69
+        ],
+        [
+          226.91,
+          220.59
+        ],
+        [
+          224.03,
+          224.03
+        ],
+        [
+          220.59,
+          226.91
+        ],
+        [
+          216.69,
+          229.15
+        ],
+        [
+          212.47,
+          230.67
+        ],
+        [
+          208.04,
+          231.42
+        ],
+        [
+          201,
+          231.5
+        ]
+      ],
+      "color": "#e3dacb"
+    },
+    {
+      "id": "com_p9_fountain_patio",
+      "kind": "patio",
+      "x": 213.5,
+      "z": 217,
+      "w": 12.4,
+      "d": 12.22,
+      "angle": 0,
+      "points": [
+        [
+          219.7,
+          217
+        ],
+        [
+          219.33,
+          219.12
+        ],
+        [
+          218.25,
+          220.99
+        ],
+        [
+          216.6,
+          222.37
+        ],
+        [
+          214.58,
+          223.11
+        ],
+        [
+          212.42,
+          223.11
+        ],
+        [
+          210.4,
+          222.37
+        ],
+        [
+          208.75,
+          220.99
+        ],
+        [
+          207.67,
+          219.12
+        ],
+        [
+          207.3,
+          217
+        ],
+        [
+          207.67,
+          214.88
+        ],
+        [
+          208.75,
+          213.01
+        ],
+        [
+          210.4,
+          211.63
+        ],
+        [
+          212.42,
+          210.89
+        ],
+        [
+          214.58,
+          210.89
+        ],
+        [
+          216.6,
+          211.63
+        ],
+        [
+          218.25,
+          213.01
+        ],
+        [
+          219.33,
+          214.88
+        ]
+      ],
+      "color": "#ecd9bd"
+    },
+    {
+      "id": "com_p9_walk_w",
+      "kind": "walkway",
+      "x": 205,
+      "z": 217,
+      "w": 11,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#d6cab4"
+    },
+    {
+      "id": "com_p9_walk_n",
+      "kind": "walkway",
+      "x": 213.5,
+      "z": 209.5,
+      "w": 3.6,
+      "d": 11,
+      "angle": 0,
+      "color": "#d6cab4"
+    },
+    {
+      "id": "com_p9_flowerbed_0",
+      "kind": "flowerbed",
+      "x": 232,
+      "z": 213,
+      "w": 5,
+      "d": 2.8,
+      "angle": -0.78,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p9_flowerbed_1",
+      "kind": "flowerbed",
+      "x": 225,
+      "z": 224,
+      "w": 5,
+      "d": 2.8,
+      "angle": -0.78,
+      "color": "#9e6b48"
+    },
+    {
+      "id": "com_p9_flowerbed_2",
+      "kind": "flowerbed",
+      "x": 214,
+      "z": 232,
+      "w": 5,
+      "d": 2.8,
+      "angle": -0.78,
+      "color": "#9e6b48"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "com_p1_sunset_diner",
+      "name": "Sunset Chrome Diner",
+      "kind": "diner",
+      "polygon": [
+        [
+          27,
+          44
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          49,
+          46
+        ],
+        [
+          49,
+          57
+        ],
+        [
+          47,
+          59
+        ],
+        [
+          27,
+          59
+        ],
+        [
+          25,
+          57
+        ],
+        [
+          25,
+          46
+        ]
+      ],
+      "floors": 1,
+      "color": "#f5efe4",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#dc2626",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#dc2626",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "S",
+          "color": "#dc2626",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "W",
+          "color": "#0ea5e9",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "E",
+          "color": "#0ea5e9",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit",
+        "vent",
+        "skylight"
+      ],
+      "driveThrough": false,
+      "x": 37,
+      "z": 51.5,
+      "w": 24,
+      "d": 15,
+      "angle": 0
+    },
+    {
+      "id": "com_p1_drivethru_canopy",
+      "name": "Diner Drive-Thru Canopy",
+      "kind": "gas_canopy",
+      "x": 53.8,
+      "z": 53,
+      "w": 5.6,
+      "d": 9.5,
+      "angle": 0.08,
+      "floors": 1,
+      "color": "#e0f2fe",
+      "roofStyle": "canopy",
+      "roofColor": "#0284c7",
+      "rooftopDetails": [
+        "billboard"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "com_p1_gelato_shop",
+      "name": "Canal Gelato & Bakery",
+      "kind": "shop",
+      "x": 19.5,
+      "z": 38.5,
+      "w": 14,
+      "d": 7,
+      "angle": 0,
+      "floors": 1,
+      "color": "#fae0c8",
+      "roofStyle": "terracotta",
+      "roofColor": "#c85a3a",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#f97316",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "N",
+          "color": "#f97316",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_mall_main",
+      "name": "Bayview Plaza Shopping Mall",
+      "kind": "mall",
+      "polygon": [
+        [
+          104,
+          42
+        ],
+        [
+          164,
+          42
+        ],
+        [
+          164,
+          65
+        ],
+        [
+          157,
+          65
+        ],
+        [
+          157,
+          63
+        ],
+        [
+          107,
+          63
+        ],
+        [
+          107,
+          65
+        ],
+        [
+          99,
+          65
+        ]
+      ],
+      "floors": 2,
+      "color": "#f3e7d5",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#cec5b6",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#0284c7",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "W",
+          "color": "#0ea5e9",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "E",
+          "color": "#0ea5e9",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "skylight",
+        "ac_unit",
+        "billboard",
+        "solar",
+        "vent"
+      ],
+      "driveThrough": false,
+      "x": 131.5,
+      "z": 53.5,
+      "w": 65,
+      "d": 23,
+      "angle": 0
+    },
+    {
+      "id": "com_p2_mall_atrium",
+      "name": "Bayview Plaza Glass Atrium Dome",
+      "kind": "mall",
+      "x": 132,
+      "z": 53,
+      "w": 18,
+      "d": 18,
+      "radius": 9,
+      "angle": 0,
+      "floors": 3,
+      "color": "#dff2fb",
+      "roofStyle": "glass_atrium",
+      "roofColor": "#38bdf8",
+      "rooftopDetails": [
+        "skylight"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_1",
+      "name": "Bayview Fashion Anchor",
+      "kind": "mall",
+      "x": 103,
+      "z": 69.5,
+      "w": 11,
+      "d": 10,
+      "angle": 0,
+      "floors": 2,
+      "color": "#f5e2cf",
+      "roofStyle": "terracotta",
+      "roofColor": "#c46346",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#ef4444",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "W",
+          "color": "#ef4444",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_2",
+      "name": "Surf & Coast Outfitters",
+      "kind": "mall",
+      "x": 113.5,
+      "z": 67.5,
+      "w": 10,
+      "d": 8.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#e6f4f1",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#b8b0a2",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#06b6d4",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_3",
+      "name": "Sunburst Jewelry",
+      "kind": "mall",
+      "x": 123,
+      "z": 66.2,
+      "w": 9,
+      "d": 6.2,
+      "angle": 0,
+      "floors": 1,
+      "color": "#fef3c7",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#b8b0a2",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#f59e0b",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_4",
+      "name": "Dolce Gelato & Crepes",
+      "kind": "mall",
+      "x": 141,
+      "z": 66.2,
+      "w": 9,
+      "d": 6.2,
+      "angle": 0,
+      "floors": 1,
+      "color": "#dcfce7",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#b8b0a2",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#10b981",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_5",
+      "name": "Metro Tech & Audio",
+      "kind": "mall",
+      "x": 150.5,
+      "z": 67.5,
+      "w": 10,
+      "d": 8.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#e0e7ff",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#b8b0a2",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#3b82f6",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p2_bay_6",
+      "name": "Marina Department Store",
+      "kind": "mall",
+      "x": 161,
+      "z": 69.5,
+      "w": 11,
+      "d": 10,
+      "angle": 0,
+      "floors": 2,
+      "color": "#fce7f3",
+      "roofStyle": "terracotta",
+      "roofColor": "#c46346",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#ec4899",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "E",
+          "color": "#ec4899",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p3_cinema",
+      "name": "Bayview Grand Cinema",
+      "kind": "shop",
+      "polygon": [
+        [
+          209,
+          36
+        ],
+        [
+          228,
+          36
+        ],
+        [
+          228,
+          56
+        ],
+        [
+          209,
+          56
+        ],
+        [
+          209,
+          52
+        ],
+        [
+          207.5,
+          51
+        ],
+        [
+          207.5,
+          41
+        ],
+        [
+          209,
+          40
+        ]
+      ],
+      "floors": 2,
+      "color": "#f5e6c8",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#475569",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#dc2626",
+          "stripeColor": "#facc15"
+        },
+        {
+          "side": "N",
+          "color": "#dc2626",
+          "stripeColor": "#facc15"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit",
+        "vent"
+      ],
+      "driveThrough": false,
+      "x": 217.75,
+      "z": 46,
+      "w": 20.5,
+      "d": 20,
+      "angle": 0
+    },
+    {
+      "id": "com_p3_boutique_1",
+      "name": "Soleil Surf & Apparel",
+      "kind": "shop",
+      "x": 218.5,
+      "z": 62,
+      "w": 19,
+      "d": 11,
+      "angle": 0,
+      "floors": 2,
+      "color": "#f7c9ba",
+      "roofStyle": "terracotta",
+      "roofColor": "#c86446",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#0284c7",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "skylight"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p3_boutique_2",
+      "name": "Midtown Vinyl & Books",
+      "kind": "shop",
+      "x": 219,
+      "z": 72.5,
+      "w": 18,
+      "d": 10,
+      "angle": 0,
+      "floors": 2,
+      "color": "#d4edd9",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#94a3b8",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#16a34a",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p3_boutique_3",
+      "name": "Velvet Espresso & Pastry",
+      "kind": "shop",
+      "x": 218.5,
+      "z": 82.5,
+      "w": 19,
+      "d": 10,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f6dfa8",
+      "roofStyle": "terracotta",
+      "roofColor": "#b85a3a",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#ea580c",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "S",
+          "color": "#ea580c",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p4_auto_showroom",
+      "name": "Bayview Exotic Motors",
+      "kind": "shop",
+      "polygon": [
+        [
+          15,
+          123
+        ],
+        [
+          33,
+          123
+        ],
+        [
+          33,
+          146
+        ],
+        [
+          29,
+          146
+        ],
+        [
+          29,
+          157
+        ],
+        [
+          15,
+          157
+        ]
+      ],
+      "floors": 2,
+      "color": "#eaf1f8",
+      "roofStyle": "stepped_glass",
+      "roofColor": "#38bdf8",
+      "awnings": [
+        {
+          "side": "E",
+          "color": "#0284c7",
+          "stripeColor": "#e0f2fe"
+        },
+        {
+          "side": "N",
+          "color": "#0284c7",
+          "stripeColor": "#e0f2fe"
+        }
+      ],
+      "rooftopDetails": [
+        "skylight",
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false,
+      "x": 24,
+      "z": 140,
+      "w": 18,
+      "d": 34,
+      "angle": 0
+    },
+    {
+      "id": "com_p4_auto_detail",
+      "name": "Exotic Detailing Studio",
+      "kind": "shop",
+      "x": 23,
+      "z": 169,
+      "w": 15,
+      "d": 11,
+      "angle": 0,
+      "floors": 1,
+      "color": "#dce4ee",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "awnings": [
+        {
+          "side": "E",
+          "color": "#0f172a",
+          "stripeColor": "#38bdf8"
+        }
+      ],
+      "rooftopDetails": [
+        "vent",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p5_repair_canopy",
+      "name": "Bayview Auto Repair Bay",
+      "kind": "gas_canopy",
+      "x": 125,
+      "z": 147,
+      "w": 14,
+      "d": 8.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#e2e8f0",
+      "roofStyle": "canopy",
+      "roofColor": "#0284c7",
+      "rooftopDetails": [
+        "billboard",
+        "solar"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "com_p6_coffee_kiosk",
+      "name": "Beanwave Drive-Thru Coffee",
+      "kind": "shop",
+      "x": 218.5,
+      "z": 129.5,
+      "w": 9,
+      "d": 11.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f5e7d2",
+      "roofStyle": "terracotta",
+      "roofColor": "#7c3f1d",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#15803d",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "E",
+          "color": "#15803d",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p6_coffee_canopy",
+      "name": "Beanwave Pickup Canopy",
+      "kind": "gas_canopy",
+      "x": 229,
+      "z": 129.5,
+      "w": 5.8,
+      "d": 8.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#dcfce7",
+      "roofStyle": "canopy",
+      "roofColor": "#16a34a",
+      "rooftopDetails": [
+        "solar"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "com_p6_retro_arcade",
+      "name": "Neon Wave Retro Arcade",
+      "kind": "shop",
+      "polygon": [
+        [
+          215,
+          159
+        ],
+        [
+          233,
+          159
+        ],
+        [
+          233,
+          177
+        ],
+        [
+          218,
+          177
+        ],
+        [
+          218,
+          170
+        ],
+        [
+          215,
+          170
+        ]
+      ],
+      "floors": 2,
+      "color": "#dbeafe",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#312e81",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#9333ea",
+          "stripeColor": "#facc15"
+        },
+        {
+          "side": "S",
+          "color": "#ec4899",
+          "stripeColor": "#facc15"
+        },
+        {
+          "side": "N",
+          "color": "#06b6d4",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit",
+        "skylight"
+      ],
+      "driveThrough": false,
+      "x": 224,
+      "z": 168,
+      "w": 18,
+      "d": 18,
+      "angle": 0
+    },
+    {
+      "id": "com_p7_gas_canopy",
+      "name": "Bayview Expressway Fuel Canopy",
+      "kind": "gas_canopy",
+      "x": 23.5,
+      "z": 214.5,
+      "w": 17.5,
+      "d": 10.5,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f8fafc",
+      "roofStyle": "canopy",
+      "roofColor": "#dc2626",
+      "rooftopDetails": [
+        "billboard",
+        "solar"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "com_p7_convenience_store",
+      "name": "QuickMart 24/7",
+      "kind": "shop",
+      "x": 40.5,
+      "z": 216.5,
+      "w": 9.5,
+      "d": 14,
+      "angle": 0,
+      "floors": 1,
+      "color": "#eff6ff",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#1d4ed8",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#ef4444",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "N",
+          "color": "#ef4444",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p7_car_wash",
+      "name": "Splash Express Car Wash",
+      "kind": "gas_canopy",
+      "x": 25,
+      "z": 231.5,
+      "w": 16,
+      "d": 5.4,
+      "angle": 0,
+      "floors": 1,
+      "color": "#e0f2fe",
+      "roofStyle": "canopy",
+      "roofColor": "#0284c7",
+      "rooftopDetails": [
+        "billboard",
+        "vent"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "com_p8_shop_1",
+      "name": "Bayside Pharmacy",
+      "kind": "shop",
+      "x": 81.5,
+      "z": 226.5,
+      "w": 15,
+      "d": 13,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f3ebd8",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#94a3b8",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#0284c7",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "W",
+          "color": "#0284c7",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p8_shop_2",
+      "name": "Taco Wave Cantina",
+      "kind": "shop",
+      "x": 96,
+      "z": 226.5,
+      "w": 14,
+      "d": 13,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f6cca9",
+      "roofStyle": "terracotta",
+      "roofColor": "#c05621",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#ea580c",
+          "stripeColor": "#fef08a"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p8_shop_3",
+      "name": "Midtown Hardware & Bikes",
+      "kind": "shop",
+      "x": 110.5,
+      "z": 226.5,
+      "w": 15,
+      "d": 13,
+      "angle": 0,
+      "floors": 1,
+      "color": "#d7e8d3",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#15803d",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "skylight"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p8_shop_4",
+      "name": "Sunset Florist & Gifts",
+      "kind": "shop",
+      "x": 125,
+      "z": 226.5,
+      "w": 14,
+      "d": 13,
+      "angle": 0,
+      "floors": 1,
+      "color": "#f8d8dc",
+      "roofStyle": "terracotta",
+      "roofColor": "#b85c4f",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#db2777",
+          "stripeColor": "#ffffff"
+        },
+        {
+          "side": "E",
+          "color": "#db2777",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p9_welcome_pavilion",
+      "name": "Bayview Welcome Pavilion",
+      "kind": "shop",
+      "x": 223,
+      "z": 211.5,
+      "w": 9.5,
+      "d": 6.5,
+      "angle": -0.45,
+      "floors": 1,
+      "color": "#f3e7d4",
+      "roofStyle": "terracotta",
+      "roofColor": "#c96244",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#0ea5e9",
+          "stripeColor": "#ffffff"
+        }
+      ],
+      "rooftopDetails": [
+        "billboard",
+        "solar"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "com_p9_billboard_kiosk",
+      "name": "Bayview Expressway Sign Tower",
+      "kind": "shop",
+      "x": 208.5,
+      "z": 227.5,
+      "w": 8.5,
+      "d": 4.5,
+      "angle": 0.25,
+      "floors": 1,
+      "color": "#e2e8f0",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#334155",
+      "rooftopDetails": [
+        "billboard"
+      ],
+      "driveThrough": false
+    }
+  ],
+  "parkingStalls": [
+    {
+      "x": 15.5,
+      "z": 66.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#ef4444"
+    },
+    {
+      "x": 19,
+      "z": 66.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 22.5,
+      "z": 66.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#facc15"
+    },
+    {
+      "x": 36.5,
+      "z": 66.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 40,
+      "z": 66.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 15.5,
+      "z": 80.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#8b5cf6"
+    },
+    {
+      "x": 19,
+      "z": 80.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 36.5,
+      "z": 80.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#06b6d4"
+    },
+    {
+      "x": 40,
+      "z": 80.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#e2e8f0"
+    },
+    {
+      "x": 172.2,
+      "z": 45,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#facc15"
+    },
+    {
+      "x": 172.2,
+      "z": 49,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 172.2,
+      "z": 53,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 172.2,
+      "z": 57,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 172.2,
+      "z": 61,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#ec4899"
+    },
+    {
+      "x": 232.5,
+      "z": 44,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#ec4899"
+    },
+    {
+      "x": 232.5,
+      "z": 52,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 232.5,
+      "z": 60,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#e2e8f0"
+    },
+    {
+      "x": 232.5,
+      "z": 68,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 232.5,
+      "z": 76,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#22c55e"
+    },
+    {
+      "x": 47.92,
+      "z": 119,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#ef4444"
+    },
+    {
+      "x": 47.49,
+      "z": 123.9,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#facc15"
+    },
+    {
+      "x": 47.05,
+      "z": 128.8,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#06b6d4"
+    },
+    {
+      "x": 46.62,
+      "z": 133.7,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 46.18,
+      "z": 138.6,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#a855f7"
+    },
+    {
+      "x": 45.75,
+      "z": 143.5,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#10b981"
+    },
+    {
+      "x": 45.31,
+      "z": 148.4,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": 44.87,
+      "z": 153.3,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#ec4899"
+    },
+    {
+      "x": 44.44,
+      "z": 158.2,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#f8fafc"
+    },
+    {
+      "x": 44,
+      "z": 163.1,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#22c55e"
+    },
+    {
+      "x": 43.57,
+      "z": 168,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#eab308"
+    },
+    {
+      "x": 43.13,
+      "z": 172.9,
+      "w": 2.7,
+      "d": 5.2,
+      "angle": 0.52,
+      "parkedCarColor": "#0ea5e9"
+    },
+    {
+      "x": 17.5,
+      "z": 116.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#10b981"
+    },
+    {
+      "x": 21,
+      "z": 116.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 24.5,
+      "z": 116.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#8b5cf6"
+    },
+    {
+      "x": 28,
+      "z": 116.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 85,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#ef4444"
+    },
+    {
+      "x": 88.2,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 91.4,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#facc15"
+    },
+    {
+      "x": 94.6,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#10b981"
+    },
+    {
+      "x": 97.8,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 101,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 104.2,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#ec4899"
+    },
+    {
+      "x": 107.4,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 110.6,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#e2e8f0"
+    },
+    {
+      "x": 113.8,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 136.2,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 139.4,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#d946ef"
+    },
+    {
+      "x": 142.6,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#0ea5e9"
+    },
+    {
+      "x": 145.8,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 149,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 152.2,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#ef4444"
+    },
+    {
+      "x": 155.4,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 158.6,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#facc15"
+    },
+    {
+      "x": 161.8,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 165,
+      "z": 120.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 85,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#8b5cf6"
+    },
+    {
+      "x": 88.2,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 91.4,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#06b6d4"
+    },
+    {
+      "x": 97.8,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 101,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#334155"
+    },
+    {
+      "x": 104.2,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 145.8,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 149,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#0ea5e9"
+    },
+    {
+      "x": 152.2,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 158.6,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#fb7185"
+    },
+    {
+      "x": 161.8,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 165,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": 85,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 88.2,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#10b981"
+    },
+    {
+      "x": 91.4,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 97.8,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#8b5cf6"
+    },
+    {
+      "x": 101,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 104.2,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 145.8,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#e2e8f0"
+    },
+    {
+      "x": 149,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 152.2,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#22c55e"
+    },
+    {
+      "x": 158.6,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 161.8,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 165,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 85,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#fb7185"
+    },
+    {
+      "x": 88.2,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 91.4,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": 94.6,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 97.8,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 101,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 104.2,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 107.4,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 110.6,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 113.8,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 136.2,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 139.4,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#22c55e"
+    },
+    {
+      "x": 142.6,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 145.8,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 149,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#eab308"
+    },
+    {
+      "x": 152.2,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 155.4,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 158.6,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": 161.8,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 165,
+      "z": 173.8,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0
+    },
+    {
+      "x": 208,
+      "z": 151.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": 211.5,
+      "z": 151.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 215,
+      "z": 151.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#10b981"
+    },
+    {
+      "x": 218.5,
+      "z": 151.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 222,
+      "z": 151.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#8b5cf6"
+    },
+    {
+      "x": 10.2,
+      "z": 211,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#06b6d4"
+    },
+    {
+      "x": 10.2,
+      "z": 214.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 10.2,
+      "z": 218,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57,
+      "parkedCarColor": "#334155"
+    },
+    {
+      "x": 10.2,
+      "z": 221.5,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 1.57
+    },
+    {
+      "x": 75.5,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#f97316"
+    },
+    {
+      "x": 78.8,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 88.5,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#ec4899"
+    },
+    {
+      "x": 91.8,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#06b6d4"
+    },
+    {
+      "x": 95.1,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 98.4,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#334155"
+    },
+    {
+      "x": 101.7,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#22c55e"
+    },
+    {
+      "x": 105,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 108.3,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#0ea5e9"
+    },
+    {
+      "x": 111.6,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#eab308"
+    },
+    {
+      "x": 114.9,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0
+    },
+    {
+      "x": 129.5,
+      "z": 211.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "parkedCarColor": "#ef4444"
+    }
+  ],
+  "fencesAndHedges": [
+    {
+      "kind": "curb_planter",
+      "width": 0.9,
+      "points": [
+        [
+          12,
+          62
+        ],
+        [
+          24,
+          62
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          12,
+          85
+        ],
+        [
+          22,
+          85
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          33,
+          85
+        ],
+        [
+          43,
+          85
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          106,
+          34.8
+        ],
+        [
+          132,
+          34.8
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          148,
+          34.8
+        ],
+        [
+          174,
+          34.8
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          236.2,
+          35
+        ],
+        [
+          236.2,
+          89
+        ]
+      ]
+    },
+    {
+      "kind": "curb_planter",
+      "width": 0.9,
+      "points": [
+        [
+          13.5,
+          114
+        ],
+        [
+          13.5,
+          178
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          77.42,
+          114.5
+        ],
+        [
+          91,
+          114.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          101,
+          114.5
+        ],
+        [
+          118.5,
+          114.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          131.5,
+          114.5
+        ],
+        [
+          149,
+          114.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          159,
+          114.5
+        ],
+        [
+          175.8,
+          114.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          71.47,
+          179.5
+        ],
+        [
+          118.5,
+          179.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          131.5,
+          179.5
+        ],
+        [
+          175.8,
+          179.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          176,
+          115.5
+        ],
+        [
+          176,
+          141.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          176,
+          152.5
+        ],
+        [
+          176,
+          178.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          77,
+          116
+        ],
+        [
+          74.78,
+          141
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          73.71,
+          153
+        ],
+        [
+          71.49,
+          178
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          235.6,
+          115
+        ],
+        [
+          235.6,
+          179
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          7.5,
+          235.5
+        ],
+        [
+          45.5,
+          235.5
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          71,
+          204.8
+        ],
+        [
+          78,
+          204.8
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          88,
+          204.8
+        ],
+        [
+          118,
+          204.8
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1,
+      "points": [
+        [
+          128,
+          204.8
+        ],
+        [
+          135,
+          204.8
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          137,
+          235.2
+        ],
+        [
+          175.5,
+          235.2
+        ]
+      ]
+    },
+    {
+      "kind": "hedge",
+      "width": 1.1,
+      "points": [
+        [
+          238.77,
+          207.31
+        ],
+        [
+          237.96,
+          213.36
+        ],
+        [
+          236.05,
+          219.16
+        ],
+        [
+          233.09,
+          224.49
+        ],
+        [
+          229.19,
+          229.19
+        ],
+        [
+          224.49,
+          233.09
+        ],
+        [
+          219.16,
+          236.05
+        ],
+        [
+          213.36,
+          237.96
+        ],
+        [
+          207.31,
+          238.77
+        ]
+      ]
+    }
+  ],
+  "greenery": [
+    {
+      "kind": "palm_tree",
+      "x": 1.8,
+      "z": 38,
+      "radius": 2.6,
+      "color": "#3f8a36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.8,
+      "z": 52,
+      "radius": 2.6,
+      "color": "#3f8a36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.8,
+      "z": 66,
+      "radius": 2.6,
+      "color": "#3f8a36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.8,
+      "z": 77,
+      "radius": 2.6,
+      "color": "#3f8a36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.8,
+      "z": 83,
+      "radius": 2.6,
+      "color": "#3f8a36"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 10.2,
+      "z": 41,
+      "radius": 1.3,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 10.2,
+      "z": 51,
+      "radius": 1.3,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 10.2,
+      "z": 67,
+      "radius": 1.3,
+      "color": "#ec4899"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 10.2,
+      "z": 77,
+      "radius": 1.3,
+      "color": "#a855f7"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 64,
+      "z": 40,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 66.2,
+      "z": 43.5,
+      "radius": 1.5,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 62,
+      "z": 51,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 64.2,
+      "z": 54.5,
+      "radius": 1.5,
+      "color": "#3a7a34"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 60,
+      "z": 63,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 62.2,
+      "z": 66.5,
+      "radius": 1.5,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 57,
+      "z": 75,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 59.2,
+      "z": 78.5,
+      "radius": 1.5,
+      "color": "#3a7a34"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 105,
+      "z": 84,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 103.6,
+      "z": 84,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 119,
+      "z": 86.5,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 117.6,
+      "z": 86.5,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 145,
+      "z": 86.5,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 143.6,
+      "z": 86.5,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 159,
+      "z": 84,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 157.6,
+      "z": 84,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 125,
+      "z": 74,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 123.6,
+      "z": 74,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 139,
+      "z": 74,
+      "radius": 2.5,
+      "color": "#3b8c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 137.6,
+      "z": 74,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 98,
+      "z": 41,
+      "radius": 2.7,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 95.6,
+      "z": 44.2,
+      "radius": 1.4,
+      "color": "#3e7c33"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 95,
+      "z": 53,
+      "radius": 2.7,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 92.6,
+      "z": 56.2,
+      "radius": 1.4,
+      "color": "#ec4899"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 92,
+      "z": 65,
+      "radius": 2.7,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 89.6,
+      "z": 68.2,
+      "radius": 1.4,
+      "color": "#3e7c33"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 88,
+      "z": 77,
+      "radius": 2.7,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 85.6,
+      "z": 80.2,
+      "radius": 1.4,
+      "color": "#ec4899"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 85,
+      "z": 86,
+      "radius": 2.7,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 82.6,
+      "z": 89.2,
+      "radius": 1.4,
+      "color": "#3e7c33"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 202.5,
+      "z": 37,
+      "radius": 2.4,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 202.5,
+      "z": 57,
+      "radius": 2.4,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 202.5,
+      "z": 70,
+      "radius": 2.4,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 202.5,
+      "z": 87,
+      "radius": 2.4,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.8,
+      "z": 38,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.8,
+      "z": 47,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.8,
+      "z": 56,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.8,
+      "z": 65,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.8,
+      "z": 74,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.8,
+      "z": 83,
+      "radius": 2.2,
+      "color": "#357434"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 205.5,
+      "z": 87.5,
+      "radius": 1.2,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 2.2,
+      "z": 118,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 2.2,
+      "z": 130,
+      "radius": 2.7,
+      "color": "#4a8d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 2.2,
+      "z": 142,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 2.2,
+      "z": 154,
+      "radius": 2.7,
+      "color": "#4a8d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 2.2,
+      "z": 166,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 2.2,
+      "z": 176,
+      "radius": 2.7,
+      "color": "#4a8d38"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 12.6,
+      "z": 122,
+      "radius": 1.2,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 12.6,
+      "z": 134,
+      "radius": 1.2,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 12.6,
+      "z": 156,
+      "radius": 1.2,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 12.6,
+      "z": 168,
+      "radius": 1.2,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 80.8,
+      "z": 119.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 80.8,
+      "z": 121.6,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 117.2,
+      "z": 119.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 117.2,
+      "z": 121.6,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 132.8,
+      "z": 119.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 132.8,
+      "z": 121.6,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 169.4,
+      "z": 119.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 169.4,
+      "z": 121.6,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 80.8,
+      "z": 135.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 80.8,
+      "z": 137.2,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 107.8,
+      "z": 135.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 107.8,
+      "z": 137.2,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 142.2,
+      "z": 135.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 142.2,
+      "z": 137.2,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 169.4,
+      "z": 135.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 169.4,
+      "z": 137.2,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 80.8,
+      "z": 157.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 80.8,
+      "z": 159.6,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 107.8,
+      "z": 157.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 107.8,
+      "z": 159.6,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 142.2,
+      "z": 157.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 142.2,
+      "z": 159.6,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 169.4,
+      "z": 157.6,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 169.4,
+      "z": 159.6,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 80.8,
+      "z": 173.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 80.8,
+      "z": 175.2,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 117.2,
+      "z": 173.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 117.2,
+      "z": 175.2,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 132.8,
+      "z": 173.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 132.8,
+      "z": 175.2,
+      "radius": 1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 169.4,
+      "z": 173.2,
+      "radius": 2.4,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 169.4,
+      "z": 175.2,
+      "radius": 1,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 203,
+      "z": 115.5,
+      "radius": 2.3,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 203,
+      "z": 177,
+      "radius": 2.4,
+      "color": "#3c8c36"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 208,
+      "z": 115,
+      "radius": 1.1,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 205,
+      "z": 177.5,
+      "radius": 1.1,
+      "color": "#a855f7"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.2,
+      "z": 118,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.2,
+      "z": 128,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.2,
+      "z": 138,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.2,
+      "z": 148,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.2,
+      "z": 158,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "cypress",
+      "x": 237.2,
+      "z": 168,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 237.2,
+      "z": 177,
+      "radius": 2.2,
+      "color": "#357834"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.4,
+      "z": 208,
+      "radius": 2.5,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.4,
+      "z": 218,
+      "radius": 2.5,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 1.4,
+      "z": 228,
+      "radius": 2.5,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 10.5,
+      "z": 205.8,
+      "radius": 1.2,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 42.5,
+      "z": 205.8,
+      "radius": 1.4,
+      "color": "#3c7c34"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 144.6,
+      "z": 212,
+      "radius": 1.2,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 147.4,
+      "z": 212,
+      "radius": 1.2,
+      "color": "#a855f7"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 144.6,
+      "z": 228,
+      "radius": 1.2,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 147.4,
+      "z": 228,
+      "radius": 1.2,
+      "color": "#ec4899"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 164.6,
+      "z": 228,
+      "radius": 1.2,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 167.4,
+      "z": 228,
+      "radius": 1.2,
+      "color": "#a855f7"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 169.6,
+      "z": 227,
+      "radius": 1.2,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 172.4,
+      "z": 227,
+      "radius": 1.2,
+      "color": "#ec4899"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 140,
+      "z": 209,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 140,
+      "z": 230,
+      "radius": 2.7,
+      "color": "#4d8f38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 151,
+      "z": 232,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 162,
+      "z": 208,
+      "radius": 2.7,
+      "color": "#4d8f38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 173,
+      "z": 231,
+      "radius": 2.7,
+      "color": "#3e8c36"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 174,
+      "z": 221,
+      "radius": 2.7,
+      "color": "#4d8f38"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 142,
+      "z": 216,
+      "radius": 1.6,
+      "color": "#3b7b33"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 159,
+      "z": 232,
+      "radius": 1.6,
+      "color": "#3b7b33"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 168,
+      "z": 217,
+      "radius": 1.6,
+      "color": "#3b7b33"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 174,
+      "z": 206.5,
+      "radius": 1.6,
+      "color": "#3b7b33"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 232,
+      "z": 213,
+      "radius": 1.3,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 225,
+      "z": 224,
+      "radius": 1.3,
+      "color": "#f59e0b"
+    },
+    {
+      "kind": "flower_bush",
+      "x": 214,
+      "z": 232,
+      "radius": 1.3,
+      "color": "#f43f5e"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 236.45,
+      "z": 207.83,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 234.25,
+      "z": 205.63,
+      "radius": 1.5,
+      "color": "#3b7c34"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 235.12,
+      "z": 215.07,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 232.1,
+      "z": 221.78,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 229.9,
+      "z": 219.58,
+      "radius": 1.5,
+      "color": "#3b7c34"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 227.57,
+      "z": 227.57,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 221.78,
+      "z": 232.1,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 219.58,
+      "z": 229.9,
+      "radius": 1.5,
+      "color": "#3b7c34"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 215.07,
+      "z": 235.12,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 207.83,
+      "z": 236.45,
+      "radius": 2.7,
+      "color": "#3d8b37"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 205.63,
+      "z": 234.25,
+      "radius": 1.5,
+      "color": "#3b7c34"
+    }
+  ],
+  "props": [
+    {
+      "kind": "umbrella_table",
+      "x": 15,
+      "z": 46,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 21,
+      "z": 46,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0ea5e9",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 15,
+      "z": 52,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 21,
+      "z": 52,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#10b981",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 18,
+      "z": 57.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ec4899",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 41,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 55,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 69,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 80,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 12.2,
+      "z": 43,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 24.5,
+      "z": 60.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 12.5,
+      "z": 36.2,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 47,
+      "z": 36.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 50.8,
+      "z": 46,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 50.5,
+      "z": 58,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 49.5,
+      "z": 67,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 7.5,
+      "z": 35.2,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "stop_sign",
+      "x": 43.5,
+      "z": 84.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "fountain",
+      "x": 132,
+      "z": 79.5,
+      "w": 7.2,
+      "d": 7.2,
+      "angle": 0,
+      "color": "#38bdf8",
+      "destructible": false,
+      "label": "Bayview Fountain"
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 113,
+      "z": 76.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 119,
+      "z": 76.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0ea5e9",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 113,
+      "z": 82,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 119,
+      "z": 82,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#10b981",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 145,
+      "z": 76.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ec4899",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 151,
+      "z": 76.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#8b5cf6",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 145,
+      "z": 82,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 151,
+      "z": 82,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0ea5e9",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 108,
+      "z": 78,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 124,
+      "z": 83,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 140,
+      "z": 83,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 156,
+      "z": 78,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 126,
+      "z": 88.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 138,
+      "z": 88.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 126.5,
+      "z": 86,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 137.5,
+      "z": 86,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 110,
+      "z": 87.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 124.5,
+      "z": 78,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 139.5,
+      "z": 78,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 154,
+      "z": 87.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 100,
+      "z": 87.5,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 164,
+      "z": 87.5,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 116,
+      "z": 36.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 121,
+      "z": 36.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 94,
+      "z": 88.5,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 174.5,
+      "z": 88.5,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 201.5,
+      "z": 39,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 201.5,
+      "z": 54,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 201.5,
+      "z": 66,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 201.5,
+      "z": 76,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201.5,
+      "z": 46,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201.5,
+      "z": 60,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201.5,
+      "z": 72,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#16a34a",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 201.8,
+      "z": 42,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 201.8,
+      "z": 63,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 201.8,
+      "z": 84,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 205.5,
+      "z": 81,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f97316",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 205.5,
+      "z": 84.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 201,
+      "z": 43,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 201,
+      "z": 50,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 232.5,
+      "z": 37.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 232.5,
+      "z": 85,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 200.5,
+      "z": 35.5,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 35.5,
+      "z": 115.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 35.5,
+      "z": 121.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 31.5,
+      "z": 176.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 51.39,
+      "z": 124,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 50.33,
+      "z": 136,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 49.26,
+      "z": 148,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 48.19,
+      "z": 160,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 47.13,
+      "z": 172,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 6.8,
+      "z": 122,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 6.8,
+      "z": 134,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 6.8,
+      "z": 146,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 6.8,
+      "z": 158,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 6.8,
+      "z": 170,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 9.8,
+      "z": 125,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 9.8,
+      "z": 155,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 10.2,
+      "z": 114,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#0284c7",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 11.2,
+      "z": 178.2,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 16.5,
+      "z": 176.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "cart_corral",
+      "x": 94.6,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "color": "#64748b",
+      "destructible": true
+    },
+    {
+      "kind": "cart_corral",
+      "x": 155.4,
+      "z": 135.8,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "color": "#64748b",
+      "destructible": true
+    },
+    {
+      "kind": "cart_corral",
+      "x": 94.6,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "color": "#64748b",
+      "destructible": true
+    },
+    {
+      "kind": "cart_corral",
+      "x": 155.4,
+      "z": 158.2,
+      "w": 2.8,
+      "d": 5.2,
+      "angle": 0,
+      "color": "#64748b",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 80.8,
+      "z": 118.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 117.2,
+      "z": 118.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 132.8,
+      "z": 118.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 169.4,
+      "z": 118.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 80.8,
+      "z": 171.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 117.2,
+      "z": 171.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 132.8,
+      "z": 171.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "streetlamp",
+      "x": 169.4,
+      "z": 171.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true,
+      "label": "Lot Floodlight"
+    },
+    {
+      "kind": "stop_sign",
+      "x": 118.5,
+      "z": 115.8,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "stop_sign",
+      "x": 131.5,
+      "z": 178.2,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "stop_sign",
+      "x": 174.5,
+      "z": 141.8,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 117.2,
+      "z": 116.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 132.8,
+      "z": 116.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 118.2,
+      "z": 114.2,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 204,
+      "z": 126,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 209.5,
+      "z": 126,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#10b981",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 204,
+      "z": 133,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ec4899",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 209.5,
+      "z": 133,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#8b5cf6",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 202.5,
+      "z": 165,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 202.5,
+      "z": 171,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 211,
+      "z": 177.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 212.2,
+      "z": 123,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 213.5,
+      "z": 163,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 208.5,
+      "z": 177.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201,
+      "z": 161,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#9333ea",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201,
+      "z": 122,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#16a34a",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 224.8,
+      "z": 124.5,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 224.8,
+      "z": 134.5,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 231,
+      "z": 148,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 200.5,
+      "z": 145,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "stop_sign",
+      "x": 200.5,
+      "z": 143.2,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "gas_pump",
+      "x": 18.5,
+      "z": 212,
+      "w": 2.6,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 16.7,
+      "z": 212,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 20.3,
+      "z": 212,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "gas_pump",
+      "x": 28.5,
+      "z": 212,
+      "w": 2.6,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 26.7,
+      "z": 212,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 30.3,
+      "z": 212,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "gas_pump",
+      "x": 18.5,
+      "z": 217,
+      "w": 2.6,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 16.7,
+      "z": 217,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 20.3,
+      "z": 217,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "gas_pump",
+      "x": 28.5,
+      "z": 217,
+      "w": 2.6,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 26.7,
+      "z": 217,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 30.3,
+      "z": 217,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 23.5,
+      "z": 212,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 23.5,
+      "z": 217,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 35.2,
+      "z": 212.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 35.2,
+      "z": 220.5,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#ef4444",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 35.2,
+      "z": 210,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": 35.2,
+      "z": 223,
+      "w": 0.5,
+      "d": 0.5,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": 43,
+      "z": 226.5,
+      "w": 2.4,
+      "d": 1.5,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 7.5,
+      "z": 205.5,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "stop_sign",
+      "x": 34.5,
+      "z": 205.2,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 214,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 5.2,
+      "z": 226,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 1.57,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 94,
+      "z": 217.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f97316",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 98.5,
+      "z": 217.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#facc15",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 128,
+      "z": 217.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ec4899",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 74,
+      "z": 217.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 110,
+      "z": 217.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 86,
+      "z": 217.5,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#0284c7",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 120,
+      "z": 217.5,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "gazebo",
+      "x": 156,
+      "z": 220,
+      "w": 7.2,
+      "d": 7.2,
+      "angle": 0,
+      "color": "#f5f0e6",
+      "destructible": false,
+      "label": "Bayside Gazebo"
+    },
+    {
+      "kind": "fountain",
+      "x": 170,
+      "z": 211,
+      "w": 5.2,
+      "d": 5.2,
+      "angle": 0,
+      "color": "#38bdf8",
+      "destructible": false
+    },
+    {
+      "kind": "bench",
+      "x": 149,
+      "z": 218,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 163,
+      "z": 218,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 149,
+      "z": 222.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 163,
+      "z": 222.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 164,
+      "z": 208,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 153,
+      "z": 206.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 174,
+      "z": 217.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 152,
+      "z": 213,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 160,
+      "z": 227,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 137.5,
+      "z": 205.2,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "fountain",
+      "x": 213.5,
+      "z": 217,
+      "w": 5.8,
+      "d": 5.8,
+      "angle": 0,
+      "color": "#38bdf8",
+      "destructible": false,
+      "label": "SE Plaza Fountain"
+    },
+    {
+      "kind": "flagpole",
+      "x": 204.5,
+      "z": 208,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 208,
+      "z": 206.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "flagpole",
+      "x": 203,
+      "z": 211.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 208,
+      "z": 213.5,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": -0.78,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 218.5,
+      "z": 221,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": -0.78,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bench",
+      "x": 206,
+      "z": 221,
+      "w": 2.2,
+      "d": 0.9,
+      "angle": 0.78,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 221,
+      "z": 217.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0ea5e9",
+      "destructible": true
+    },
+    {
+      "kind": "umbrella_table",
+      "x": 215,
+      "z": 224.5,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 203.5,
+      "z": 215,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "trash_bin",
+      "x": 216,
+      "z": 207,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#334155",
+      "destructible": true
+    },
+    {
+      "kind": "newspaper_box",
+      "x": 201.5,
+      "z": 220,
+      "w": 0.9,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 209,
+      "z": 211,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 220,
+      "z": 223,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": 200.8,
+      "z": 205.5,
+      "w": 0.7,
+      "d": 0.7,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.5,
+      "z": 33.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 73.3,
+      "z": 33.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 96.54,
+      "z": 33.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 176.8,
+      "z": 33.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 199.2,
+      "z": 33.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.5,
+      "z": 86.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.5,
+      "z": 108.5,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 57.55,
+      "z": 90.5,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 80.78,
+      "z": 90.5,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 53.73,
+      "z": 113.5,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 76.22,
+      "z": 113.5,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 176.8,
+      "z": 90.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 199.2,
+      "z": 90.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 176.8,
+      "z": 113.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 199.2,
+      "z": 113.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.5,
+      "z": 180.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": -2.5,
+      "z": 203.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 46.8,
+      "z": 180.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 69.2,
+      "z": 180.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 46.8,
+      "z": 203.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 69.2,
+      "z": 203.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 176.8,
+      "z": 180.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 199.2,
+      "z": 180.8,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 176.8,
+      "z": 203.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "traffic_light",
+      "x": 199.2,
+      "z": 203.2,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 16,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 42,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 64,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 114,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 142,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 166,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 216,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 234,
+      "z": 33.6,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 16,
+      "z": 86.4,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 42,
+      "z": 86.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 98,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 122,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 146,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 168,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 214,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 232,
+      "z": 90.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 16,
+      "z": 111.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 42,
+      "z": 111.8,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 94,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 118,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 144,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 166,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 214,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 232,
+      "z": 113.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 18,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 38,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 90,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 116,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 144,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 166,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 214,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 232,
+      "z": 180.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 18,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 38,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 88,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 114,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 142,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 166,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 214,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 232,
+      "z": 203.5,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 176.8,
+      "z": 52,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 176.8,
+      "z": 72,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 176.8,
+      "z": 130,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 176.8,
+      "z": 162,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 176.8,
+      "z": 218,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 199.2,
+      "z": 52,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 199.2,
+      "z": 72,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 199.2,
+      "z": 130,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 199.2,
+      "z": 162,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 199.2,
+      "z": 218,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -1.2,
+      "z": 46,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -1.2,
+      "z": 72,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -1.2,
+      "z": 128,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -1.2,
+      "z": 160,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -1.2,
+      "z": 218,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 66.83,
+      "z": 56,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 90.47,
+      "z": 56,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 50.64,
+      "z": 146,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 73.53,
+      "z": 146,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 46.8,
+      "z": 220,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 69.2,
+      "z": 220,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#475569",
+      "destructible": true
+    }
+  ]
+}

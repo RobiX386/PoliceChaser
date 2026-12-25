@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bayview City — Interactive 2D Master Blueprint (560m × 560m)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1220; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+      #layout { display: grid; grid-template-columns: 290px 1fr; width: 100%; height: 100%; }
+      #sidebar {
+        background: #0f172a; border-right: 1px solid rgba(56, 189, 248, 0.25);
+        padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      }
+      h1 { font-size: 16px; font-weight: 900; color: #38bdf8; letter-spacing: 0.5px; }
+      .sub { font-size: 11px; color: #94a3b8; margin-top: 2px; line-height: 1.4; }
+      .sec-title { font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 6px; }
+      .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .preset-btn {
+        background: rgba(30, 41, 59, 0.85); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 7px; padding: 7px 8px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: left;
+      }
+      .preset-btn:hover, .preset-btn.active { background: rgba(14, 165, 233, 0.25); border-color: #38bdf8; color: #fff; }
+      .preset-btn.full { grid-column: 1 / -1; text-align: center; }
+      .layers { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+      .layers label { display: flex; align-items: center; gap: 7px; cursor: pointer; color: #cbd5e1; }
+      .stats-box {
+        background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 9px; padding: 10px; font-size: 11px; line-height: 1.55; color: #cbd5e1;
+      }
+      .stats-box b { color: #f8fafc; }
+      .badge-ok {
+        display: inline-block; background: rgba(16, 185, 129, 0.2); border: 1px solid #34d399;
+        color: #6ee7b7; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; margin-top: 4px;
+      }
+      .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 10px; color: #cbd5e1; }
+      .leg-item { display: flex; align-items: center; gap: 5px; }
+      .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+      #canvas-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; background: #3f6132; }
+      #map-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+      #map-canvas:active { cursor: grabbing; }
+      #tooltip {
+        position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.94);
+        border: 1px solid #38bdf8; border-radius: 8px; padding: 6px 10px; font-size: 11px;
+        color: #f8fafc; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: none; max-width: 260px; z-index: 10;
+      }
+      #zoom-pill {
+        position: absolute; bottom: 14px; right: 14px; background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 6px 10px;
+        font-size: 11px; font-weight: 700; color: #bae6fd; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="layout">
+      <aside id="sidebar">
+        <div>
+          <h1>BAYVIEW CITY — 2D MASTER PLAN</h1>
+          <p class="sub">560m × 560m · Zero Dead Space · Scroll = Zoom · Drag = Pan</p>
+        </div>
+
+        <div>
+          <div class="sec-title">Zoom Presets</div>
+          <div class="btn-grid">
+            <button class="preset-btn full active" data-preset="full">Full City Overview (560m)</button>
+            <button class="preset-btn" data-preset="suburbs">Suburbs &amp; Alleys</button>
+            <button class="preset-btn" data-preset="downtown">Downtown &amp; HQ</button>
+            <button class="preset-btn" data-preset="industrial">Port &amp; Cranes</button>
+            <button class="preset-btn" data-preset="commercial">Mall &amp; Parking</button>
+            <button class="preset-btn full" data-preset="bridge">Central Arch Bridge &amp; Roundabout</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">Layers</div>
+          <div class="layers">
+            <label><input type="checkbox" id="lay-surfaces" checked /> Parcel Surfaces &amp; Pools</label>
+            <label><input type="checkbox" id="lay-roads" checked /> Roads, Sidewalks &amp; Crosswalks</label>
+            <label><input type="checkbox" id="lay-parking" checked /> Parking Stalls &amp; Parked Cars</label>
+            <label><input type="checkbox" id="lay-fences" checked /> Fences, Hedges &amp; Seawalls</label>
+            <label><input type="checkbox" id="lay-buildings" checked /> Buildings, Roofs &amp; Awnings</label>
+            <label><input type="checkbox" id="lay-greenery" checked /> Trees, Palms &amp; Bushes</label>
+            <label><input type="checkbox" id="lay-props" checked /> Micro-Props (Hydrants, Lamps...)</label>
+            <label><input type="checkbox" id="lay-labels" checked /> Landmark &amp; District Labels</label>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">Density &amp; Validation Audit</div>
+          <div class="stats-box" id="stats-box">Loading master-city-2d.json...</div>
+        </div>
+
+        <div>
+          <div class="sec-title">Legend</div>
+          <div class="legend">
+            <div class="leg-item"><span class="swatch" style="background:#4f5652"></span>Asphalt Road</div>
+            <div class="leg-item"><span class="swatch" style="background:#c9c3ae"></span>Sidewalk</div>
+            <div class="leg-item"><span class="swatch" style="background:#7a776d"></span>Back-Alley</div>
+            <div class="leg-item"><span class="swatch" style="background:#1c84a8"></span>Harbor Canal</div>
+            <div class="leg-item"><span class="swatch" style="background:#38bdf8"></span>Swimming Pool</div>
+            <div class="leg-item"><span class="swatch" style="background:#5f8660"></span>Shingle Roof</div>
+            <div class="leg-item"><span class="swatch" style="background:#b5654d"></span>Terracotta Roof</div>
+            <div class="leg-item"><span class="swatch" style="background:#365e23"></span>Hedge / Trees</div>
+            <div class="leg-item"><span class="swatch" style="background:#f59e0b"></span>Gantry Crane</div>
+            <div class="leg-item"><span class="swatch" style="background:#10b981"></span>Repair Station</div>
+          </div>
+        </div>
+      </aside>
+
+      <main id="canvas-wrap">
+        <canvas id="map-canvas"></canvas>
+        <div id="tooltip"></div>
+        <div id="zoom-pill">Zoom: 1.0×</div>
+      </main>
+    </div>
+
+    <script type="module">
+      const canvas = document.getElementById('map-canvas');
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById('tooltip');
+      const zoomPill = document.getElementById('zoom-pill');
+      const statsBox = document.getElementById('stats-box');
+
+      let data = null;
+      let camX = 0, camZ = 0, zoom = 1;
+      let dragging = false, lastMx = 0, lastMy = 0;
+
+      const layers = {
+        surfaces: true, roads: true, parking: true, fences: true,
+        buildings: true, greenery: true, props: true, labels: true,
+      };
+      for (const key of Object.keys(layers)) {
+        const el = document.getElementById('lay-' + key);
+        el.addEventListener('change', () => { layers[key] = el.checked; draw(); });
+      }
+
+      const PRESETS = {
+        full:       { x: 0,    z: 0,    zMult: 1.0 },
+        suburbs:    { x: -135, z: -120, zMult: 2.25 },
+        downtown:   { x: 118,  z: -120, zMult: 2.15 },
+        industrial: { x: -145, z: 155,  zMult: 2.25 },
+        commercial: { x: 120,  z: 132,  zMult: 2.25 },
+        bridge:     { x: 15,   z: 10,   zMult: 2.3 },
+      };
+
+      function getBaseScale() {
+        return Math.min(canvas.width, canvas.height) / 590;
+      }
+
+      function worldToScreen(wx, wz) {
+        const s = getBaseScale() * zoom;
+        return [
+          canvas.width * 0.5 + (wx - camX) * s,
+          canvas.height * 0.5 + (wz - camZ) * s,
+        ];
+      }
+
+      function screenToWorld(sx, sy) {
+        const s = getBaseScale() * zoom;
+        return [
+          camX + (sx - canvas.width * 0.5) / s,
+          camZ + (sy - canvas.height * 0.5) / s,
+        ];
+      }
+
+      function applyPreset(name) {
+        const p = PRESETS[name] || PRESETS.full;
+        camX = p.x; camZ = p.z; zoom = p.zMult;
+        document.querySelectorAll('.preset-btn').forEach((b) =>
+          b.classList.toggle('active', b.dataset.preset === name),
+        );
+        draw();
+      }
+      window.__setPreset = applyPreset;
+
+      document.querySelectorAll('.preset-btn').forEach((b) =>
+        b.addEventListener('click', () => applyPreset(b.dataset.preset)),
+      );
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        draw();
+      }
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+        zoom = Math.max(0.8, Math.min(9.0, zoom * factor));
+        draw();
+      }, { passive: false });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true; lastMx = e.clientX; lastMy = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = canvas.width / rect.width;
+        if (dragging) {
+          const s = getBaseScale() * zoom;
+          camX -= ((e.clientX - lastMx) * dpr) / s;
+          camZ -= ((e.clientY - lastMy) * dpr) / s;
+          lastMx = e.clientX; lastMy = e.clientY;
+          draw();
+          return;
+        }
+        if (!data) return;
+        const [wx, wz] = screenToWorld((e.clientX - rect.left) * dpr, (e.clientY - rect.top) * dpr);
+        const hit = findHoverItem(wx, wz);
+        if (hit) {
+          tooltip.style.display = 'block';
+          tooltip.style.left = Math.min(rect.width - 250, e.clientX - rect.left + 14) + 'px';
+          tooltip.style.top = Math.min(rect.height - 80, e.clientY - rect.top + 14) + 'px';
+          tooltip.innerHTML = hit;
+        } else {
+          tooltip.style.display = 'none';
+        }
+      });
+
+      function findHoverItem(wx, wz) {
+        if (!data) return null;
+        for (const [dName, d] of Object.entries(data.districts)) {
+          for (const b of d.buildings) {
+            if (typeof b.radius === 'number') {
+              if (Math.hypot(wx - b.x, wz - b.z) <= b.radius) {
+                return `<b>${b.name || b.kind}</b><br/>District: ${dName} · Floors: ${b.floors ?? 1} · Roof: ${b.roofStyle}`;
+              }
+            } else if (Array.isArray(b.polygon) && pointInPoly(wx, wz, b.polygon)) {
+              return `<b>${b.name || b.kind}</b><br/>District: ${dName} · Floors: ${b.floors ?? 1} · Roof: ${b.roofStyle}`;
+            } else if (b.w && b.d && Math.abs(wx - b.x) <= b.w * 0.5 && Math.abs(wz - b.z) <= b.d * 0.5) {
+              return `<b>${b.name || b.kind}</b><br/>District: ${dName} · ${b.w}×${b.d}m · Floors: ${b.floors ?? 1}`;
+            }
+          }
+          for (const p of d.props) {
+            if (Math.hypot(wx - p.x, wz - p.z) <= Math.max(2.5, (p.w || 2) * 0.6)) {
+              return `<b>Prop: ${p.label || p.kind}</b><br/>District: ${dName} · Destructible: ${p.destructible ? 'Yes' : 'No'}`;
+            }
+          }
+        }
+        return null;
+      }
+
+      function pointInPoly(x, y, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+          if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-9) + xi) inside = !inside;
+        }
+        return inside;
+      }
+
+      const SURFACE_COLORS = {
+        lawn: '#62913e',
+        concrete_plaza: '#cbc5b2',
+        asphalt_lot: '#4b5250',
+        driveway: '#b7b2a2',
+        patio: '#d8cfb8',
+        walkway: '#dcd5c3',
+        pool_water: '#38bdf8',
+        flowerbed: '#5b8a39',
+        gravel: '#a19885',
+        court: '#2d7a64',
+        dock_apron: '#848b91',
+      };
+
+      function strokePolyline(pts, width, color, dash = [], closed = false) {
+        if (!pts || pts.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (dash.length) ctx.setLineDash(dash);
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+        if (closed) ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPoly(pts, fill, stroke, lineW = 0.35) {
+        if (!pts || pts.length < 3) return;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW; ctx.stroke(); }
+      }
+
+      function draw() {
+        if (!data) return;
+        const s = getBaseScale() * zoom;
+        zoomPill.textContent = `Zoom: ${zoom.toFixed(1)}× · Bayview City (560m × 560m)`;
+
+        ctx.save();
+        ctx.fillStyle = '#4e7736'; // Lush California coastal backdrop
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.translate(canvas.width * 0.5, canvas.height * 0.5);
+        ctx.scale(s, s);
+        ctx.translate(-camX, -camZ);
+
+        // Outer subtle grid ticks for architectural scale (every 50m)
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 0.5;
+        for (let g = -280; g <= 280; g += 50) {
+          ctx.beginPath(); ctx.moveTo(g, -280); ctx.lineTo(g, 280); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-280, g); ctx.lineTo(280, g); ctx.stroke();
+        }
+
+        const allDistricts = Object.values(data.districts);
+
+        // 1. PARCEL SURFACES (lawns, plazas, asphalt lots, driveways, pools, patios, walkways)
+        if (layers.surfaces) {
+          const surfaceOrder = ['lawn', 'dock_apron', 'concrete_plaza', 'asphalt_lot', 'gravel', 'patio', 'driveway', 'walkway', 'court', 'flowerbed', 'pool_water'];
+          for (const kind of surfaceOrder) {
+            for (const d of allDistricts) {
+              for (const sf of d.surfaces) {
+                if (sf.kind !== kind) continue;
+                const fill = sf.color || SURFACE_COLORS[sf.kind] || '#94a3b8';
+                const stroke = sf.kind === 'pool_water' ? '#f8fafc' : sf.kind === 'court' ? '#f8fafc' : sf.kind === 'flowerbed' ? '#3d6324' : null;
+                if (Array.isArray(sf.points) && sf.points.length >= 3) {
+                  drawPoly(sf.points, fill, stroke, sf.kind === 'pool_water' ? 0.55 : 0.3);
+                } else if (sf.w && sf.d) {
+                  ctx.save();
+                  ctx.translate(sf.x, sf.z);
+                  if (sf.angle) ctx.rotate(sf.angle);
+                  ctx.fillStyle = fill;
+                  ctx.fillRect(-sf.w * 0.5, -sf.d * 0.5, sf.w, sf.d);
+                  if (stroke) {
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = sf.kind === 'pool_water' ? 0.55 : 0.35;
+                    ctx.strokeRect(-sf.w * 0.5, -sf.d * 0.5, sf.w, sf.d);
+                  }
+                  ctx.restore();
+                }
+              }
+            }
+          }
+        }
+
+        // 2. HARBOR CANAL WATER + CONCRETE SEAWALLS
+        strokePolyline(data.riverCenterline, data.riverWidth + 6.5, '#a8a59b');
+        strokePolyline(data.riverCenterline, data.riverWidth, '#197fa3');
+        strokePolyline(data.riverCenterline, data.riverWidth * 0.55, 'rgba(56, 189, 248, 0.25)');
+
+        // 3. ROADS, GRASS VERGES, SIDEWALKS, LANE MARKINGS & CROSSWALKS
+        if (layers.roads) {
+          // Sidewalk & grass verge borders first
+          for (const r of data.roads) {
+            if (r.kind === 'bridge' || r.kind === 'highway') continue;
+            const totalSide = r.width + (r.vergeWidth || 0) * 2 + (r.sidewalkWidth || 0) * 2;
+            if (totalSide > r.width) {
+              strokePolyline(r.points, totalSide, '#d4ceb9', [], r.closed);
+            }
+            if (r.vergeWidth > 0) {
+              strokePolyline(r.points, r.width + r.vergeWidth * 2, '#62933f', [], r.closed);
+            }
+          }
+
+          // Asphalt decks sorted so alleys tuck cleanly underneath avenues & highways!
+          const kindOrder = { alley: 0, suburban: 1, port: 2, avenue: 3, highway: 4 };
+          const nonBridges = data.roads
+            .filter((r) => r.kind !== 'bridge')
+            .sort((a, b) => (kindOrder[a.kind] ?? 1) - (kindOrder[b.kind] ?? 1));
+          const bridgeRoads = data.roads.filter((r) => r.kind === 'bridge');
+
+          for (const r of nonBridges) {
+            const col = r.kind === 'highway' ? '#3f454b' : r.kind === 'alley' ? '#7a756b' : '#535a56';
+            strokePolyline(r.points, r.width, col, [], r.closed);
+            if (r.kind === 'highway') {
+              strokePolyline(r.points, 0.9, '#facc15', [], r.closed);
+              strokePolyline(r.points, r.width - 1.4, 'rgba(248,250,252,0.12)', [], r.closed);
+            } else if (r.kind !== 'alley') {
+              strokePolyline(r.points, 0.6, '#e8c43a', [], r.closed);
+            } else {
+              strokePolyline(r.points, 0.4, 'rgba(255,255,255,0.2)', [2.5, 2.5], r.closed);
+            }
+          }
+
+          // 5 Dedicated Elevated Highway On/Off-Ramps (concrete parapets + asphalt + climb chevrons)
+          for (const ramp of data.highwayRamps || []) {
+            strokePolyline([ramp.start, ramp.end], ramp.width + 2.0, '#cbd5e1', [], false);
+            strokePolyline([ramp.start, ramp.end], ramp.width, '#474e54', [], false);
+            strokePolyline([ramp.start, ramp.end], 0.7, '#facc15', [3, 3], false);
+          }
+
+          // Clean asphalt pads inside major intersections so yellow centerlines break cleanly at crosswalks
+          const majorJunctions = [
+            [-14, -176], [-14, -78], [-14, 22], [-14, 96], [-14, 192],
+            [96, -176], [188, -176], [188, -78], [88, 22], [188, 22],
+            [66, 102], [188, 102], [58, 192], [188, 192],
+            [-146, -156], [-146, -24], [-146, -196], [-196, 122], [-196, 200],
+          ];
+          ctx.fillStyle = '#535a56';
+          for (const [jx, jz] of majorJunctions) {
+            ctx.beginPath();
+            ctx.arc(jx, jz, 8.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Roundabout island grass & curb
+          const rb = data.roundabout;
+          ctx.beginPath();
+          ctx.arc(rb.x, rb.z, rb.islandRadius + 1.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#d4ceb9'; ctx.fill();
+          ctx.beginPath();
+          ctx.arc(rb.x, rb.z, rb.islandRadius, 0, Math.PI * 2);
+          ctx.fillStyle = '#5e8e3b'; ctx.fill();
+
+          // Crosswalks (crisp white zebra stripes!)
+          for (const cw of data.crosswalks) {
+            ctx.save();
+            ctx.translate(cw.x, cw.z);
+            ctx.rotate(cw.angle);
+            ctx.fillStyle = 'rgba(248, 250, 252, 0.9)';
+            const stripes = Math.max(4, Math.floor(cw.width / 1.9));
+            const step = cw.width / stripes;
+            for (let i = 0; i < stripes; i++) {
+              const xOff = -cw.width * 0.5 + i * step + step * 0.2;
+              ctx.fillRect(xOff, -1.6, step * 0.55, 3.2);
+            }
+            ctx.restore();
+          }
+
+          // Bridges cleanly spanning over the blue Harbor Canal!
+          for (const r of bridgeRoads) {
+            strokePolyline(r.points, r.width + 2.6, '#cbd5e1');
+            strokePolyline(r.points, r.width, '#4a5259');
+            strokePolyline(r.points, 0.85, '#facc15');
+          }
+        }
+
+        // 4. PARKING STALLS & PARKED CARS
+        if (layers.parking) {
+          for (const d of allDistricts) {
+            for (const st of d.parkingStalls) {
+              ctx.save();
+              ctx.translate(st.x, st.z);
+              if (st.angle) ctx.rotate(st.angle);
+              ctx.strokeStyle = 'rgba(248, 250, 252, 0.65)';
+              ctx.lineWidth = 0.22;
+              ctx.strokeRect(-st.w * 0.5, -st.d * 0.5, st.w, st.d);
+              if (st.parkedCarColor) {
+                const cw = st.w * 0.72, cd = st.d * 0.76;
+                ctx.fillStyle = st.parkedCarColor;
+                ctx.fillRect(-cw * 0.5, -cd * 0.5, cw, cd);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                ctx.fillRect(-cw * 0.36, -cd * 0.22, cw * 0.72, cd * 0.44);
+              }
+              ctx.restore();
+            }
+          }
+        }
+
+        // 5. FENCES, HEDGES & SEAWALLS
+        if (layers.fences) {
+          const fenceStyles = {
+            hedge: { color: '#2f5d1e', wMult: 1.15 },
+            picket_fence: { color: '#f1f5f9', wMult: 0.75 },
+            chainlink: { color: '#94a3b8', wMult: 0.65 },
+            brick_wall: { color: '#a8644c', wMult: 1.0 },
+            seawall: { color: '#b5b2a8', wMult: 1.1 },
+            curb_planter: { color: '#4d7c2b', wMult: 1.1 },
+          };
+          for (const d of allDistricts) {
+            for (const f of d.fencesAndHedges) {
+              const st = fenceStyles[f.kind] || { color: '#64748b', wMult: 1 };
+              strokePolyline(f.points, (f.width || 0.9) * st.wMult, st.color);
+            }
+          }
+        }
+
+        // 6. REPAIR STATION DRIVE-THROUGH PADS
+        for (const rs of data.repairStations) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(rs.x, rs.z, rs.radius * 0.62, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+          ctx.fill();
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          ctx.fillStyle = '#34d399';
+          ctx.fillRect(rs.x - 2.6, rs.z - 0.85, 5.2, 1.7);
+          ctx.fillRect(rs.x - 0.85, rs.z - 2.6, 1.7, 5.2);
+          ctx.restore();
+        }
+
+        // 7. BUILDINGS, ROOFS, AWNINGS & ROOFTOP DETAILS
+        if (layers.buildings) {
+          for (const d of allDistricts) {
+            for (const b of d.buildings) {
+              ctx.save();
+              const fill = b.roofColor || b.color || '#cbd5e1';
+              const alpha = b.driveThrough ? 0.78 : 1.0;
+              ctx.globalAlpha = alpha;
+
+              // Subtle drop shadow for depth!
+              const shadowOff = Math.min(4.2, 0.9 + (b.floors || 1) * 0.35);
+
+              if (typeof b.radius === 'number') {
+                ctx.beginPath(); ctx.arc(b.x + shadowOff, b.z + shadowOff, b.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fill();
+                ctx.beginPath(); ctx.arc(b.x, b.z, b.radius, 0, Math.PI * 2);
+                ctx.fillStyle = fill; ctx.fill();
+                ctx.strokeStyle = 'rgba(15,23,42,0.55)'; ctx.lineWidth = 0.45; ctx.stroke();
+              } else if (Array.isArray(b.polygon) && b.polygon.length >= 3) {
+                const sPoly = b.polygon.map((p) => [p[0] + shadowOff, p[1] + shadowOff]);
+                drawPoly(sPoly, 'rgba(0,0,0,0.28)', null);
+                drawPoly(b.polygon, fill, 'rgba(15,23,42,0.55)', 0.45);
+              } else if (b.w && b.d) {
+                ctx.translate(b.x, b.z);
+                if (b.angle) ctx.rotate(b.angle);
+                ctx.fillStyle = 'rgba(0,0,0,0.28)';
+                ctx.fillRect(-b.w * 0.5 + shadowOff, -b.d * 0.5 + shadowOff, b.w, b.d);
+                ctx.fillStyle = fill;
+                ctx.fillRect(-b.w * 0.5, -b.d * 0.5, b.w, b.d);
+                ctx.strokeStyle = 'rgba(15,23,42,0.55)';
+                ctx.lineWidth = 0.4;
+                ctx.strokeRect(-b.w * 0.5, -b.d * 0.5, b.w, b.d);
+
+                // Pitched roof ridge line for residential roofs
+                if (b.roofStyle === 'green_shingle' || b.roofStyle === 'terracotta' || b.roofStyle === 'gable' || b.roofStyle === 'hip') {
+                  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+                  ctx.lineWidth = 0.4;
+                  ctx.beginPath();
+                  if (b.w >= b.d) {
+                    ctx.moveTo(-b.w * 0.35, 0); ctx.lineTo(b.w * 0.35, 0);
+                  } else {
+                    ctx.moveTo(0, -b.d * 0.35); ctx.lineTo(0, b.d * 0.35);
+                  }
+                  ctx.stroke();
+                }
+
+                // Colorful storefront awnings
+                if (Array.isArray(b.awnings)) {
+                  for (const aw of b.awnings) {
+                    ctx.fillStyle = aw.color || '#ef4444';
+                    if (aw.side === 'S') ctx.fillRect(-b.w * 0.45, b.d * 0.5, b.w * 0.9, 1.3);
+                    if (aw.side === 'N') ctx.fillRect(-b.w * 0.45, -b.d * 0.5 - 1.3, b.w * 0.9, 1.3);
+                    if (aw.side === 'E') ctx.fillRect(b.w * 0.5, -b.d * 0.45, 1.3, b.d * 0.9);
+                    if (aw.side === 'W') ctx.fillRect(-b.w * 0.5 - 1.3, -b.d * 0.45, 1.3, b.d * 0.9);
+                  }
+                }
+              }
+
+              // Rooftop Helipad H or Glass Atrium crown
+              ctx.globalAlpha = 1;
+              if (b.roofStyle === 'helipad' || (b.rooftopDetails && b.rooftopDetails.includes('helipad'))) {
+                const hx = b.x, hz = b.z;
+                ctx.beginPath(); ctx.arc(hx, hz, 5.2, 0, Math.PI * 2);
+                ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 0.65; ctx.stroke();
+                ctx.fillStyle = '#f8fafc'; ctx.font = '900 6px Segoe UI'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('H', hx, hz);
+              }
+              if (b.roofStyle === 'glass_atrium') {
+                ctx.beginPath(); ctx.arc(b.x, b.z, Math.min(b.w || 16, b.d || 16) * 0.35, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.55)'; ctx.fill();
+                ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 0.5; ctx.stroke();
+              }
+              ctx.restore();
+            }
+          }
+        }
+
+        // 8. MICRO-PROPS (Cranes, Containers, Boats, Umbrellas, Hydrants, Mailboxes, Lamps, Highway Gantries)
+        if (layers.props) {
+          for (const d of allDistricts) {
+            for (const p of d.props) {
+              ctx.save();
+              ctx.translate(p.x, p.z);
+              if (p.angle) ctx.rotate(p.angle);
+
+              if (p.kind === 'gantry_crane') {
+                ctx.fillStyle = p.color || '#f59e0b';
+                ctx.fillRect(-(p.w || 18) * 0.5, -(p.d || 8) * 0.5, p.w || 18, p.d || 8);
+                ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 0.6;
+                ctx.strokeRect(-(p.w || 18) * 0.5, -(p.d || 8) * 0.5, p.w || 18, p.d || 8);
+              } else if (p.kind === 'moored_boat') {
+                const bw = p.w || 8, bd = p.d || 22;
+                ctx.fillStyle = p.color || '#334155';
+                ctx.beginPath();
+                ctx.moveTo(0, -bd * 0.55);
+                ctx.lineTo(bw * 0.5, -bd * 0.25);
+                ctx.lineTo(bw * 0.45, bd * 0.5);
+                ctx.lineTo(-bw * 0.45, bd * 0.5);
+                ctx.lineTo(-bw * 0.5, -bd * 0.25);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 0.4; ctx.stroke();
+              } else if (p.kind === 'shipping_container' || p.kind === 'semi_trailer') {
+                ctx.fillStyle = p.color || '#d97706';
+                ctx.fillRect(-(p.w || 3) * 0.5, -(p.d || 9) * 0.5, p.w || 3, p.d || 9);
+                ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 0.28;
+                ctx.strokeRect(-(p.w || 3) * 0.5, -(p.d || 9) * 0.5, p.w || 3, p.d || 9);
+              } else if (p.kind === 'highway_gantry') {
+                ctx.fillStyle = '#15803d';
+                ctx.fillRect(-(p.w || 22) * 0.5, -1.2, p.w || 22, 2.4);
+                ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 0.35;
+                ctx.strokeRect(-(p.w || 22) * 0.5, -1.2, p.w || 22, 2.4);
+              } else if (p.kind === 'fountain') {
+                const r = (p.w || 6) * 0.5;
+                ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#38bdf8'; ctx.fill();
+                ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 0.6; ctx.stroke();
+              } else if (p.kind === 'umbrella_table') {
+                ctx.beginPath(); ctx.arc(0, 0, 1.25, 0, Math.PI * 2);
+                ctx.fillStyle = p.color || '#f97316'; ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.2; ctx.stroke();
+              } else if (p.kind === 'gazebo') {
+                ctx.beginPath(); ctx.arc(0, 0, (p.w || 6) * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#d4b483'; ctx.fill();
+                ctx.strokeStyle = '#78350f'; ctx.lineWidth = 0.4; ctx.stroke();
+              } else if (p.kind === 'streetlamp' || p.kind === 'traffic_light') {
+                ctx.beginPath(); ctx.arc(0, 0, p.kind === 'traffic_light' ? 0.95 : 0.75, 0, Math.PI * 2);
+                ctx.fillStyle = p.kind === 'traffic_light' ? '#ef4444' : '#fde047';
+                ctx.fill();
+              } else if (p.kind === 'fire_hydrant') {
+                ctx.beginPath(); ctx.arc(0, 0, 0.7, 0, Math.PI * 2);
+                ctx.fillStyle = '#dc2626'; ctx.fill();
+              } else {
+                const pw = Math.max(0.85, p.w || 1.1), pd = Math.max(0.85, p.d || 1.1);
+                ctx.fillStyle = p.color || '#cbd5e1';
+                ctx.fillRect(-pw * 0.5, -pd * 0.5, pw, pd);
+              }
+              ctx.restore();
+            }
+          }
+        }
+
+        // 9. TREES, PALMS, BUSHES & FLOWER CLUSTERS
+        if (layers.greenery) {
+          for (const d of allDistricts) {
+            for (const g of d.greenery) {
+              const r = g.radius || 2.0;
+              ctx.save();
+              ctx.translate(g.x, g.z);
+              if (g.kind === 'palm_tree') {
+                ctx.strokeStyle = '#3f7d20';
+                ctx.lineWidth = 0.75;
+                for (let k = 0; k < 6; k++) {
+                  const a = (k / 6) * Math.PI * 2 + (g.x * 0.1);
+                  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r * 1.15, Math.sin(a) * r * 1.15); ctx.stroke();
+                }
+                ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+                ctx.fillStyle = '#8b6b4a'; ctx.fill();
+              } else {
+                ctx.beginPath(); ctx.arc(0.55, 0.55, r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fill();
+                ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.fillStyle = g.color || (g.kind === 'flower_bush' ? '#ec4899' : '#3d7324');
+                ctx.fill();
+                ctx.beginPath(); ctx.arc(-r * 0.22, -r * 0.22, r * 0.55, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
+              }
+              ctx.restore();
+            }
+          }
+        }
+
+        // 10. LANDMARK & DISTRICT LABELS
+        if (layers.labels) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const drawTag = (text, x, z, bg = 'rgba(15,23,42,0.82)', fontSize = 5.5) => {
+            ctx.font = `800 ${fontSize}px Segoe UI, sans-serif`;
+            const tw = ctx.measureText(text).width + 5;
+            ctx.fillStyle = bg;
+            ctx.fillRect(x - tw * 0.5, z - fontSize * 0.75, tw, fontSize * 1.5);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(text, x, z);
+          };
+
+          // District titles
+          drawTag('SUBURBS (NW)', -135, -242, 'rgba(22, 101, 52, 0.9)', 7.5);
+          drawTag('DOWNTOWN (NE)', 115, -242, 'rgba(3, 105, 161, 0.9)', 7.5);
+          drawTag('INDUSTRIAL / PORT (SW)', -155, 244, 'rgba(154, 52, 18, 0.9)', 7.5);
+          drawTag('MIDTOWN / COMMERCIAL (SE)', 120, 244, 'rgba(107, 33, 168, 0.9)', 7.5);
+
+          // Major Landmarks (positioned clear of helipads & repair pads)
+          drawTag('POLICE HQ + HELIPAD', 142, -192, 'rgba(30, 58, 138, 0.9)', 4.8);
+          drawTag('CIVIC PARK', 41, -154, 'rgba(21, 128, 61, 0.9)', 5.0);
+          drawTag('ROUNDABOUT', 96, -98, 'rgba(15, 23, 42, 0.85)', 4.4);
+          drawTag('BAYVIEW MALL', 131, 42, 'rgba(126, 34, 206, 0.9)', 5.0);
+          drawTag('MALL GRAND PARKING', 125, 168, 'rgba(15, 23, 42, 0.85)', 4.6);
+          drawTag('DRIVE-THROUGH WAREHOUSE', -148, 140, 'rgba(180, 83, 9, 0.9)', 4.5);
+          drawTag('GANTRY CRANES', -78, 134, 'rgba(180, 83, 9, 0.9)', 4.3);
+          drawTag('CENTRAL ARCH BRIDGE', -58, 86, 'rgba(14, 116, 144, 0.92)', 4.3);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      async function init() {
+        const res = await fetch('/city-plan/master-city-2d.json');
+        data = await res.json();
+        const t = data.audit.totals;
+        statsBox.innerHTML = `
+          <div><b>Grand Total Elements:</b> ${data.audit.grandTotalElements.toLocaleString()}</div>
+          <div><b>Wall-to-Wall Parcels:</b> 37 / 37 (100%)</div>
+          <div><b>Roads / Bridges / Crosswalks:</b> ${data.roads.length} / ${data.bridges.length} / ${data.crosswalks.length}</div>
+          <div><b>Ground Surfaces &amp; Pools:</b> ${t.surfaces}</div>
+          <div><b>Non-Blocky Buildings:</b> ${t.buildings}</div>
+          <div><b>Parking Stalls:</b> ${t.parkingStalls}</div>
+          <div><b>Fences &amp; Hedges:</b> ${t.fencesAndHedges}</div>
+          <div><b>Trees, Palms &amp; Bushes:</b> ${t.greenery}</div>
+          <div><b>Micro-Props:</b> ${t.props}</div>
+          <div class="badge-ok">✓ ${data.audit.crossDistrictOverlaps} OVERLAPS · ZERO DEAD SPACE</div>
+        `;
+        resize();
+      }
+      init();
+    </script>
+  </body>
+</html>

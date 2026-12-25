@@ -1,0 +1,6948 @@
+{
+  "district": "industrial",
+  "summary": "Wall-to-wall Industrial Harbor & Perimeter Expressway district featuring a Drive-Through Cargo Warehouse spanning the freight tunnel, 2 rail-mounted Gantry Cranes over a moored container freighter and 2 harbor tugboats, fuel refinery tank farm with containment bund walls, navigable container mazes, a drift-friendly truck staging lot, 4 overhead highway sign gantries, and lush outer expressway embankment landscaping.",
+  "surfaces": [
+    {
+      "id": "seawall_west_north_1",
+      "kind": "dock_apron",
+      "x": -196.15,
+      "z": 45.96,
+      "points": [
+        [
+          -239.53,
+          39.64
+        ],
+        [
+          -228.12,
+          40.23
+        ],
+        [
+          -217.02,
+          41.05
+        ],
+        [
+          -206.51,
+          42.12
+        ],
+        [
+          -195.98,
+          43.3
+        ],
+        [
+          -185.08,
+          44.43
+        ],
+        [
+          -174.19,
+          45.64
+        ],
+        [
+          -163.48,
+          47.04
+        ],
+        [
+          -153.11,
+          48.78
+        ],
+        [
+          -154.02,
+          53.49
+        ],
+        [
+          -164.19,
+          51.79
+        ],
+        [
+          -174.77,
+          50.4
+        ],
+        [
+          -185.59,
+          49.2
+        ],
+        [
+          -196.5,
+          48.07
+        ],
+        [
+          -207.02,
+          46.89
+        ],
+        [
+          -217.44,
+          45.83
+        ],
+        [
+          -228.42,
+          45.02
+        ],
+        [
+          -239.75,
+          44.43
+        ]
+      ],
+      "color": "#8d969e"
+    },
+    {
+      "id": "seawall_mid_bend_2",
+      "kind": "dock_apron",
+      "x": -103.27,
+      "z": 74.01,
+      "points": [
+        [
+          -125.79,
+          56.97
+        ],
+        [
+          -117.5,
+          61.1
+        ],
+        [
+          -109.12,
+          65.88
+        ],
+        [
+          -101.02,
+          71.17
+        ],
+        [
+          -93.37,
+          76.92
+        ],
+        [
+          -86.33,
+          83.04
+        ],
+        [
+          -80.08,
+          89.47
+        ],
+        [
+          -83.67,
+          92.65
+        ],
+        [
+          -89.63,
+          86.53
+        ],
+        [
+          -96.39,
+          80.65
+        ],
+        [
+          -103.78,
+          75.1
+        ],
+        [
+          -111.62,
+          69.98
+        ],
+        [
+          -119.76,
+          65.33
+        ],
+        [
+          -127.74,
+          61.35
+        ]
+      ],
+      "color": "#94a3b8"
+    },
+    {
+      "id": "seawall_quay_west_3",
+      "kind": "dock_apron",
+      "x": -64.97,
+      "z": 169.6,
+      "points": [
+        [
+          -64.31,
+          117.81
+        ],
+        [
+          -62.27,
+          126.23
+        ],
+        [
+          -60.84,
+          135.29
+        ],
+        [
+          -59.98,
+          144.96
+        ],
+        [
+          -59.64,
+          155.22
+        ],
+        [
+          -59.73,
+          166
+        ],
+        [
+          -60.16,
+          177
+        ],
+        [
+          -61.35,
+          189.05
+        ],
+        [
+          -63.6,
+          202.96
+        ],
+        [
+          -66.62,
+          218.05
+        ],
+        [
+          -70.08,
+          233.4
+        ],
+        [
+          -74.75,
+          232.31
+        ],
+        [
+          -71.31,
+          217.05
+        ],
+        [
+          -68.32,
+          202.11
+        ],
+        [
+          -66.11,
+          188.42
+        ],
+        [
+          -64.95,
+          176.66
+        ],
+        [
+          -64.52,
+          165.89
+        ],
+        [
+          -64.44,
+          155.28
+        ],
+        [
+          -64.77,
+          145.26
+        ],
+        [
+          -65.61,
+          135.87
+        ],
+        [
+          -66.97,
+          127.17
+        ],
+        [
+          -68.92,
+          119.17
+        ]
+      ],
+      "color": "#9ca3af"
+    },
+    {
+      "id": "seawall_canal_east_4",
+      "kind": "dock_apron",
+      "x": -32.8,
+      "z": 170.09,
+      "points": [
+        [
+          -37.07,
+          109.79
+        ],
+        [
+          -34.41,
+          120.67
+        ],
+        [
+          -32.66,
+          131.83
+        ],
+        [
+          -31.64,
+          143.24
+        ],
+        [
+          -31.24,
+          154.86
+        ],
+        [
+          -31.33,
+          166.7
+        ],
+        [
+          -31.84,
+          179
+        ],
+        [
+          -33.19,
+          192.77
+        ],
+        [
+          -35.66,
+          208.04
+        ],
+        [
+          -38.84,
+          223.95
+        ],
+        [
+          -42.42,
+          239.86
+        ],
+        [
+          -38.92,
+          240.67
+        ],
+        [
+          -35.32,
+          224.7
+        ],
+        [
+          -32.12,
+          208.68
+        ],
+        [
+          -29.62,
+          193.24
+        ],
+        [
+          -28.24,
+          179.26
+        ],
+        [
+          -27.74,
+          166.78
+        ],
+        [
+          -27.64,
+          154.82
+        ],
+        [
+          -28.04,
+          143.02
+        ],
+        [
+          -29.08,
+          131.4
+        ],
+        [
+          -30.88,
+          119.97
+        ],
+        [
+          -33.62,
+          108.77
+        ]
+      ],
+      "color": "#9ca3af"
+    },
+    {
+      "id": "seawall_bend_east_5",
+      "kind": "dock_apron",
+      "x": -84.46,
+      "z": 47.77,
+      "points": [
+        [
+          -114.21,
+          31.03
+        ],
+        [
+          -104.12,
+          36.04
+        ],
+        [
+          -94.3,
+          41.66
+        ],
+        [
+          -84.72,
+          47.91
+        ],
+        [
+          -75.51,
+          54.84
+        ],
+        [
+          -66.83,
+          62.4
+        ],
+        [
+          -58.82,
+          70.63
+        ],
+        [
+          -56.13,
+          68.25
+        ],
+        [
+          -64.35,
+          59.78
+        ],
+        [
+          -73.24,
+          52.04
+        ],
+        [
+          -82.65,
+          44.97
+        ],
+        [
+          -92.42,
+          38.58
+        ],
+        [
+          -102.42,
+          32.87
+        ],
+        [
+          -112.74,
+          27.75
+        ]
+      ],
+      "color": "#94a3b8"
+    },
+    {
+      "id": "p1_refinery_base_6",
+      "kind": "concrete_plaza",
+      "x": -210.4,
+      "z": 83.8,
+      "points": [
+        [
+          -241,
+          43
+        ],
+        [
+          -187,
+          47
+        ],
+        [
+          -187,
+          103
+        ],
+        [
+          -196,
+          113
+        ],
+        [
+          -241,
+          113
+        ]
+      ],
+      "color": "#8b9196"
+    },
+    {
+      "id": "p1_gravel_north_7",
+      "kind": "gravel",
+      "x": -221,
+      "z": 67,
+      "w": 29,
+      "d": 19,
+      "angle": 0,
+      "color": "#7c786e"
+    },
+    {
+      "id": "p1_gravel_mid_8",
+      "kind": "gravel",
+      "x": -221,
+      "z": 86.5,
+      "w": 29,
+      "d": 17,
+      "angle": 0,
+      "color": "#757168"
+    },
+    {
+      "id": "p1_east_service_lane_9",
+      "kind": "asphalt_lot",
+      "x": -196.5,
+      "z": 81,
+      "w": 15,
+      "d": 62,
+      "angle": 0,
+      "color": "#474c54"
+    },
+    {
+      "id": "p1_south_apron_10",
+      "kind": "asphalt_lot",
+      "x": -218,
+      "z": 105,
+      "w": 36,
+      "d": 14,
+      "angle": 0,
+      "color": "#3f444d"
+    },
+    {
+      "id": "p1_fuel_hazard_yellow_11",
+      "kind": "concrete_plaza",
+      "x": -212,
+      "z": 104,
+      "w": 10,
+      "d": 5.5,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p1_fuel_hazard_stripe_12",
+      "kind": "asphalt_lot",
+      "x": -212,
+      "z": 104,
+      "w": 8.6,
+      "d": 4.1,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p1_fuel_hazard_inner_13",
+      "kind": "concrete_plaza",
+      "x": -212,
+      "z": 104,
+      "w": 7.4,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p1_pipe_rack_ns_14",
+      "kind": "walkway",
+      "x": -204.5,
+      "z": 76,
+      "w": 2.6,
+      "d": 56,
+      "angle": 0,
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "p1_pipe_rack_ew1_15",
+      "kind": "walkway",
+      "x": -220,
+      "z": 76.5,
+      "w": 28,
+      "d": 2,
+      "angle": 0,
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "p1_pipe_rack_ew2_16",
+      "kind": "walkway",
+      "x": -220,
+      "z": 96.5,
+      "w": 28,
+      "d": 2,
+      "angle": 0,
+      "color": "#cbd5e1"
+    },
+    {
+      "id": "p2_north_pier_apron_17",
+      "kind": "dock_apron",
+      "x": -170.25,
+      "z": 70.25,
+      "points": [
+        [
+          -189,
+          48
+        ],
+        [
+          -152,
+          52
+        ],
+        [
+          -151,
+          76
+        ],
+        [
+          -189,
+          105
+        ]
+      ],
+      "color": "#8c959f"
+    },
+    {
+      "id": "p2_shortcut_alley_ew_18",
+      "kind": "asphalt_lot",
+      "x": -171,
+      "z": 74,
+      "w": 34,
+      "d": 6.2,
+      "angle": 0,
+      "color": "#474c54"
+    },
+    {
+      "id": "p2_shortcut_alley_ns_19",
+      "kind": "asphalt_lot",
+      "x": -168,
+      "z": 72,
+      "w": 6.2,
+      "d": 34,
+      "angle": 0,
+      "color": "#474c54"
+    },
+    {
+      "id": "p2_central_triangle_apron_20",
+      "kind": "asphalt_lot",
+      "x": -134,
+      "z": 110.75,
+      "points": [
+        [
+          -184,
+          122
+        ],
+        [
+          -140,
+          88
+        ],
+        [
+          -106,
+          111
+        ],
+        [
+          -106,
+          122
+        ]
+      ],
+      "color": "#4b525c"
+    },
+    {
+      "id": "p2_triangle_hazard_yellow_21",
+      "kind": "concrete_plaza",
+      "x": -140,
+      "z": 112,
+      "w": 16,
+      "d": 4.5,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p2_triangle_hazard_stripe_22",
+      "kind": "asphalt_lot",
+      "x": -140,
+      "z": 112,
+      "w": 14.6,
+      "d": 3.1,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p2_triangle_hazard_inner_23",
+      "kind": "concrete_plaza",
+      "x": -140,
+      "z": 112,
+      "w": 13.4,
+      "d": 1.9,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "north_quay_promenade_24",
+      "kind": "dock_apron",
+      "x": -111.6,
+      "z": 76.4,
+      "points": [
+        [
+          -133,
+          62
+        ],
+        [
+          -106,
+          68
+        ],
+        [
+          -82,
+          85
+        ],
+        [
+          -102,
+          95
+        ],
+        [
+          -135,
+          72
+        ]
+      ],
+      "color": "#94a3b8"
+    },
+    {
+      "id": "p34_warehouse_plaza_25",
+      "kind": "concrete_plaza",
+      "x": -147,
+      "z": 156.5,
+      "w": 82,
+      "d": 72,
+      "angle": 0,
+      "color": "#8b929a"
+    },
+    {
+      "id": "p3_north_loading_apron_26",
+      "kind": "asphalt_lot",
+      "x": -147,
+      "z": 124.5,
+      "w": 76,
+      "d": 8,
+      "angle": 0,
+      "color": "#444a53"
+    },
+    {
+      "id": "p4_south_loading_apron_27",
+      "kind": "asphalt_lot",
+      "x": -147,
+      "z": 189.5,
+      "w": 76,
+      "d": 6.5,
+      "angle": 0,
+      "color": "#444a53"
+    },
+    {
+      "id": "p34_portal_west_hazard_yellow_28",
+      "kind": "concrete_plaza",
+      "x": -182,
+      "z": 158,
+      "w": 7.5,
+      "d": 11.5,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p34_portal_west_hazard_stripe_29",
+      "kind": "asphalt_lot",
+      "x": -182,
+      "z": 158,
+      "w": 6.1,
+      "d": 10.1,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p34_portal_west_hazard_inner_30",
+      "kind": "concrete_plaza",
+      "x": -182,
+      "z": 158,
+      "w": 4.9,
+      "d": 8.9,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p34_portal_east_hazard_yellow_31",
+      "kind": "concrete_plaza",
+      "x": -113,
+      "z": 158,
+      "w": 7.5,
+      "d": 11.5,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p34_portal_east_hazard_stripe_32",
+      "kind": "asphalt_lot",
+      "x": -113,
+      "z": 158,
+      "w": 6.1,
+      "d": 10.1,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p34_portal_east_hazard_inner_33",
+      "kind": "concrete_plaza",
+      "x": -113,
+      "z": 158,
+      "w": 4.9,
+      "d": 8.9,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p3_dock_hazard_1_yellow_34",
+      "kind": "concrete_plaza",
+      "x": -160,
+      "z": 126.5,
+      "w": 11,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p3_dock_hazard_1_stripe_35",
+      "kind": "asphalt_lot",
+      "x": -160,
+      "z": 126.5,
+      "w": 9.6,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p3_dock_hazard_1_inner_36",
+      "kind": "concrete_plaza",
+      "x": -160,
+      "z": 126.5,
+      "w": 8.4,
+      "d": 1,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p3_dock_hazard_2_yellow_37",
+      "kind": "concrete_plaza",
+      "x": -136,
+      "z": 126.5,
+      "w": 11,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p3_dock_hazard_2_stripe_38",
+      "kind": "asphalt_lot",
+      "x": -136,
+      "z": 126.5,
+      "w": 9.6,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p3_dock_hazard_2_inner_39",
+      "kind": "concrete_plaza",
+      "x": -136,
+      "z": 126.5,
+      "w": 8.4,
+      "d": 1,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p4_dock_hazard_1_yellow_40",
+      "kind": "concrete_plaza",
+      "x": -148,
+      "z": 188.5,
+      "w": 14,
+      "d": 3.2,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p4_dock_hazard_1_stripe_41",
+      "kind": "asphalt_lot",
+      "x": -148,
+      "z": 188.5,
+      "w": 12.6,
+      "d": 1.8,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p4_dock_hazard_1_inner_42",
+      "kind": "concrete_plaza",
+      "x": -148,
+      "z": 188.5,
+      "w": 11.4,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p5_depot_base_43",
+      "kind": "asphalt_lot",
+      "x": -223.83,
+      "z": 209.03,
+      "points": [
+        [
+          -240,
+          130
+        ],
+        [
+          -204,
+          130
+        ],
+        [
+          -204,
+          240
+        ],
+        [
+          -206,
+          240.5
+        ],
+        [
+          -214.93,
+          239.32
+        ],
+        [
+          -223.25,
+          235.88
+        ],
+        [
+          -230.4,
+          230.4
+        ],
+        [
+          -235.88,
+          223.25
+        ],
+        [
+          -239.32,
+          214.93
+        ],
+        [
+          -240.5,
+          206
+        ]
+      ],
+      "color": "#434952"
+    },
+    {
+      "id": "p5_shortcut_ns_44",
+      "kind": "concrete_plaza",
+      "x": -222.5,
+      "z": 174,
+      "w": 7.2,
+      "d": 74,
+      "angle": 0,
+      "color": "#7d8590"
+    },
+    {
+      "id": "p5_shortcut_ew_45",
+      "kind": "concrete_plaza",
+      "x": -222,
+      "z": 158,
+      "w": 34,
+      "d": 7.5,
+      "angle": 0,
+      "color": "#7d8590"
+    },
+    {
+      "id": "p5_gate_hazard_yellow_46",
+      "kind": "concrete_plaza",
+      "x": -207.5,
+      "z": 158,
+      "w": 5.5,
+      "d": 8,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p5_gate_hazard_stripe_47",
+      "kind": "asphalt_lot",
+      "x": -207.5,
+      "z": 158,
+      "w": 4.1,
+      "d": 6.6,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p5_gate_hazard_inner_48",
+      "kind": "concrete_plaza",
+      "x": -207.5,
+      "z": 158,
+      "w": 2.9,
+      "d": 5.4,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p5_sw_gravel_pad_49",
+      "kind": "gravel",
+      "x": -218.2,
+      "z": 220.8,
+      "points": [
+        [
+          -233,
+          206
+        ],
+        [
+          -206,
+          206
+        ],
+        [
+          -206,
+          235
+        ],
+        [
+          -218,
+          233
+        ],
+        [
+          -228,
+          224
+        ]
+      ],
+      "color": "#7c786e"
+    },
+    {
+      "id": "p6_gantry_quay_apron_50",
+      "kind": "dock_apron",
+      "x": -71.11,
+      "z": 171.66,
+      "points": [
+        [
+          -92,
+          113
+        ],
+        [
+          -64.31,
+          117.81
+        ],
+        [
+          -62.27,
+          126.23
+        ],
+        [
+          -60.84,
+          135.29
+        ],
+        [
+          -59.98,
+          144.96
+        ],
+        [
+          -59.64,
+          155.22
+        ],
+        [
+          -59.73,
+          166
+        ],
+        [
+          -60.16,
+          177
+        ],
+        [
+          -61.35,
+          189.05
+        ],
+        [
+          -63.6,
+          202.96
+        ],
+        [
+          -66.62,
+          218.05
+        ],
+        [
+          -70.08,
+          233.4
+        ],
+        [
+          -104,
+          238
+        ],
+        [
+          -91,
+          200
+        ],
+        [
+          -91,
+          158
+        ]
+      ],
+      "color": "#9aa2ac"
+    },
+    {
+      "id": "p6_crane_rail_west_51",
+      "kind": "asphalt_lot",
+      "x": -80,
+      "z": 162,
+      "w": 1.2,
+      "d": 84,
+      "angle": 0,
+      "color": "#334155"
+    },
+    {
+      "id": "p6_crane_rail_east_52",
+      "kind": "asphalt_lot",
+      "x": -66,
+      "z": 162,
+      "w": 1.2,
+      "d": 84,
+      "angle": 0,
+      "color": "#334155"
+    },
+    {
+      "id": "p6_crane1_hazard_yellow_53",
+      "kind": "concrete_plaza",
+      "x": -73,
+      "z": 144,
+      "w": 15,
+      "d": 11,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p6_crane1_hazard_stripe_54",
+      "kind": "asphalt_lot",
+      "x": -73,
+      "z": 144,
+      "w": 13.6,
+      "d": 9.6,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p6_crane1_hazard_inner_55",
+      "kind": "concrete_plaza",
+      "x": -73,
+      "z": 144,
+      "w": 12.4,
+      "d": 8.4,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p6_crane2_hazard_yellow_56",
+      "kind": "concrete_plaza",
+      "x": -73,
+      "z": 176,
+      "w": 15,
+      "d": 11,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p6_crane2_hazard_stripe_57",
+      "kind": "asphalt_lot",
+      "x": -73,
+      "z": 176,
+      "w": 13.6,
+      "d": 9.6,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p6_crane2_hazard_inner_58",
+      "kind": "concrete_plaza",
+      "x": -73,
+      "z": 176,
+      "w": 12.4,
+      "d": 8.4,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p6_tunnel_transfer_lane_59",
+      "kind": "asphalt_lot",
+      "x": -78,
+      "z": 158,
+      "w": 22,
+      "d": 9,
+      "angle": 0,
+      "color": "#4b5563"
+    },
+    {
+      "id": "p7_truck_lot_base_60",
+      "kind": "asphalt_lot",
+      "x": -159.66,
+      "z": 224,
+      "points": [
+        [
+          -204,
+          208
+        ],
+        [
+          -109.77,
+          208
+        ],
+        [
+          -120.85,
+          240
+        ],
+        [
+          -204,
+          240
+        ]
+      ],
+      "color": "#3e444d"
+    },
+    {
+      "id": "p7_drift_aisle_61",
+      "kind": "concrete_plaza",
+      "x": -159,
+      "z": 224,
+      "w": 86,
+      "d": 10.5,
+      "angle": 0,
+      "color": "#525965"
+    },
+    {
+      "id": "p7_weighbridge_deck_62",
+      "kind": "concrete_plaza",
+      "x": -147,
+      "z": 215.5,
+      "w": 15,
+      "d": 4.4,
+      "angle": 0,
+      "color": "#94a3b8"
+    },
+    {
+      "id": "p7_weighbridge_hazard_yellow_63",
+      "kind": "concrete_plaza",
+      "x": -147,
+      "z": 215.5,
+      "w": 13.5,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "p7_weighbridge_hazard_stripe_64",
+      "kind": "asphalt_lot",
+      "x": -147,
+      "z": 215.5,
+      "w": 12.1,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#27272a"
+    },
+    {
+      "id": "p7_weighbridge_hazard_inner_65",
+      "kind": "concrete_plaza",
+      "x": -147,
+      "z": 215.5,
+      "w": 10.9,
+      "d": 1,
+      "angle": 0,
+      "color": "#eab308"
+    },
+    {
+      "id": "rim_lawn_north_66",
+      "kind": "lawn",
+      "x": 0,
+      "z": -271.5,
+      "w": 560,
+      "d": 17,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_lawn_east_67",
+      "kind": "lawn",
+      "x": 271.5,
+      "z": 0,
+      "w": 17,
+      "d": 526,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_lawn_west_north_68",
+      "kind": "lawn",
+      "x": -271.5,
+      "z": -135,
+      "w": 17,
+      "d": 256,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_lawn_west_south_69",
+      "kind": "lawn",
+      "x": -271.5,
+      "z": 153,
+      "w": 17,
+      "d": 220,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_lawn_south_west_70",
+      "kind": "lawn",
+      "x": -181,
+      "z": 271.5,
+      "w": 198,
+      "d": 17,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_lawn_south_east_71",
+      "kind": "lawn",
+      "x": 117,
+      "z": 271.5,
+      "w": 326,
+      "d": 17,
+      "angle": 0,
+      "color": "#588c3e"
+    },
+    {
+      "id": "rim_corner_nw_72",
+      "kind": "lawn",
+      "x": -243.75,
+      "z": -243.75,
+      "points": [
+        [
+          -263,
+          -263
+        ],
+        [
+          -263,
+          -206
+        ],
+        [
+          -261.06,
+          -220.75
+        ],
+        [
+          -255.36,
+          -234.5
+        ],
+        [
+          -246.31,
+          -246.31
+        ],
+        [
+          -234.5,
+          -255.36
+        ],
+        [
+          -220.75,
+          -261.06
+        ],
+        [
+          -206,
+          -263
+        ]
+      ],
+      "color": "#52853a"
+    },
+    {
+      "id": "rim_corner_ne_73",
+      "kind": "lawn",
+      "x": 243.75,
+      "z": -243.75,
+      "points": [
+        [
+          263,
+          -263
+        ],
+        [
+          206,
+          -263
+        ],
+        [
+          220.75,
+          -261.06
+        ],
+        [
+          234.5,
+          -255.36
+        ],
+        [
+          246.31,
+          -246.31
+        ],
+        [
+          255.36,
+          -234.5
+        ],
+        [
+          261.06,
+          -220.75
+        ],
+        [
+          263,
+          -206
+        ]
+      ],
+      "color": "#52853a"
+    },
+    {
+      "id": "rim_corner_se_74",
+      "kind": "lawn",
+      "x": 243.75,
+      "z": 243.75,
+      "points": [
+        [
+          263,
+          263
+        ],
+        [
+          263,
+          206
+        ],
+        [
+          261.06,
+          220.75
+        ],
+        [
+          255.36,
+          234.5
+        ],
+        [
+          246.31,
+          246.31
+        ],
+        [
+          234.5,
+          255.36
+        ],
+        [
+          220.75,
+          261.06
+        ],
+        [
+          206,
+          263
+        ]
+      ],
+      "color": "#52853a"
+    },
+    {
+      "id": "rim_corner_sw_75",
+      "kind": "lawn",
+      "x": -243.75,
+      "z": 243.75,
+      "points": [
+        [
+          -263,
+          263
+        ],
+        [
+          -206,
+          263
+        ],
+        [
+          -220.75,
+          261.06
+        ],
+        [
+          -234.5,
+          255.36
+        ],
+        [
+          -246.31,
+          246.31
+        ],
+        [
+          -255.36,
+          234.5
+        ],
+        [
+          -261.06,
+          220.75
+        ],
+        [
+          -263,
+          206
+        ]
+      ],
+      "color": "#52853a"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "refinery_silo_nw",
+      "name": "Crude Tank A1",
+      "kind": "silo",
+      "x": -228,
+      "z": 67,
+      "radius": 6.2,
+      "angle": 0,
+      "floors": 3,
+      "color": "#dce2e8",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#94a3b8",
+      "rooftopDetails": [
+        "vent",
+        "antenna"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_silo_ne",
+      "name": "Crude Tank A2",
+      "kind": "silo",
+      "x": -214,
+      "z": 67,
+      "radius": 6.2,
+      "angle": 0,
+      "floors": 3,
+      "color": "#d1d8df",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#94a3b8",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_silo_m1",
+      "name": "Diesel Silo B1",
+      "kind": "silo",
+      "x": -229.5,
+      "z": 86,
+      "radius": 4.5,
+      "angle": 0,
+      "floors": 3,
+      "color": "#b8c4ce",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_silo_m2",
+      "name": "Jet Fuel Silo B2",
+      "kind": "silo",
+      "x": -219.5,
+      "z": 86,
+      "radius": 4.5,
+      "angle": 0,
+      "floors": 3,
+      "color": "#e2ddd2",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#94a3b8",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_silo_m3",
+      "name": "Reserve Tank B3",
+      "kind": "silo",
+      "x": -210.5,
+      "z": 88,
+      "radius": 3.6,
+      "angle": 0,
+      "floors": 2,
+      "color": "#ea580c",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#9a3412",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_silo_pump",
+      "name": "Marine Pump Silo",
+      "kind": "silo",
+      "x": -197,
+      "z": 58,
+      "radius": 4.2,
+      "angle": 0,
+      "floors": 2,
+      "color": "#cbd5e1",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "rooftopDetails": [
+        "vent",
+        "antenna"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "refinery_control_hq",
+      "name": "Refinery Transfer Control",
+      "kind": "warehouse_bay",
+      "x": -227,
+      "z": 104,
+      "w": 13.5,
+      "d": 8.5,
+      "angle": 0,
+      "floors": 2,
+      "color": "#64748b",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#475569",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#ea580c",
+          "stripeColor": "#f8fafc"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "vent",
+        "antenna"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p2_guard_shack",
+      "name": "North Pier Gatehouse",
+      "kind": "shed",
+      "x": -183,
+      "z": 94,
+      "w": 5.8,
+      "d": 4.8,
+      "angle": 0,
+      "floors": 1,
+      "color": "#cbd5e1",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#475569",
+      "rooftopDetails": [
+        "ac_unit",
+        "antenna"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "warehouse_north_bay",
+      "name": "Bayview Cargo Terminal North",
+      "kind": "warehouse_bay",
+      "x": -148,
+      "z": 139.5,
+      "w": 56,
+      "d": 21,
+      "angle": 0,
+      "floors": 2,
+      "color": "#475569",
+      "roofStyle": "corrugated",
+      "roofColor": "#64748b",
+      "awnings": [
+        {
+          "side": "N",
+          "color": "#ea580c",
+          "stripeColor": "#f8fafc"
+        }
+      ],
+      "rooftopDetails": [
+        "skylight",
+        "skylight",
+        "skylight",
+        "vent",
+        "vent",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "warehouse_office_annex",
+      "name": "Port Logistics Office",
+      "kind": "office_stepped",
+      "x": -181.2,
+      "z": 137,
+      "w": 8.6,
+      "d": 14,
+      "angle": 0,
+      "floors": 2,
+      "color": "#94a3b8",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#475569",
+      "awnings": [
+        {
+          "side": "W",
+          "color": "#0284c7",
+          "stripeColor": "#f8fafc"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "antenna",
+        "skylight"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "warehouse_south_bay",
+      "name": "Bayview Cargo Terminal South",
+      "kind": "warehouse_bay",
+      "x": -148,
+      "z": 176.25,
+      "w": 56,
+      "d": 20.5,
+      "angle": 0,
+      "floors": 2,
+      "color": "#475569",
+      "roofStyle": "corrugated",
+      "roofColor": "#64748b",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#ca8a04",
+          "stripeColor": "#1e293b"
+        }
+      ],
+      "rooftopDetails": [
+        "skylight",
+        "skylight",
+        "skylight",
+        "vent",
+        "vent",
+        "solar"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "warehouse_dispatch_annex",
+      "name": "Quay Dispatch Annex",
+      "kind": "warehouse_bay",
+      "x": -114.8,
+      "z": 176.25,
+      "w": 8.4,
+      "d": 15,
+      "angle": 0,
+      "floors": 2,
+      "color": "#64748b",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#334155",
+      "awnings": [
+        {
+          "side": "E",
+          "color": "#eab308",
+          "stripeColor": "#1e293b"
+        }
+      ],
+      "rooftopDetails": [
+        "vent",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "warehouse_drive_through_canopy",
+      "name": "Drive-Through Freight Tunnel",
+      "kind": "warehouse_bay",
+      "x": -148,
+      "z": 158,
+      "w": 54,
+      "d": 16.5,
+      "angle": 0,
+      "floors": 2,
+      "color": "#334155",
+      "roofStyle": "canopy",
+      "roofColor": "#475569",
+      "rooftopDetails": [
+        "skylight",
+        "skylight",
+        "vent",
+        "billboard"
+      ],
+      "driveThrough": true
+    },
+    {
+      "id": "p5_freight_office",
+      "name": "West Yard Freight Office",
+      "kind": "shed",
+      "x": -230.5,
+      "z": 136.5,
+      "w": 9.5,
+      "d": 6.2,
+      "angle": 0,
+      "floors": 1,
+      "color": "#64748b",
+      "roofStyle": "corrugated",
+      "roofColor": "#475569",
+      "awnings": [
+        {
+          "side": "E",
+          "color": "#dc2626",
+          "stripeColor": "#f8fafc"
+        }
+      ],
+      "rooftopDetails": [
+        "ac_unit",
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p5_bulk_silo_1",
+      "name": "Bulk Freight Silo 1",
+      "kind": "silo",
+      "x": -222,
+      "z": 217,
+      "radius": 4.2,
+      "angle": 0,
+      "floors": 2,
+      "color": "#cbd5e1",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p5_bulk_silo_2",
+      "name": "Bulk Freight Silo 2",
+      "kind": "silo",
+      "x": -212,
+      "z": 223,
+      "radius": 4,
+      "angle": 0,
+      "floors": 2,
+      "color": "#d6dce2",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#64748b",
+      "rooftopDetails": [
+        "vent"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p6_harbor_master_cab",
+      "name": "Harbor Master Control",
+      "kind": "crane_cab",
+      "x": -76,
+      "z": 122,
+      "w": 7.5,
+      "d": 6,
+      "angle": 0,
+      "floors": 2,
+      "color": "#f59e0b",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#334155",
+      "rooftopDetails": [
+        "antenna",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p6_south_customs_shed",
+      "name": "South Quay Customs",
+      "kind": "shed",
+      "x": -85,
+      "z": 221,
+      "w": 7.5,
+      "d": 6,
+      "angle": 0,
+      "floors": 1,
+      "color": "#64748b",
+      "roofStyle": "corrugated",
+      "roofColor": "#475569",
+      "rooftopDetails": [
+        "vent",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p7_weighbridge_booth",
+      "name": "Port Weighbridge",
+      "kind": "shed",
+      "x": -147,
+      "z": 211.6,
+      "w": 6.4,
+      "d": 3.6,
+      "angle": 0,
+      "floors": 1,
+      "color": "#cbd5e1",
+      "roofStyle": "flat_gravel",
+      "roofColor": "#475569",
+      "rooftopDetails": [
+        "ac_unit",
+        "antenna"
+      ],
+      "driveThrough": false
+    },
+    {
+      "id": "p7_fleet_garage",
+      "name": "Harbor Fleet Service Bay",
+      "kind": "garage",
+      "x": -125,
+      "z": 214.5,
+      "w": 11,
+      "d": 7.2,
+      "angle": 0,
+      "floors": 1,
+      "color": "#64748b",
+      "roofStyle": "corrugated",
+      "roofColor": "#475569",
+      "awnings": [
+        {
+          "side": "S",
+          "color": "#eab308",
+          "stripeColor": "#1e293b"
+        }
+      ],
+      "rooftopDetails": [
+        "vent",
+        "ac_unit"
+      ],
+      "driveThrough": false
+    }
+  ],
+  "parkingStalls": [
+    {
+      "x": -194,
+      "z": 74,
+      "w": 3,
+      "d": 5.8,
+      "angle": 1.571,
+      "parkedCarColor": "#f59e0b"
+    },
+    {
+      "x": -194,
+      "z": 80,
+      "w": 3,
+      "d": 5.8,
+      "angle": 1.571,
+      "parkedCarColor": "#ffffff"
+    },
+    {
+      "x": -194,
+      "z": 86,
+      "w": 3,
+      "d": 5.8,
+      "angle": 1.571
+    },
+    {
+      "x": -166,
+      "z": 124.2,
+      "w": 3.6,
+      "d": 6.2,
+      "angle": 0
+    },
+    {
+      "x": -158,
+      "z": 124.2,
+      "w": 3.6,
+      "d": 6.2,
+      "angle": 0
+    },
+    {
+      "x": -142,
+      "z": 124.2,
+      "w": 3.6,
+      "d": 6.2,
+      "angle": 0
+    },
+    {
+      "x": -134,
+      "z": 124.2,
+      "w": 3.6,
+      "d": 6.2,
+      "angle": 0
+    },
+    {
+      "x": -126,
+      "z": 124.2,
+      "w": 3.6,
+      "d": 6.2,
+      "angle": 0
+    },
+    {
+      "x": -182,
+      "z": 124.5,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": -178.5,
+      "z": 124.5,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#e2e8f0"
+    },
+    {
+      "x": -175,
+      "z": 124.5,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#ef4444"
+    },
+    {
+      "x": -192,
+      "z": 235.2,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -174,
+      "z": 235.2,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -156,
+      "z": 235.2,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -138,
+      "z": 235.2,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -190,
+      "z": 212.4,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -172,
+      "z": 212.4,
+      "w": 14.5,
+      "d": 4.4,
+      "angle": 0
+    },
+    {
+      "x": -127,
+      "z": 229,
+      "w": 4.4,
+      "d": 13.5,
+      "angle": 0.33
+    },
+    {
+      "x": -158,
+      "z": 212.4,
+      "w": 11.5,
+      "d": 4.2,
+      "angle": 0
+    },
+    {
+      "x": -137.5,
+      "z": 212.5,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#3b82f6"
+    },
+    {
+      "x": -134,
+      "z": 212.5,
+      "w": 2.8,
+      "d": 5.4,
+      "angle": 0,
+      "parkedCarColor": "#f59e0b"
+    }
+  ],
+  "fencesAndHedges": [
+    {
+      "kind": "seawall",
+      "width": 1.6,
+      "points": [
+        [
+          -239.53,
+          39.64
+        ],
+        [
+          -228.12,
+          40.23
+        ],
+        [
+          -217.02,
+          41.05
+        ],
+        [
+          -206.51,
+          42.12
+        ],
+        [
+          -195.98,
+          43.3
+        ],
+        [
+          -185.08,
+          44.43
+        ],
+        [
+          -174.19,
+          45.64
+        ],
+        [
+          -163.48,
+          47.04
+        ],
+        [
+          -153.11,
+          48.78
+        ]
+      ]
+    },
+    {
+      "kind": "seawall",
+      "width": 1.6,
+      "points": [
+        [
+          -125.79,
+          56.97
+        ],
+        [
+          -117.5,
+          61.1
+        ],
+        [
+          -109.12,
+          65.88
+        ],
+        [
+          -101.02,
+          71.17
+        ],
+        [
+          -93.37,
+          76.92
+        ],
+        [
+          -86.33,
+          83.04
+        ],
+        [
+          -80.08,
+          89.47
+        ]
+      ]
+    },
+    {
+      "kind": "seawall",
+      "width": 1.6,
+      "points": [
+        [
+          -64.31,
+          117.81
+        ],
+        [
+          -62.27,
+          126.23
+        ],
+        [
+          -60.84,
+          135.29
+        ],
+        [
+          -59.98,
+          144.96
+        ],
+        [
+          -59.64,
+          155.22
+        ],
+        [
+          -59.73,
+          166
+        ],
+        [
+          -60.16,
+          177
+        ],
+        [
+          -61.35,
+          189.05
+        ],
+        [
+          -63.6,
+          202.96
+        ],
+        [
+          -66.62,
+          218.05
+        ],
+        [
+          -70.08,
+          233.4
+        ]
+      ]
+    },
+    {
+      "kind": "seawall",
+      "width": 1.6,
+      "points": [
+        [
+          -37.07,
+          109.79
+        ],
+        [
+          -34.41,
+          120.67
+        ],
+        [
+          -32.66,
+          131.83
+        ],
+        [
+          -31.64,
+          143.24
+        ],
+        [
+          -31.24,
+          154.86
+        ],
+        [
+          -31.33,
+          166.7
+        ],
+        [
+          -31.84,
+          179
+        ],
+        [
+          -33.19,
+          192.77
+        ],
+        [
+          -35.66,
+          208.04
+        ],
+        [
+          -38.84,
+          223.95
+        ],
+        [
+          -42.42,
+          239.86
+        ]
+      ]
+    },
+    {
+      "kind": "seawall",
+      "width": 1.6,
+      "points": [
+        [
+          -114.21,
+          31.03
+        ],
+        [
+          -104.12,
+          36.04
+        ],
+        [
+          -94.3,
+          41.66
+        ],
+        [
+          -84.72,
+          47.91
+        ],
+        [
+          -75.51,
+          54.84
+        ],
+        [
+          -66.83,
+          62.4
+        ],
+        [
+          -58.82,
+          70.63
+        ]
+      ]
+    },
+    {
+      "kind": "brick_wall",
+      "width": 1.1,
+      "points": [
+        [
+          -236,
+          57
+        ],
+        [
+          -206,
+          57
+        ],
+        [
+          -206,
+          75.5
+        ],
+        [
+          -217,
+          75.5
+        ]
+      ]
+    },
+    {
+      "kind": "brick_wall",
+      "width": 1.1,
+      "points": [
+        [
+          -223,
+          75.5
+        ],
+        [
+          -236,
+          75.5
+        ],
+        [
+          -236,
+          57
+        ]
+      ]
+    },
+    {
+      "kind": "brick_wall",
+      "width": 1.1,
+      "points": [
+        [
+          -236,
+          78
+        ],
+        [
+          -206,
+          78
+        ],
+        [
+          -206,
+          95
+        ],
+        [
+          -216,
+          95
+        ]
+      ]
+    },
+    {
+      "kind": "brick_wall",
+      "width": 1.1,
+      "points": [
+        [
+          -224,
+          95
+        ],
+        [
+          -236,
+          95
+        ],
+        [
+          -236,
+          78
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -239,
+          46
+        ],
+        [
+          -239,
+          112
+        ],
+        [
+          -220,
+          112
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -204,
+          112
+        ],
+        [
+          -198,
+          112
+        ],
+        [
+          -189,
+          100
+        ],
+        [
+          -189,
+          50
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -188,
+          51
+        ],
+        [
+          -152,
+          54
+        ],
+        [
+          -152,
+          76.5
+        ]
+      ]
+    },
+    {
+      "kind": "curb_planter",
+      "width": 0.6,
+      "points": [
+        [
+          -186.2,
+          131
+        ],
+        [
+          -186.2,
+          143
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -238.5,
+          131.5
+        ],
+        [
+          -205.5,
+          131.5
+        ],
+        [
+          -205.5,
+          152.5
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -205.5,
+          163.5
+        ],
+        [
+          -205.5,
+          180.5
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -205.5,
+          190.5
+        ],
+        [
+          -205.5,
+          205.5
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -238.5,
+          131.5
+        ],
+        [
+          -238.5,
+          206
+        ],
+        [
+          -239.32,
+          214.93
+        ],
+        [
+          -235.88,
+          223.25
+        ],
+        [
+          -230.4,
+          230.4
+        ],
+        [
+          -223.25,
+          235.88
+        ],
+        [
+          -214.93,
+          239.32
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -203,
+          239.5
+        ],
+        [
+          -122.35,
+          239.5
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -203,
+          209
+        ],
+        [
+          -164,
+          209
+        ]
+      ]
+    },
+    {
+      "kind": "chainlink",
+      "width": 0.6,
+      "points": [
+        [
+          -131,
+          209
+        ],
+        [
+          -111.27,
+          209
+        ]
+      ]
+    }
+  ],
+  "greenery": [
+    {
+      "kind": "bush",
+      "x": -186.4,
+      "z": 132.5,
+      "radius": 1,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush",
+      "x": -186.4,
+      "z": 141.5,
+      "radius": 1,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -268.16,
+      "z": -270.7,
+      "radius": 1.67,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -266.26,
+      "z": -273.92,
+      "radius": 3.14,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -256.94,
+      "z": -271.08,
+      "radius": 2.08,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "cypress",
+      "x": -243.84,
+      "z": -272.35,
+      "radius": 1.69,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -238.19,
+      "z": -273.89,
+      "radius": 2.74,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -232.37,
+      "z": -269.96,
+      "radius": 2.4,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -218.9,
+      "z": -270.08,
+      "radius": 2.05,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -204.71,
+      "z": -273.69,
+      "radius": 2.99,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -200.7,
+      "z": -275.86,
+      "radius": 3.61,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -191.79,
+      "z": -271.46,
+      "radius": 2.61,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -185.93,
+      "z": -276.18,
+      "radius": 2.52,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -178.22,
+      "z": -270.24,
+      "radius": 1.63,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush",
+      "x": -174.54,
+      "z": -274.3,
+      "radius": 1.92,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -164.11,
+      "z": -273.03,
+      "radius": 3.43,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -159.81,
+      "z": -273.95,
+      "radius": 2.61,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": -153.37,
+      "z": -271.68,
+      "radius": 1.81,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -148.18,
+      "z": -274.05,
+      "radius": 2.89,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush",
+      "x": -138.91,
+      "z": -270.34,
+      "radius": 1.81,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -126.18,
+      "z": -271.58,
+      "radius": 2.1,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -113.11,
+      "z": -273.59,
+      "radius": 3.69,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -109.71,
+      "z": -274.52,
+      "radius": 2.36,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -101.32,
+      "z": -270.52,
+      "radius": 2.56,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -86.2,
+      "z": -272.41,
+      "radius": 2.69,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -76.54,
+      "z": -272.42,
+      "radius": 1.93,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush",
+      "x": -61.74,
+      "z": -271.09,
+      "radius": 1.53,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -56.8,
+      "z": -275.56,
+      "radius": 3.64,
+      "color": "#568d38"
+    },
+    {
+      "kind": "cypress",
+      "x": -49.93,
+      "z": -272.01,
+      "radius": 1.8,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -43.96,
+      "z": -274.36,
+      "radius": 3.08,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -36.64,
+      "z": -269.46,
+      "radius": 3.44,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -24.86,
+      "z": -271.96,
+      "radius": 2.46,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -10.89,
+      "z": -272.82,
+      "radius": 3.37,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 3.6,
+      "z": -271.53,
+      "radius": 2.98,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 16.45,
+      "z": -272.36,
+      "radius": 1.64,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 29.03,
+      "z": -273.56,
+      "radius": 3.37,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 43.83,
+      "z": -270.89,
+      "radius": 3.76,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 53.63,
+      "z": -270.38,
+      "radius": 1.94,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 66.04,
+      "z": -269.82,
+      "radius": 1.96,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 73.81,
+      "z": -274.71,
+      "radius": 2.5,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 81.16,
+      "z": -270.28,
+      "radius": 3.04,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 85.6,
+      "z": -273.76,
+      "radius": 2.16,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush",
+      "x": 94.73,
+      "z": -269.35,
+      "radius": 1.96,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 98.93,
+      "z": -274.51,
+      "radius": 2.53,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": 105.09,
+      "z": -269.9,
+      "radius": 1.93,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 111.35,
+      "z": -275.81,
+      "radius": 2.3,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 118.42,
+      "z": -270.36,
+      "radius": 1.98,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 124.66,
+      "z": -275.6,
+      "radius": 3.57,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 134.69,
+      "z": -269.92,
+      "radius": 2.57,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 146.41,
+      "z": -269.74,
+      "radius": 2.93,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 151.19,
+      "z": -274.98,
+      "radius": 1.66,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 158.23,
+      "z": -272.32,
+      "radius": 2.5,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 170.3,
+      "z": -270.3,
+      "radius": 2.69,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 183.81,
+      "z": -269.46,
+      "radius": 3.25,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": 191.29,
+      "z": -275.6,
+      "radius": 1.86,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": 198.42,
+      "z": -269.97,
+      "radius": 1.65,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 211.52,
+      "z": -271.73,
+      "radius": 1.93,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 223.2,
+      "z": -270.12,
+      "radius": 2.64,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush",
+      "x": 230.31,
+      "z": -275.98,
+      "radius": 1.45,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 238.46,
+      "z": -270.86,
+      "radius": 2.67,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 249.77,
+      "z": -272.28,
+      "radius": 3.6,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 255.61,
+      "z": -274.69,
+      "radius": 1.63,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 262.21,
+      "z": -273.28,
+      "radius": 2.2,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 268.39,
+      "z": -275.68,
+      "radius": 2.64,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -269.02,
+      "z": 269.58,
+      "radius": 2.41,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -265.05,
+      "z": 275.8,
+      "radius": 2.83,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": -256.98,
+      "z": 269.6,
+      "radius": 1.51,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": -253.2,
+      "z": 274.4,
+      "radius": 1.96,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -242.65,
+      "z": 270.4,
+      "radius": 2.84,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -239.98,
+      "z": 274.26,
+      "radius": 3.76,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "cypress",
+      "x": -232.58,
+      "z": 269.49,
+      "radius": 1.7,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "cypress",
+      "x": -219.07,
+      "z": 272.8,
+      "radius": 1.46,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -214.17,
+      "z": 275.88,
+      "radius": 2.88,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -205.01,
+      "z": 272.62,
+      "radius": 3.72,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -198.72,
+      "z": 274.38,
+      "radius": 3.09,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "cypress",
+      "x": -190.74,
+      "z": 270.86,
+      "radius": 1.63,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -180.55,
+      "z": 271.17,
+      "radius": 2.28,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": -167.05,
+      "z": 270.11,
+      "radius": 1.44,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -159.68,
+      "z": 273.76,
+      "radius": 2.22,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -151.88,
+      "z": 269.68,
+      "radius": 1.47,
+      "color": "#649e44"
+    },
+    {
+      "kind": "cypress",
+      "x": -141.57,
+      "z": 270.08,
+      "radius": 1.58,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -126.67,
+      "z": 272.87,
+      "radius": 1.64,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -114.86,
+      "z": 271.04,
+      "radius": 1.62,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -109.19,
+      "z": 273.82,
+      "radius": 2.13,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -101.23,
+      "z": 273.52,
+      "radius": 3.21,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush",
+      "x": -95.29,
+      "z": 275.1,
+      "radius": 1.95,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -87.35,
+      "z": 270.93,
+      "radius": 1.63,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -35.35,
+      "z": 270.3,
+      "radius": 2.9,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": -31.96,
+      "z": 274.82,
+      "radius": 1.44,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush",
+      "x": -21.25,
+      "z": 272.78,
+      "radius": 1.99,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": -18.73,
+      "z": 275.74,
+      "radius": 1.83,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -8.84,
+      "z": 273.29,
+      "radius": 2.13,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush",
+      "x": -5.74,
+      "z": 275.66,
+      "radius": 1.86,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 4.65,
+      "z": 272.43,
+      "radius": 3.28,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 16.39,
+      "z": 273.47,
+      "radius": 3.7,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 19.92,
+      "z": 275.64,
+      "radius": 3.37,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 28.54,
+      "z": 269.65,
+      "radius": 3.11,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 41.5,
+      "z": 269.47,
+      "radius": 2.36,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 55.68,
+      "z": 273.16,
+      "radius": 1.81,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 69.15,
+      "z": 272.58,
+      "radius": 2.71,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 80.92,
+      "z": 273.11,
+      "radius": 2.66,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 85.49,
+      "z": 274.73,
+      "radius": 2.03,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 95.07,
+      "z": 270.98,
+      "radius": 1.67,
+      "color": "#649e44"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 106.65,
+      "z": 272.28,
+      "radius": 2.85,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 110.54,
+      "z": 274.68,
+      "radius": 3.1,
+      "color": "#568d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 118.16,
+      "z": 270.56,
+      "radius": 3.15,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush",
+      "x": 131.9,
+      "z": 270.8,
+      "radius": 1.77,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 137.42,
+      "z": 275.6,
+      "radius": 2.33,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 146.94,
+      "z": 271.46,
+      "radius": 2.95,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 151.51,
+      "z": 274.51,
+      "radius": 2.46,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": 158.54,
+      "z": 269.51,
+      "radius": 1.42,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 163.24,
+      "z": 275.97,
+      "radius": 3.49,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 173.81,
+      "z": 273.02,
+      "radius": 2.19,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 185.66,
+      "z": 271.15,
+      "radius": 2.09,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 197.36,
+      "z": 273.11,
+      "radius": 1.84,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 202.62,
+      "z": 275.97,
+      "radius": 2.18,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 209.22,
+      "z": 270.49,
+      "radius": 3.29,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 217.15,
+      "z": 275.76,
+      "radius": 2.77,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 223.07,
+      "z": 269.65,
+      "radius": 2.9,
+      "color": "#568d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 230.26,
+      "z": 276.1,
+      "radius": 3.34,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 237.44,
+      "z": 272.51,
+      "radius": 2.55,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 248.96,
+      "z": 269.95,
+      "radius": 2.82,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 255.05,
+      "z": 274.63,
+      "radius": 2.55,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 264.9,
+      "z": 271.1,
+      "radius": 1.86,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 266.64,
+      "z": 276.23,
+      "radius": 3.01,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -270.58,
+      "z": -255.72,
+      "radius": 2.27,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "cypress",
+      "x": -272.34,
+      "z": -243.77,
+      "radius": 1.47,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -274.49,
+      "z": -237.39,
+      "radius": 3.03,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush",
+      "x": -270.73,
+      "z": -228.88,
+      "radius": 1.81,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -275.04,
+      "z": -225.28,
+      "radius": 3.43,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -272.07,
+      "z": -217.67,
+      "radius": 2.65,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -275.25,
+      "z": -211.96,
+      "radius": 2.53,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.18,
+      "z": -202.85,
+      "radius": 3.52,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": -270.18,
+      "z": -190.04,
+      "radius": 1.66,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -274.48,
+      "z": -186.24,
+      "radius": 2.6,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -270.98,
+      "z": -179.76,
+      "radius": 2.07,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush",
+      "x": -272.99,
+      "z": -164.7,
+      "radius": 1.5,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -274.76,
+      "z": -161.48,
+      "radius": 1.42,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.1,
+      "z": -153.79,
+      "radius": 2.94,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -274.32,
+      "z": -145.96,
+      "radius": 3.48,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush",
+      "x": -272.86,
+      "z": -138.9,
+      "radius": 1.83,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -269.76,
+      "z": -126.95,
+      "radius": 3.2,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "cypress",
+      "x": -275.64,
+      "z": -120.23,
+      "radius": 1.93,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -269.34,
+      "z": -114.69,
+      "radius": 3.12,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -270.46,
+      "z": -98.91,
+      "radius": 3.01,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -269.42,
+      "z": -88.14,
+      "radius": 3.6,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.36,
+      "z": -74.34,
+      "radius": 2.71,
+      "color": "#44792f"
+    },
+    {
+      "kind": "cypress",
+      "x": -271.75,
+      "z": -62.64,
+      "radius": 1.65,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -272.24,
+      "z": -49.1,
+      "radius": 3.74,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -275.21,
+      "z": -43.2,
+      "radius": 2.4,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -271.98,
+      "z": -35.25,
+      "radius": 2.43,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -271.13,
+      "z": -22.46,
+      "radius": 1.99,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.73,
+      "z": -8.35,
+      "radius": 3.52,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -276.21,
+      "z": -4.68,
+      "radius": 2.59,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush",
+      "x": -271.35,
+      "z": 3.2,
+      "radius": 1.49,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": -269.33,
+      "z": 44.69,
+      "radius": 1.43,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -269.48,
+      "z": 56.11,
+      "radius": 2.61,
+      "color": "#568d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -269.92,
+      "z": 68.67,
+      "radius": 2.71,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.34,
+      "z": 81.57,
+      "radius": 2.97,
+      "color": "#44792f"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -273.98,
+      "z": 85.9,
+      "radius": 3.38,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -273.27,
+      "z": 96.26,
+      "radius": 3.39,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -273.04,
+      "z": 107.5,
+      "radius": 3.58,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -269.81,
+      "z": 121.36,
+      "radius": 1.74,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -272.05,
+      "z": 133.94,
+      "radius": 2.47,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -270.38,
+      "z": 146.08,
+      "radius": 2.4,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.93,
+      "z": 158.97,
+      "radius": 3.78,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -275.56,
+      "z": 166.12,
+      "radius": 2.77,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush",
+      "x": -270.08,
+      "z": 174.13,
+      "radius": 1.84,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -276.04,
+      "z": 178.02,
+      "radius": 3.74,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -270.04,
+      "z": 184.67,
+      "radius": 3.46,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": -273.98,
+      "z": 190.84,
+      "radius": 1.92,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -273.08,
+      "z": 200.65,
+      "radius": 2.17,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": -275.72,
+      "z": 203.32,
+      "radius": 1.81,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -272.01,
+      "z": 213.81,
+      "radius": 3.13,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": -270.99,
+      "z": 223.75,
+      "radius": 1.88,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": -276.03,
+      "z": 231.24,
+      "radius": 1.83,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -273,
+      "z": 237.17,
+      "radius": 3.4,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": -270.4,
+      "z": 251.21,
+      "radius": 1.68,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -274.9,
+      "z": 256.53,
+      "radius": 2.9,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 270.37,
+      "z": -255.88,
+      "radius": 3.49,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 272.23,
+      "z": -241.97,
+      "radius": 2.18,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.65,
+      "z": -238.54,
+      "radius": 3.07,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 271.13,
+      "z": -229.02,
+      "radius": 2.74,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush",
+      "x": 275.23,
+      "z": -224.86,
+      "radius": 1.54,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 270.39,
+      "z": -215.5,
+      "radius": 2.62,
+      "color": "#44792f"
+    },
+    {
+      "kind": "cypress",
+      "x": 275.35,
+      "z": -212.04,
+      "radius": 1.83,
+      "color": "#649e44"
+    },
+    {
+      "kind": "cypress",
+      "x": 270.39,
+      "z": -202.45,
+      "radius": 1.67,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 275,
+      "z": -199.52,
+      "radius": 2.47,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush",
+      "x": 272.98,
+      "z": -192.42,
+      "radius": 1.71,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 274.94,
+      "z": -187.41,
+      "radius": 2.4,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 270.7,
+      "z": -177,
+      "radius": 3.74,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 272.09,
+      "z": -166.34,
+      "radius": 3.48,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.02,
+      "z": -161.11,
+      "radius": 2.69,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 271.05,
+      "z": -153.2,
+      "radius": 1.99,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.02,
+      "z": -140.22,
+      "radius": 2.16,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 274.08,
+      "z": -134,
+      "radius": 2.6,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": 272.64,
+      "z": -126.28,
+      "radius": 1.73,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": 271.1,
+      "z": -114.6,
+      "radius": 1.91,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 269.72,
+      "z": -101.07,
+      "radius": 2.57,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.68,
+      "z": -86.22,
+      "radius": 2.58,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.64,
+      "z": -81.7,
+      "radius": 3.18,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": 269.68,
+      "z": -72.96,
+      "radius": 1.44,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 274.89,
+      "z": -69.79,
+      "radius": 3.46,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 269.61,
+      "z": -61.38,
+      "radius": 2.11,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 269.43,
+      "z": -48.78,
+      "radius": 2.38,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.55,
+      "z": -36.85,
+      "radius": 2.05,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.38,
+      "z": -20.53,
+      "radius": 2.07,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.43,
+      "z": -17.88,
+      "radius": 3.71,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 269.49,
+      "z": -10.32,
+      "radius": 2.18,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 274.42,
+      "z": -3.43,
+      "radius": 1.65,
+      "color": "#649e44"
+    },
+    {
+      "kind": "cypress",
+      "x": 271.25,
+      "z": 4.49,
+      "radius": 1.94,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 273.89,
+      "z": 9.05,
+      "radius": 2.58,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 271.38,
+      "z": 17.67,
+      "radius": 3.65,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": 274.84,
+      "z": 22.29,
+      "radius": 1.61,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 272.9,
+      "z": 28.67,
+      "radius": 2.39,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 272.51,
+      "z": 44.71,
+      "radius": 3.59,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 275.87,
+      "z": 49.28,
+      "radius": 2.35,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 272.82,
+      "z": 55.09,
+      "radius": 2.5,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": 274.34,
+      "z": 62.17,
+      "radius": 1.56,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 271.89,
+      "z": 70.92,
+      "radius": 3.61,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 271.77,
+      "z": 80.21,
+      "radius": 2.42,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 275.88,
+      "z": 86.33,
+      "radius": 3.09,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.93,
+      "z": 94.9,
+      "radius": 2.66,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 270.32,
+      "z": 108.42,
+      "radius": 3.3,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 273,
+      "z": 122.92,
+      "radius": 2.89,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": 272.48,
+      "z": 132.9,
+      "radius": 1.61,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 275.29,
+      "z": 140.24,
+      "radius": 1.84,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.73,
+      "z": 145.24,
+      "radius": 2.29,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 273.92,
+      "z": 153.25,
+      "radius": 2.73,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.29,
+      "z": 159.55,
+      "radius": 2.53,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush",
+      "x": 274.37,
+      "z": 165.09,
+      "radius": 1.75,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 269.31,
+      "z": 172.61,
+      "radius": 2.07,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "cypress",
+      "x": 275.78,
+      "z": 178.79,
+      "radius": 1.51,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 269.99,
+      "z": 187.63,
+      "radius": 2.74,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 273.4,
+      "z": 200.43,
+      "radius": 1.82,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.46,
+      "z": 202.82,
+      "radius": 3.5,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 270.26,
+      "z": 212.64,
+      "radius": 1.68,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 275.29,
+      "z": 216.4,
+      "radius": 2.69,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 270.44,
+      "z": 224.56,
+      "radius": 3.02,
+      "color": "#44792f"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 274.24,
+      "z": 229.84,
+      "radius": 3.16,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": 273.38,
+      "z": 239.39,
+      "radius": 1.82,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 273.21,
+      "z": 250.16,
+      "radius": 2.34,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 274.83,
+      "z": 257.22,
+      "radius": 2.65,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -274.39,
+      "z": -274.01,
+      "radius": 3.28,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -271.53,
+      "z": -264.49,
+      "radius": 3.11,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush",
+      "x": -273.3,
+      "z": -255.65,
+      "radius": 1.52,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -273.18,
+      "z": -247.6,
+      "radius": 3.71,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -264.64,
+      "z": -273.57,
+      "radius": 2.04,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "cypress",
+      "x": -266.12,
+      "z": -263.79,
+      "radius": 1.83,
+      "color": "#649e44"
+    },
+    {
+      "kind": "cypress",
+      "x": -265.45,
+      "z": -255.6,
+      "radius": 1.65,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -265.16,
+      "z": -248.02,
+      "radius": 1.96,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush",
+      "x": -255.77,
+      "z": -272.21,
+      "radius": 1.72,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -257.32,
+      "z": -265.17,
+      "radius": 3.66,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -257.86,
+      "z": -258.45,
+      "radius": 3.31,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush",
+      "x": -255.9,
+      "z": -250.39,
+      "radius": 1.59,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "cypress",
+      "x": -249.85,
+      "z": -274.26,
+      "radius": 1.67,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -249.38,
+      "z": -263.65,
+      "radius": 2.22,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -247.71,
+      "z": -256.28,
+      "radius": 2.96,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -250.13,
+      "z": -248.6,
+      "radius": 2.69,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 250.44,
+      "z": -273.8,
+      "radius": 3.41,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 247.94,
+      "z": -265.95,
+      "radius": 2.11,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 247.56,
+      "z": -257.32,
+      "radius": 2.95,
+      "color": "#44792f"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 249.31,
+      "z": -247.53,
+      "radius": 2.65,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 257.83,
+      "z": -272.68,
+      "radius": 3.26,
+      "color": "#568d38"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 257.95,
+      "z": -263.96,
+      "radius": 2.71,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 256.12,
+      "z": -257.14,
+      "radius": 2.1,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 255.63,
+      "z": -249.97,
+      "radius": 2.84,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 264.67,
+      "z": -273.7,
+      "radius": 2.43,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 264.79,
+      "z": -266.46,
+      "radius": 2.63,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 263.74,
+      "z": -256.94,
+      "radius": 2.67,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 265.93,
+      "z": -249.5,
+      "radius": 3.53,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 272.09,
+      "z": -271.61,
+      "radius": 2.13,
+      "color": "#649e44"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 273.84,
+      "z": -265.08,
+      "radius": 3.49,
+      "color": "#568d38"
+    },
+    {
+      "kind": "bush",
+      "x": 273.88,
+      "z": -258.07,
+      "radius": 1.99,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 274.27,
+      "z": -249.37,
+      "radius": 2.25,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 247.76,
+      "z": 249.11,
+      "radius": 2.69,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 249.28,
+      "z": 257.27,
+      "radius": 2.56,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 249.9,
+      "z": 263.57,
+      "radius": 2.98,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 250.06,
+      "z": 271.51,
+      "radius": 3.57,
+      "color": "#44792f"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 257.9,
+      "z": 247.65,
+      "radius": 3.34,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "bush",
+      "x": 256.28,
+      "z": 256.12,
+      "radius": 1.71,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 256.15,
+      "z": 265.36,
+      "radius": 3.22,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 257.37,
+      "z": 273.81,
+      "radius": 2.9,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 264.78,
+      "z": 249.53,
+      "radius": 3.27,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 263.67,
+      "z": 257.36,
+      "radius": 3.12,
+      "color": "#568d38"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 264.63,
+      "z": 264.02,
+      "radius": 2.89,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": 264.43,
+      "z": 271.97,
+      "radius": 2.21,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 274.06,
+      "z": 248.22,
+      "radius": 2.8,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 271.99,
+      "z": 256.01,
+      "radius": 2.88,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": 271.59,
+      "z": 265.33,
+      "radius": 3.58,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "palm_tree",
+      "x": 271.84,
+      "z": 272.15,
+      "radius": 3.05,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -272.86,
+      "z": 247.81,
+      "radius": 3.41,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -273.71,
+      "z": 256.65,
+      "radius": 1.63,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -273.4,
+      "z": 264.86,
+      "radius": 2.4,
+      "color": "#3e732a"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -274.09,
+      "z": 273.14,
+      "radius": 3.23,
+      "color": "#44792f"
+    },
+    {
+      "kind": "bush",
+      "x": -265.16,
+      "z": 248.32,
+      "radius": 1.94,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -264.64,
+      "z": 255.94,
+      "radius": 2.18,
+      "color": "#649e44"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -266.17,
+      "z": 263.89,
+      "radius": 1.71,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -265.92,
+      "z": 273.45,
+      "radius": 3.1,
+      "color": "#4f8630"
+    },
+    {
+      "kind": "leafy_tree",
+      "x": -257.95,
+      "z": 249.8,
+      "radius": 2.51,
+      "color": "#3f7a2d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -257.08,
+      "z": 256.05,
+      "radius": 2.37,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -257.28,
+      "z": 265.74,
+      "radius": 3.21,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "palm_tree",
+      "x": -258.33,
+      "z": 272.93,
+      "radius": 2.61,
+      "color": "#3a6e28"
+    },
+    {
+      "kind": "cypress",
+      "x": -247.58,
+      "z": 250.09,
+      "radius": 1.62,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -247.69,
+      "z": 258.3,
+      "radius": 2.12,
+      "color": "#5c963d"
+    },
+    {
+      "kind": "cypress",
+      "x": -249.14,
+      "z": 263.66,
+      "radius": 1.59,
+      "color": "#4c8534"
+    },
+    {
+      "kind": "bush_cluster",
+      "x": -250.48,
+      "z": 271.57,
+      "radius": 1.69,
+      "color": "#3e732a"
+    }
+  ],
+  "props": [
+    {
+      "kind": "bollard",
+      "x": -228.22,
+      "z": 41.83,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -206.68,
+      "z": 43.71,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -185.25,
+      "z": 46.02,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -163.72,
+      "z": 48.63,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -118.25,
+      "z": 62.51,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -101.94,
+      "z": 72.48,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -87.43,
+      "z": 84.2,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -217.31,
+      "z": 44.33,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -174.59,
+      "z": 48.91,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -110.84,
+      "z": 68.7,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -95.45,
+      "z": 79.48,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -234,
+      "z": 99,
+      "w": 2.8,
+      "d": 2.4,
+      "angle": 0.2,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -208,
+      "z": 99,
+      "w": 2.8,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -201,
+      "z": 69,
+      "w": 2.6,
+      "d": 2.6,
+      "angle": 0.4,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -236,
+      "z": 108,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": -219,
+      "z": 111,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -219,
+      "z": 109.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -205,
+      "z": 109.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -217,
+      "z": 100.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -207,
+      "z": 100.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -237,
+      "z": 54,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -237,
+      "z": 94,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -202,
+      "z": 54,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -202,
+      "z": 109,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -201,
+      "z": 98,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0.1,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -198,
+      "z": 98,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": -0.05,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "shipping_container",
+      "x": -179,
+      "z": 57.5,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -179,
+      "z": 60.8,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#1d4ed8",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -179,
+      "z": 64.1,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0f766e",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -179,
+      "z": 67.4,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ea580c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -158.5,
+      "z": 58.5,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ca8a04",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -158.5,
+      "z": 61.8,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -158.5,
+      "z": 65.1,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#4338ca",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -158.5,
+      "z": 68.4,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#b91c1c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -178.5,
+      "z": 81,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#0369a1",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -178.5,
+      "z": 84.3,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -178.5,
+      "z": 87.6,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#1d4ed8",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -161.5,
+      "z": 81,
+      "w": 10.5,
+      "d": 2.6,
+      "angle": -0.666,
+      "color": "#0f766e",
+      "destructible": false
+    },
+    {
+      "kind": "forklift",
+      "x": -168,
+      "z": 69,
+      "w": 3,
+      "d": 1.6,
+      "angle": 0.4,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -185,
+      "z": 79,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.1,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -185,
+      "z": 82,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.1,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -155,
+      "z": 76,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.2,
+      "color": "#d97706",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -185,
+      "z": 89,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -186,
+      "z": 53,
+      "w": 3,
+      "d": 1.8,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -179.5,
+      "z": 95.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -174.5,
+      "z": 91.5,
+      "w": 0.8,
+      "d": 0.8,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -186,
+      "z": 65,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -153,
+      "z": 64,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -179,
+      "z": 91,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "shipping_container",
+      "x": -154,
+      "z": 113,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ea580c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -154,
+      "z": 116.2,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#ca8a04",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -126,
+      "z": 114,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#15803d",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -126,
+      "z": 117.2,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#4338ca",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -140,
+      "z": 102,
+      "w": 10.5,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#b91c1c",
+      "destructible": false
+    },
+    {
+      "kind": "forklift",
+      "x": -140,
+      "z": 108,
+      "w": 3,
+      "d": 1.6,
+      "angle": 1.57,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -165,
+      "z": 116,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.05,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -162.5,
+      "z": 116,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.05,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -115,
+      "z": 116,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#ea580c",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -140,
+      "z": 94,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -113,
+      "z": 110,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -116,
+      "z": 73,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.5,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -113,
+      "z": 75,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.5,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -99,
+      "z": 82,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.3,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "forklift",
+      "x": -114,
+      "z": 134,
+      "w": 3,
+      "d": 1.6,
+      "angle": 1.4,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "forklift",
+      "x": -182,
+      "z": 174,
+      "w": 3,
+      "d": 1.6,
+      "angle": -0.3,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "forklift",
+      "x": -124,
+      "z": 189,
+      "w": 3,
+      "d": 1.6,
+      "angle": 3.1,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -115,
+      "z": 143,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.08,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -112.5,
+      "z": 143,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -115,
+      "z": 145.6,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.08,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -112.5,
+      "z": 145.6,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.08,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -183,
+      "z": 168,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -180.4,
+      "z": 168,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.08,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -183,
+      "z": 170.6,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.08,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -170,
+      "z": 189,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -167.4,
+      "z": 189,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.08,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -136,
+      "z": 189,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.08,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -115,
+      "z": 126,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -112.5,
+      "z": 126,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.08,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -185,
+      "z": 151.8,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -185,
+      "z": 164.2,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -177,
+      "z": 151.8,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -177,
+      "z": 164.2,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -119,
+      "z": 151.8,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -119,
+      "z": 164.2,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -110,
+      "z": 151.8,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -110,
+      "z": 164.2,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -114,
+      "z": 148.5,
+      "w": 2.5,
+      "d": 2.4,
+      "angle": 0.2,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -183,
+      "z": 183,
+      "w": 2.5,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -184,
+      "z": 147,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 1.571,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -112,
+      "z": 187.5,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 0,
+      "color": "#0f766e",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": -186,
+      "z": 150,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": -109,
+      "z": 166,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -185,
+      "z": 128.5,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -148,
+      "z": 122,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -109,
+      "z": 124,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -186,
+      "z": 189,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -148,
+      "z": 191,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -109,
+      "z": 189,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "shipping_container",
+      "x": -231.5,
+      "z": 146.5,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#0369a1",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -234.8,
+      "z": 146.5,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#dc2626",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -213.5,
+      "z": 141,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#1d4ed8",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -210.2,
+      "z": 141,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#0f766e",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -231.5,
+      "z": 172,
+      "w": 12,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#ea580c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -234.8,
+      "z": 172,
+      "w": 12,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#ca8a04",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -213.5,
+      "z": 172,
+      "w": 12,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#15803d",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -210.2,
+      "z": 172,
+      "w": 12,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#4338ca",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -231.5,
+      "z": 196,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#b91c1c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -234.8,
+      "z": 196,
+      "w": 11.5,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#0369a1",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -213.5,
+      "z": 195.5,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#dc2626",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -210.2,
+      "z": 195.5,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#1d4ed8",
+      "destructible": false
+    },
+    {
+      "kind": "forklift",
+      "x": -222.5,
+      "z": 146,
+      "w": 3,
+      "d": 1.6,
+      "angle": 1.57,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "forklift",
+      "x": -222.5,
+      "z": 184,
+      "w": 3,
+      "d": 1.6,
+      "angle": -1.57,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -216,
+      "z": 134,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -213.4,
+      "z": 134,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -234,
+      "z": 184,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -231.4,
+      "z": 184,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -233,
+      "z": 208,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -230.4,
+      "z": 208,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -211,
+      "z": 208,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -208.4,
+      "z": 208,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.06,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -223,
+      "z": 135,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -232,
+      "z": 214,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0.3,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -208,
+      "z": 214,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -237,
+      "z": 152,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 1.571,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -207,
+      "z": 184,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 1.571,
+      "color": "#0f766e",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -205.5,
+      "z": 153,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -205.5,
+      "z": 163,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -205.5,
+      "z": 181,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -205.5,
+      "z": 190,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -237,
+      "z": 141,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -237,
+      "z": 174,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -235,
+      "z": 205,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -206,
+      "z": 148,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -206,
+      "z": 178,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -206,
+      "z": 203,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "gantry_crane",
+      "x": -71,
+      "z": 144,
+      "w": 34,
+      "d": 11.5,
+      "angle": 0,
+      "color": "#f59e0b",
+      "label": "CRANE 01",
+      "destructible": false
+    },
+    {
+      "kind": "gantry_crane",
+      "x": -71,
+      "z": 176,
+      "w": 34,
+      "d": 11.5,
+      "angle": 0,
+      "color": "#ea580c",
+      "label": "CRANE 02",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -86.5,
+      "z": 130,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#0f766e",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -86.5,
+      "z": 144,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#ea580c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -86.5,
+      "z": 174,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#ca8a04",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -86.5,
+      "z": 188,
+      "w": 11,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#15803d",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -82,
+      "z": 203,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#4338ca",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -82,
+      "z": 206.4,
+      "w": 11,
+      "d": 2.6,
+      "angle": 0,
+      "color": "#b91c1c",
+      "destructible": false
+    },
+    {
+      "kind": "shipping_container",
+      "x": -74,
+      "z": 195,
+      "w": 10.5,
+      "d": 2.6,
+      "angle": 1.571,
+      "color": "#0369a1",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -65.65,
+      "z": 118.21,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -63.64,
+      "z": 126.5,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -62.23,
+      "z": 135.46,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -61.38,
+      "z": 145.05,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -61.04,
+      "z": 155.24,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -61.13,
+      "z": 165.97,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -61.56,
+      "z": 176.9,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -62.74,
+      "z": 188.87,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -64.98,
+      "z": 202.71,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -67.99,
+      "z": 217.76,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "bollard",
+      "x": -71.44,
+      "z": 233.09,
+      "w": 0.95,
+      "d": 0.95,
+      "angle": 0,
+      "color": "#1e293b",
+      "destructible": false
+    },
+    {
+      "kind": "flagpole",
+      "x": -68,
+      "z": 121,
+      "w": 1.2,
+      "d": 1.2,
+      "angle": 0,
+      "color": "#e2e8f0",
+      "destructible": false
+    },
+    {
+      "kind": "forklift",
+      "x": -76,
+      "z": 158,
+      "w": 3,
+      "d": 1.6,
+      "angle": 0.1,
+      "color": "#f59e0b",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -68,
+      "z": 128,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -68,
+      "z": 130.6,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0.1,
+      "color": "#92400e",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -74,
+      "z": 214,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": 0,
+      "color": "#d97706",
+      "destructible": true
+    },
+    {
+      "kind": "cargo_crate",
+      "x": -71.5,
+      "z": 214,
+      "w": 2.2,
+      "d": 2.2,
+      "angle": -0.05,
+      "color": "#b45309",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -84,
+      "z": 213,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -78,
+      "z": 229,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0.3,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -88,
+      "z": 230,
+      "w": 3,
+      "d": 1.8,
+      "angle": 0.3,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -86,
+      "z": 118,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -64,
+      "z": 132,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -63,
+      "z": 160,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -64,
+      "z": 188,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -68,
+      "z": 216,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -92,
+      "z": 232,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "moored_boat",
+      "x": -51.2,
+      "z": 160,
+      "w": 40,
+      "d": 10.5,
+      "angle": -1.56,
+      "color": "#b91c1c",
+      "label": "MV BAYVIEW TRADER",
+      "destructible": false
+    },
+    {
+      "kind": "moored_boat",
+      "x": -52.5,
+      "z": 204,
+      "w": 13.5,
+      "d": 5.8,
+      "angle": -1.36,
+      "color": "#1d4ed8",
+      "label": "TUG TITAN",
+      "destructible": false
+    },
+    {
+      "kind": "moored_boat",
+      "x": -93,
+      "z": 60,
+      "w": 13.5,
+      "d": 5.8,
+      "angle": 0.61,
+      "color": "#eab308",
+      "label": "TUG HARBOR STAR",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -192,
+      "z": 235.2,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -174,
+      "z": 235.2,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#2563eb",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -156,
+      "z": 235.2,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#f8fafc",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -138,
+      "z": 235.2,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#ea580c",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -190,
+      "z": 212.4,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#0f766e",
+      "destructible": false
+    },
+    {
+      "kind": "semi_trailer",
+      "x": -172,
+      "z": 212.4,
+      "w": 13.2,
+      "d": 2.9,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": false
+    },
+    {
+      "kind": "streetlamp",
+      "x": -201,
+      "z": 210,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -163,
+      "z": 209.5,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -115,
+      "z": 210,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -201,
+      "z": 238.5,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -164,
+      "z": 238.5,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -126,
+      "z": 238.5,
+      "w": 1,
+      "d": 1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "fire_hydrant",
+      "x": -132,
+      "z": 210,
+      "w": 0.9,
+      "d": 0.9,
+      "angle": 0,
+      "color": "#dc2626",
+      "destructible": true
+    },
+    {
+      "kind": "dumpster",
+      "x": -117.5,
+      "z": 214,
+      "w": 3.2,
+      "d": 1.8,
+      "angle": 1.571,
+      "color": "#15803d",
+      "destructible": true
+    },
+    {
+      "kind": "barrel_cluster",
+      "x": -118,
+      "z": 219,
+      "w": 2.4,
+      "d": 2.4,
+      "angle": 0,
+      "color": "#ea580c",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -154.5,
+      "z": 215.5,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "bollard",
+      "x": -139.5,
+      "z": 215.5,
+      "w": 0.85,
+      "d": 0.85,
+      "angle": 0,
+      "color": "#eab308",
+      "destructible": true
+    },
+    {
+      "kind": "highway_gantry",
+      "x": 42,
+      "z": -252,
+      "w": 24,
+      "d": 3.6,
+      "angle": 1.571,
+      "color": "#15803d",
+      "label": "DOWNTOWN / PORT",
+      "destructible": false
+    },
+    {
+      "kind": "highway_gantry",
+      "x": -252,
+      "z": -92,
+      "w": 24,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#15803d",
+      "label": "SUBURBS / EXIT",
+      "destructible": false
+    },
+    {
+      "kind": "highway_gantry",
+      "x": 252,
+      "z": 62,
+      "w": 24,
+      "d": 3.6,
+      "angle": 0,
+      "color": "#15803d",
+      "label": "MIDTOWN MALL",
+      "destructible": false
+    },
+    {
+      "kind": "highway_gantry",
+      "x": -162,
+      "z": 252,
+      "w": 24,
+      "d": 3.6,
+      "angle": 1.571,
+      "color": "#15803d",
+      "label": "HARBOR VIADUCT",
+      "destructible": false
+    },
+    {
+      "kind": "streetlamp",
+      "x": -196,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -196,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -152,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -152,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -108,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -108,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -64,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -20,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -20,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 24,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 24,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 68,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 68,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 112,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 112,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 156,
+      "z": -263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 156,
+      "z": 263.8,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": -196,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": -196,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": -152,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": -152,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": -108,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": -108,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": -64,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": -64,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": -20,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": -20,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": 24,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": 68,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": 68,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": 112,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": 112,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": -263.8,
+      "z": 156,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    },
+    {
+      "kind": "streetlamp",
+      "x": 263.8,
+      "z": 156,
+      "w": 1.1,
+      "d": 1.1,
+      "angle": 0,
+      "color": "#cbd5e1",
+      "destructible": true
+    }
+  ]
+}
