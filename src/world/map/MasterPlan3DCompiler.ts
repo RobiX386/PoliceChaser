@@ -109,6 +109,34 @@ function createExtrudedPolygonGeo(
 }
 
 /**
+ * Analytically subtracts excluded 1D intervals [c0, c1] from [0, totalLen] so walls/curbs
+ * terminate to the exact millimeter at ramp openings & bridge sides (zero gaps, zero road overlap!).
+ */
+export function subtractWallIntervals(
+  totalLen: number,
+  cutouts: Array<[number, number]>,
+  minSpan = 0.25,
+): Array<[number, number]> {
+  let spans: Array<[number, number]> = [[0, totalLen]];
+  for (const [raw0, raw1] of cutouts) {
+    const c0 = Math.max(0, Math.min(totalLen, raw0));
+    const c1 = Math.max(0, Math.min(totalLen, raw1));
+    if (c1 <= c0) continue;
+    const next: Array<[number, number]> = [];
+    for (const [a, b] of spans) {
+      if (c1 <= a || c0 >= b) {
+        next.push([a, b]);
+      } else {
+        if (c0 - a >= minSpan) next.push([a, c0]);
+        if (b - c1 >= minSpan) next.push([c1, b]);
+      }
+    }
+    spans = next;
+  }
+  return spans;
+}
+
+/**
  * Normalizes a geometry so `mergeGeometries` never complains about mismatched attributes/indices.
  */
 function prepForMerge(raw: THREE.BufferGeometry): THREE.BufferGeometry {
@@ -364,6 +392,7 @@ export function buildMasterPlan3DCity(
   // Seamless 2x2 ground atlas (1024px/tile on mobile LOW = 16MB VRAM, 2048px/tile on laptop/desktop = 64MB VRAM!)
   const bakedTiles = createBakedCityGroundTiles(master, blueprint, groundTileResolution);
   for (const tile of bakedTiles) {
+    tile.texture.anisotropy = 8;
     const tileMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(tile.size, tile.size),
       new THREE.MeshStandardMaterial({ map: tile.texture, roughness: 0.9 }),
@@ -395,8 +424,9 @@ export function buildMasterPlan3DCity(
   waterMesh.receiveShadow = true;
   group.add(waterMesh);
 
-  // Riverbank low concrete curb barriers (skipping the 3 bridge crossings!)
+  // Riverbank low concrete curb barriers — analytically clipped flush against every bridge's exact side walls!
   const curbMat = new THREE.MeshStandardMaterial({ map: textures.sidewalk, color: 0xd6d1c4, roughness: 0.84 });
+  const riverCurbOffset = blueprint.riverWidth * 0.5 + 1.2;
   for (let i = 0; i < blueprint.riverPoints.length - 1; i++) {
     const a = blueprint.riverPoints[i];
     const b = blueprint.riverPoints[i + 1];
@@ -404,43 +434,78 @@ export function buildMasterPlan3DCity(
     const dz = b.z - a.z;
     const segLen = Math.hypot(dx, dz);
     if (segLen < 1) continue;
-    const mx = (a.x + b.x) * 0.5;
-    const mz = (a.z + b.z) * 0.5;
-    const nx = -dz / segLen;
-    const nz = dx / segLen;
+    const ux = dx / segLen;
+    const uz = dz / segLen;
+    const nx = -uz;
+    const nz = ux;
     const yaw = Math.atan2(dx, dz);
 
     for (const side of [-1, 1]) {
-      const bx = mx + nx * side * (blueprint.riverWidth * 0.5 + 1.2);
-      const bz = mz + nz * side * (blueprint.riverWidth * 0.5 + 1.2);
+      const sx = a.x + nx * side * riverCurbOffset;
+      const sz = a.z + nz * side * riverCurbOffset;
 
-      let nearBridge = false;
-      for (const br of blueprint.bridges) {
-        const bmx = (br.start.x + br.end.x) * 0.5;
-        const bmz = (br.start.z + br.end.z) * 0.5;
-        if (Math.hypot(bx - bmx, bz - bmz) < 34) {
-          nearBridge = true;
-          break;
+      // Sample along this riverbank segment to find exact cutout intervals inside bridges or highway embankment
+      const cutouts: Array<[number, number]> = [];
+      const sampleStep = 0.5;
+      const numSamples = Math.max(2, Math.ceil(segLen / sampleStep));
+      let cutOpen: number | null = null;
+
+      const isBlockedCurbPt = (px: number, pz: number): boolean => {
+        // Stay clear of the Elevated Highway embankment perimeter
+        if (Math.abs(px) > 243 || Math.abs(pz) > 243) return true;
+        for (const br of blueprint.bridges) {
+          const bdx = br.end.x - br.start.x;
+          const bdz = br.end.z - br.start.z;
+          const bLenSq = bdx * bdx + bdz * bdz;
+          if (bLenSq < 1) continue;
+          const t = ((px - br.start.x) * bdx + (pz - br.start.z) * bdz) / bLenSq;
+          if (t < 0.04 || t > 0.96) continue;
+          const projX = br.start.x + bdx * t;
+          const projZ = br.start.z + bdz * t;
+          const perpDist = Math.hypot(px - projX, pz - projZ);
+          // Flush right up to the bridge's outer railing face (halfW + 0.55m) — zero overhang into road, zero gap!
+          if (perpDist < br.width * 0.5 + 0.65) return true;
+        }
+        return false;
+      };
+
+      for (let k = 0; k <= numSamples; k++) {
+        const d = (k / numSamples) * segLen;
+        const blocked = isBlockedCurbPt(sx + ux * d, sz + uz * d);
+        if (blocked && cutOpen === null) {
+          cutOpen = d;
+        } else if (!blocked && cutOpen !== null) {
+          cutouts.push([cutOpen, d]);
+          cutOpen = null;
         }
       }
-      if (nearBridge) continue;
+      if (cutOpen !== null) cutouts.push([cutOpen, segLen]);
 
-      const curb = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.78, segLen * 0.94), curbMat);
-      curb.position.set(bx, 0.39, bz);
-      curb.rotation.y = yaw;
-      curb.castShadow = true;
-      curb.receiveShadow = true;
-      group.add(curb);
+      const spans = subtractWallIntervals(segLen, cutouts, 0.8);
+      for (let spIdx = 0; spIdx < spans.length; spIdx++) {
+        const [d0, d1] = spans[spIdx];
+        const spanLen = d1 - d0;
+        const dMid = (d0 + d1) * 0.5;
+        const bx = sx + ux * dMid;
+        const bz = sz + uz * dMid;
 
-      const rb = physics.rapier.RigidBodyDesc.fixed()
-        .setTranslation(bx, 0.9, bz)
-        .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) });
-      const body = physics.world.createRigidBody(rb);
-      const col = physics.world.createCollider(
-        physics.rapier.ColliderDesc.cuboid(0.75, 0.9, segLen * 0.47),
-        body,
-      );
-      physics.registerTag(col.handle, { kind: 'building', id: `m_river_wall_${i}_${side}` });
+        const curb = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.78, spanLen + 0.12), curbMat);
+        curb.position.set(bx, 0.39, bz);
+        curb.rotation.y = yaw;
+        curb.castShadow = true;
+        curb.receiveShadow = true;
+        group.add(curb);
+
+        const rb = physics.rapier.RigidBodyDesc.fixed()
+          .setTranslation(bx, 0.9, bz)
+          .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) });
+        const body = physics.world.createRigidBody(rb);
+        const col = physics.world.createCollider(
+          physics.rapier.ColliderDesc.cuboid(0.62, 0.9, spanLen * 0.5),
+          body,
+        );
+        physics.registerTag(col.handle, { kind: 'building', id: `m_river_wall_${i}_${side}_${spIdx}` });
+      }
     }
   }
 
@@ -555,16 +620,16 @@ export function buildMasterPlan3DCity(
     group.add(crossBeam);
 
     const railColHalfH = br.id === 'bridge_south_highway' ? 5.0 : 2.8;
-    const railColHalfLen = br.id === 'bridge_south_highway' ? totalLen * 0.49 : totalLen * 0.36;
+    const railColHalfLen = br.id === 'bridge_south_highway' ? totalLen * 0.5 : totalLen * 0.36;
     for (const side of [-1, 1]) {
-      const rx = midX + nx * side * (br.width * 0.5 + 0.5);
-      const rz = midZ + nz * side * (br.width * 0.5 + 0.5);
+      const rx = midX + nx * side * (br.width * 0.5 + 0.35);
+      const rz = midZ + nz * side * (br.width * 0.5 + 0.35);
       const bodyDesc = physics.rapier.RigidBodyDesc.fixed()
         .setTranslation(rx, railColHalfH, rz)
         .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) });
       const body = physics.world.createRigidBody(bodyDesc);
       const col = physics.world.createCollider(
-        physics.rapier.ColliderDesc.cuboid(0.42, railColHalfH, railColHalfLen),
+        physics.rapier.ColliderDesc.cuboid(0.4, railColHalfH, railColHalfLen),
         body,
       );
       physics.registerTag(col.handle, { kind: 'building', id: `m_${br.id}_rail_${side}` });
@@ -596,40 +661,37 @@ export function buildMasterPlan3DCity(
     hwDeckMesh.receiveShadow = true;
     group.add(hwDeckMesh);
 
-    const isInsideRampOpening = (x: number, z: number): boolean => {
-      for (const ramp of HIGHWAY_RAMPS) {
-        if (Math.hypot(x - ramp.end.x, z - ramp.end.z) <= ramp.width * 0.5 + 2.2) {
-          return true;
-        }
-      }
-      return false;
-    };
-
+    const hwInnerOff = hwRoad.width * 0.5 + 0.35;
+    const hwOuterOff = -(hwRoad.width * 0.5 + 0.35);
     let hwColIdx = 0;
+
     for (let i = 0; i < hwRoad.points.length - 1; i++) {
       const pA = hwRoad.points[i];
       const pB = hwRoad.points[i + 1];
       const totalSegLen = Math.hypot(pB.x - pA.x, pB.z - pA.z);
       if (totalSegLen < 0.5) continue;
 
-      const subSteps = Math.max(1, Math.ceil(totalSegLen / 12));
-      const subLen = totalSegLen / subSteps;
       const dx = (pB.x - pA.x) / totalSegLen;
       const dz = (pB.z - pA.z) / totalSegLen;
       const yaw = Math.atan2(dx, dz);
       // For clockwise hw_ring, (-dz, dx) always points INWARD toward the city center!
       const inNx = -dz;
       const inNz = dx;
+      const isEndEdge = i === 0 || i === hwRoad.points.length - 2;
+      const miterPad = isEndEdge ? 0 : 0.34;
 
+      // 1. Solid concrete viaduct embankment + fascia + outer barrier (continuous along full ring segment)
+      const subSteps = Math.max(1, Math.ceil(totalSegLen / 24));
+      const subLen = totalSegLen / subSteps;
       for (let s = 0; s < subSteps; s++) {
         const tMid = (s + 0.5) / subSteps;
         const mx = pA.x + (pB.x - pA.x) * tMid;
         const mz = pA.z + (pB.z - pA.z) * tMid;
+        const pad = s === 0 && i === 0 ? 0 : s === subSteps - 1 && i === hwRoad.points.length - 2 ? 0 : 0.36;
 
-        // Solid concrete viaduct embankment under the entire elevated highway deck (no hollow void!)
         const baseH = HIGHWAY_ELEVATION - 0.06;
         const baseSlab = new THREE.Mesh(
-          new THREE.BoxGeometry(hwRoad.width + 0.5, baseH, subLen + 0.45),
+          new THREE.BoxGeometry(hwRoad.width + 0.5, baseH, subLen + pad),
           hwWallMat,
         );
         baseSlab.position.set(mx, baseH * 0.5, mz);
@@ -638,63 +700,81 @@ export function buildMasterPlan3DCity(
         baseSlab.receiveShadow = true;
         group.add(baseSlab);
 
-        // Sleek upper architectural steel fascia band along the viaduct deck rim
         const fascia = new THREE.Mesh(
-          new THREE.BoxGeometry(hwRoad.width + 0.85, 0.52, subLen + 0.45),
+          new THREE.BoxGeometry(hwRoad.width + 0.85, 0.52, subLen + pad),
           hwTrimMat,
         );
         fascia.position.set(mx, HIGHWAY_ELEVATION - 0.28, mz);
         fascia.rotation.y = yaw;
         group.add(fascia);
+      }
 
-        // Outer concrete Jersey barrier + full-height physics collider (y = 0..9m)
-        const outOff = -(hwRoad.width * 0.5 + 0.35);
-        const ox = mx + inNx * outOff;
-        const oz = mz + inNz * outOff;
-        const outRail = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.15, subLen + 0.4), hwBarrierMat);
-        outRail.position.set(ox, HIGHWAY_ELEVATION + 0.57, oz);
-        outRail.rotation.y = yaw;
-        outRail.castShadow = true;
-        group.add(outRail);
+      // Continuous outer Jersey barrier + physics collider for this segment
+      const outMidX = (pA.x + pB.x) * 0.5 + inNx * hwOuterOff;
+      const outMidZ = (pA.z + pB.z) * 0.5 + inNz * hwOuterOff;
+      const outRail = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.15, totalSegLen + miterPad), hwBarrierMat);
+      outRail.position.set(outMidX, HIGHWAY_ELEVATION + 0.57, outMidZ);
+      outRail.rotation.y = yaw;
+      outRail.castShadow = true;
+      group.add(outRail);
 
-        const outBody = physics.world.createRigidBody(
+      const outBody = physics.world.createRigidBody(
+        physics.rapier.RigidBodyDesc.fixed()
+          .setTranslation(outMidX, 4.5, outMidZ)
+          .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) }),
+      );
+      const outCol = physics.world.createCollider(
+        physics.rapier.ColliderDesc.cuboid(0.45, 4.5, (totalSegLen + miterPad) * 0.5),
+        outBody,
+      );
+      physics.registerTag(outCol.handle, { kind: 'building', id: `m_hw_outer_${hwColIdx++}` });
+
+      // 2. Inner Jersey barrier + retaining wall — ANALYTICALLY CLIPPED to exact millimeter of every ramp portal!
+      const rampCutouts: Array<[number, number]> = [];
+      for (const ramp of HIGHWAY_RAMPS) {
+        const relX = ramp.end.x - pA.x;
+        const relZ = ramp.end.z - pA.z;
+        const proj = relX * dx + relZ * dz;
+        const perp = Math.abs(relX * inNx + relZ * inNz);
+        if (perp < 2.5 && proj > -16 && proj < totalSegLen + 16) {
+          // Exact centerline of the ramp's guardrails: keeps 100% of ramp.width clear & meets corner cap flush!
+          const halfOpening = ramp.width * 0.5 + 0.35;
+          rampCutouts.push([proj - halfOpening, proj + halfOpening]);
+        }
+      }
+
+      const innerSpans = subtractWallIntervals(totalSegLen, rampCutouts, 0.3);
+      for (const [d0, d1] of innerSpans) {
+        // Only apply slight corner miter pad at true curve joins, NEVER into a ramp opening or south bridge!
+        const padStart = d0 <= 0.01 && i !== 0 ? 0.18 : 0;
+        const padEnd = d1 >= totalSegLen - 0.01 && i !== hwRoad.points.length - 2 ? 0.18 : 0;
+        const spanLen = d1 - d0 + padStart + padEnd;
+        const dMid = (d0 + d1) * 0.5 + (padEnd - padStart) * 0.5;
+        const ix = pA.x + dx * dMid + inNx * hwInnerOff;
+        const iz = pA.z + dz * dMid + inNz * hwInnerOff;
+
+        const inRail = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.15, spanLen), hwBarrierMat);
+        inRail.position.set(ix, HIGHWAY_ELEVATION + 0.57, iz);
+        inRail.rotation.y = yaw;
+        inRail.castShadow = true;
+        group.add(inRail);
+
+        const inBody = physics.world.createRigidBody(
           physics.rapier.RigidBodyDesc.fixed()
-            .setTranslation(ox, 4.5, oz)
+            .setTranslation(ix, 4.5, iz)
             .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) }),
         );
-        const outCol = physics.world.createCollider(
-          physics.rapier.ColliderDesc.cuboid(0.45, 4.5, subLen * 0.52),
-          outBody,
+        const inCol = physics.world.createCollider(
+          physics.rapier.ColliderDesc.cuboid(0.45, 4.5, spanLen * 0.5),
+          inBody,
         );
-        physics.registerTag(outCol.handle, { kind: 'building', id: `m_hw_outer_${hwColIdx++}` });
-
-        // Inner Jersey barrier + full-height sealed retaining wall collider (OPEN cleanly at all 5 ramp portals!)
-        if (!isInsideRampOpening(mx, mz)) {
-          const inOff = hwRoad.width * 0.5 + 0.35;
-          const ix = mx + inNx * inOff;
-          const iz = mz + inNz * inOff;
-          const inRail = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.15, subLen + 0.4), hwBarrierMat);
-          inRail.position.set(ix, HIGHWAY_ELEVATION + 0.57, iz);
-          inRail.rotation.y = yaw;
-          inRail.castShadow = true;
-          group.add(inRail);
-
-          const inBody = physics.world.createRigidBody(
-            physics.rapier.RigidBodyDesc.fixed()
-              .setTranslation(ix, 4.5, iz)
-              .setRotation({ x: 0, y: Math.sin(yaw * 0.5), z: 0, w: Math.cos(yaw * 0.5) }),
-          );
-          const inCol = physics.world.createCollider(
-            physics.rapier.ColliderDesc.cuboid(0.48, 4.5, subLen * 0.52),
-            inBody,
-          );
-          physics.registerTag(inCol.handle, { kind: 'building', id: `m_hw_inner_${hwColIdx++}` });
-        }
+        physics.registerTag(inCol.handle, { kind: 'building', id: `m_hw_inner_${hwColIdx++}` });
       }
     }
   }
 
-  // 3b. All 5 Dedicated Smooth 3D Highway Ramps + Seamless Flared Interchange Decks
+  // 3b. All 5 Dedicated Smooth 3D Highway Ramps + Exact Corner-Matched Guardrails & Colliders
+  const hwInnerEdgeDist = (hwRoad ? hwRoad.width * 0.5 : 10) + 0.35; // 10.35m from highway centerline!
   for (const ramp of HIGHWAY_RAMPS) {
     // Sloped asphalt ribbon rising cleanly from y=0.02 out of the city boulevard up to y=5.42
     const rampMesh = new THREE.Mesh(
@@ -715,6 +795,9 @@ export function buildMasterPlan3DCity(
     const rYaw = Math.atan2(rdx, rdz);
     const rnx = -rdz / rTotalLen;
     const rnz = rdx / rTotalLen;
+    // Exact parameter t where the ramp meets the Highway's inner barrier centerline (to the millimeter!)
+    const exactCornerT = Math.max(0.5, Math.min(0.95, 1 - hwInnerEdgeDist / rTotalLen));
+    const rampRailStartT = 0.04;
 
     // Seamless flared interchange pad right where the ramp meets the elevated highway deck
     const jPad = new THREE.Mesh(
@@ -726,22 +809,23 @@ export function buildMasterPlan3DCity(
     jPad.receiveShadow = true;
     group.add(jPad);
 
-    // Solid concrete ramp abutment underneath + sloped concrete guardrails along both edges
+    // Solid concrete ramp abutment underneath + sloped concrete guardrails terminating EXACTLY at exactCornerT!
     const segCount = ramp.points.length - 1;
     for (let i = 0; i < segCount; i++) {
       const a = ramp.points[i];
       const b = ramp.points[i + 1];
-      const tMid = (i + 0.5) / segCount;
+      const t0 = i / segCount;
+      const t1 = (i + 1) / segCount;
+      const tMid = (t0 + t1) * 0.5;
       const segLen = Math.hypot(b.x - a.x, b.z - a.z);
-      const slopePitch = -Math.atan2(b.y - a.y, segLen);
       const mx = (a.x + b.x) * 0.5;
       const my = (a.y + b.y) * 0.5;
       const mz = (a.z + b.z) * 0.5;
 
-      // Solid concrete ramp retaining structure down to y=0 (stopping before the highway deck core)
-      if (tMid < 0.84 && my > 0.12) {
+      // Solid concrete ramp retaining structure down to y=0 (stopping cleanly at highway inner edge)
+      if (tMid < exactCornerT + 0.01 && my > 0.12) {
         const abutment = new THREE.Mesh(
-          new THREE.BoxGeometry(ramp.width + 0.4, my, segLen + 0.35),
+          new THREE.BoxGeometry(ramp.width + 0.4, my, segLen + 0.25),
           hwWallMat,
         );
         abutment.position.set(mx, my * 0.5 - 0.03, mz);
@@ -751,17 +835,34 @@ export function buildMasterPlan3DCity(
         group.add(abutment);
       }
 
-      // Sloped concrete side guardrails (stopping cleanly at t=0.80 so the highway portal is wide open!)
-      if (tMid >= 0.04 && tMid <= 0.80) {
+      // Clip this ramp segment's guardrail cleanly to [rampRailStartT, exactCornerT] so it meets the highway corner flush!
+      const c0 = Math.max(t0, rampRailStartT);
+      const c1 = Math.min(t1, exactCornerT);
+      if (c1 > c0 + 0.002) {
+        const f0 = (c0 - t0) / (t1 - t0);
+        const f1 = (c1 - t0) / (t1 - t0);
+        const ax = a.x + (b.x - a.x) * f0;
+        const ay = a.y + (b.y - a.y) * f0;
+        const az = a.z + (b.z - a.z) * f0;
+        const bx = a.x + (b.x - a.x) * f1;
+        const by = a.y + (b.y - a.y) * f1;
+        const bz = a.z + (b.z - a.z) * f1;
+        const clippedHorizLen = Math.hypot(bx - ax, bz - az);
+        const clipped3DLen = Math.hypot(clippedHorizLen, by - ay);
+        const slopePitch = -Math.atan2(by - ay, clippedHorizLen);
+        const rmx = (ax + bx) * 0.5;
+        const rmy = (ay + by) * 0.5;
+        const rmz = (az + bz) * 0.5;
+
         for (const side of [-1, 1]) {
           const rail = new THREE.Mesh(
-            new THREE.BoxGeometry(0.62, 1.05, segLen + 0.22),
+            new THREE.BoxGeometry(0.68, 1.15, clipped3DLen + 0.08),
             hwBarrierMat,
           );
           rail.position.set(
-            mx + rnx * side * (ramp.width * 0.5 + 0.34),
-            my + 0.52,
-            mz + rnz * side * (ramp.width * 0.5 + 0.34),
+            rmx + rnx * side * (ramp.width * 0.5 + 0.35),
+            rmy + 0.57,
+            rmz + rnz * side * (ramp.width * 0.5 + 0.35),
           );
           rail.rotation.set(0, rYaw, 0);
           rail.rotateX(slopePitch);
@@ -771,16 +872,29 @@ export function buildMasterPlan3DCity(
       }
     }
 
-    // Continuous full-height side wall colliders along both edges of the ramp (t=0.05..0.80)
-    const colStart = 0.05;
-    const colEnd = 0.80;
-    const colFrac = (colStart + colEnd) * 0.5;
-    const colLen = rTotalLen * (colEnd - colStart);
+    // Crisp architectural corner caps flush with the outer edge of the ramp road (0mm protrusion, 0mm gap!)
+    const cornerX = ramp.start.x + rdx * exactCornerT;
+    const cornerZ = ramp.start.z + rdz * exactCornerT;
+    for (const side of [-1, 1]) {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.74, 1.22, 0.74), hwBarrierMat);
+      cap.position.set(
+        cornerX + rnx * side * (ramp.width * 0.5 + 0.37),
+        HIGHWAY_ELEVATION + 0.61,
+        cornerZ + rnz * side * (ramp.width * 0.5 + 0.37),
+      );
+      cap.rotation.y = rYaw;
+      cap.castShadow = true;
+      group.add(cap);
+    }
+
+    // Continuous full-height side wall colliders along both edges of the ramp (exact match: rampRailStartT..exactCornerT!)
+    const colFrac = (rampRailStartT + exactCornerT) * 0.5;
+    const colLen = rTotalLen * (exactCornerT - rampRailStartT);
     const cmx = ramp.start.x + rdx * colFrac;
     const cmz = ramp.start.z + rdz * colFrac;
     for (const side of [-1, 1]) {
-      const rx = cmx + rnx * side * (ramp.width * 0.5 + 0.4);
-      const rz = cmz + rnz * side * (ramp.width * 0.5 + 0.4);
+      const rx = cmx + rnx * side * (ramp.width * 0.5 + 0.38);
+      const rz = cmz + rnz * side * (ramp.width * 0.5 + 0.38);
       const body = physics.world.createRigidBody(
         physics.rapier.RigidBodyDesc.fixed()
           .setTranslation(rx, 4.5, rz)

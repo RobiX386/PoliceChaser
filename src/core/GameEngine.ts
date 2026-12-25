@@ -788,9 +788,10 @@ export class GameEngine {
 
   private getTargetPixelRatio(): number {
     const dpr = window.devicePixelRatio || 1;
-    if (this.graphics.quality === 'low') return Math.min(dpr, 1.0);
-    if (this.graphics.quality === 'medium') return Math.min(dpr, 1.25);
-    return Math.min(dpr, 1.75);
+    const mobile = this.isMobileDevice();
+    if (this.graphics.quality === 'low') return Math.min(dpr, mobile ? 1.25 : 1.0);
+    if (this.graphics.quality === 'medium') return Math.min(dpr, mobile ? 1.85 : 1.35);
+    return Math.min(dpr, mobile ? 2.25 : 1.75);
   }
 
   private applyQualityPreset(quality: GraphicsQuality): void {
@@ -823,12 +824,12 @@ export class GameEngine {
   }
 
   private loadGraphicsSettings(): void {
-    // Smart first-run defaults: LOW for phones/tablets, MEDIUM for laptops/desktops
-    const defaultQuality: GraphicsQuality = this.isMobileDevice() ? 'low' : 'medium';
+    // Default to MEDIUM on both Mobile and Desktop (sharp 2048px roads, antialiasing, shadows & siren lights!)
+    const defaultQuality: GraphicsQuality = 'medium';
     this.graphics = {
       quality: defaultQuality,
       bloomEnabled: false,
-      shadowsEnabled: defaultQuality !== 'low',
+      shadowsEnabled: true,
       rainEffectsEnabled: true,
     };
     try {

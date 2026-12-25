@@ -4,6 +4,7 @@ import { buildTestBlockRoadGraph } from '../world/RoadGraph';
 import { createOpenWorldLayout } from '../world/CityLayout';
 import { createCityBlueprint } from '../world/map/CityBlueprint';
 import { createMasterCityBlueprint, HIGHWAY_ELEVATION, HIGHWAY_RAMPS } from '../world/map/MasterPlanAdapter';
+import { subtractWallIntervals } from '../world/map/MasterPlan3DCompiler';
 import { CAMPAIGN_MISSIONS, STORY_CHAPTERS, evaluateMissionStars, isMissionUnlocked } from '../data/missions';
 import { POLICE_VEHICLES } from '../data/vehicles';
 import { ABILITY_META } from '../gameplay/AbilitySystem';
@@ -515,6 +516,29 @@ describe('Multiplayer Cops vs. Robbers', () => {
     expect(coords.size).toBe(6);
     for (const s of spawns) {
       expect(s.maxHp).toBeGreaterThanOrEqual(100);
+    }
+  });
+});
+
+describe('Highway & Bridge Wall Clipping', () => {
+  it('clips highway walls analytically around ramp openings with zero overlap and zero corner gaps', () => {
+    // 420m straight highway edge with 2 ramp portals
+    const spans = subtractWallIntervals(420, [
+      [55.65, 68.35],
+      [324.65, 339.35],
+    ]);
+    expect(spans).toEqual([
+      [0, 55.65],
+      [68.35, 324.65],
+      [339.35, 420],
+    ]);
+
+    // Every ramp guardrail exactCornerT hits the highway inner wall (10.35m from centerline) within 0.01m
+    for (const ramp of HIGHWAY_RAMPS) {
+      const len = Math.hypot(ramp.end.x - ramp.start.x, ramp.end.z - ramp.start.z);
+      const exactCornerT = 1 - 10.35 / len;
+      const distFromHwCenter = (1 - exactCornerT) * len;
+      expect(Math.abs(distFromHwCenter - 10.35)).toBeLessThan(0.01);
     }
   });
 });

@@ -650,16 +650,23 @@ export class HUD {
     this.boostFill.style.width = `${snap.boostActive ? 100 : Math.max(0, Math.min(100, snap.boostCharge))}%`;
     this.boostFill.classList.toggle('boost-ready', snap.boostReady);
     this.boostFill.classList.toggle('boost-active', snap.boostActive);
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
     this.boostLabelEl.textContent = snap.boostActive
       ? 'SURGE!'
       : snap.boostReady
-        ? 'READY [SHIFT]'
+        ? isTouch
+          ? 'RAM READY'
+          : 'READY [SHIFT]'
         : 'INSTARAM';
     this.boostLabelEl.classList.toggle('label-ready', snap.boostReady);
 
     this.abilityFill.style.width = `${Math.round(snap.abilityRatio * 100)}%`;
     this.abilityFill.classList.toggle('ability-ready', snap.abilityReady);
-    this.abilityLabelEl.textContent = snap.abilityLabel;
+    this.abilityLabelEl.textContent = isTouch
+      ? snap.abilityReady
+        ? 'ABILITY'
+        : snap.abilityLabel.replace(/^ACTIVE\s+/i, '')
+      : snap.abilityLabel;
     this.abilityLabelEl.classList.toggle('label-ready', snap.abilityReady);
 
     // Live mobile touch button glow + clear Ability label / countdown

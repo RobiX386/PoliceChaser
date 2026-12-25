@@ -230,7 +230,9 @@ export class HelicopterCamera {
     }
 
     // Dramatic Takedown Cinematic Cam override (smooth zoom + subtle orbit toward wreck!)
-    let targetDist = 38 + Math.min(18, speed * 0.45) + suspectZoom;
+    // Slightly closer framing on ultrawide 20:9 phone screens so the cruiser matches PC hero scale!
+    const ultrawideScale = this.camera.aspect > 1.9 ? 0.86 : 1.0;
+    let targetDist = (38 + Math.min(18, speed * 0.45) + suspectZoom) * ultrawideScale;
     if (this.takedownCamTimer > 0) {
       this.takedownCamTimer = Math.max(0, this.takedownCamTimer - dt);
       const tdFrac = this.takedownCamTimer / this.takedownCamDuration;
