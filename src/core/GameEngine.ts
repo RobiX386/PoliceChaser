@@ -1242,8 +1242,8 @@ export class GameEngine {
         unlockRank: 1,
         price: 0,
         abilityId: 'emp_pulse',
-        maxSpeed: rCfg.maxSpeed,
-        acceleration: rCfg.acceleration,
+        maxSpeed: rCfg.maxSpeed * 1.14,
+        acceleration: rCfg.acceleration * 1.12,
         brakeForce: 36,
         reverseSpeed: 12,
         turnRate: rCfg.turnRate,
@@ -2771,7 +2771,7 @@ export class GameEngine {
         finalDefDamage = result.isPitManeuver ? result.defenderDamage * 1.18 : result.defenderDamage;
         armorCracked = true;
       } else {
-        finalDefDamage = result.defenderDamage * 0.48;
+        finalDefDamage = result.defenderDamage * 0.58;
         armorDeflected = true;
       }
     }
@@ -2858,12 +2858,13 @@ export class GameEngine {
       this.escapeTimer = 0;
       this.prevNearestSuspectDist = Infinity;
       this.playerVehicle.addBoostCharge(100);
-      this.playerHp = Math.min(this.currentVehicleConfig.maxHp, this.playerHp + this.currentVehicleConfig.maxHp * 0.35);
+      this.playerHp = this.currentVehicleConfig.maxHp;
+      const pPosNow = this.playerVehicle.getPosition();
+      this.vfx.spawnSparks(pPosNow.x, 1.2, pPosNow.z, 18, 0x34d399);
       const p2 = this.activeMission.phase2Boss;
       const bossEntry = this.spawnSuspectSpec(p2.suspect, 99);
       this.setActiveExtraction(p2.extractionPoint ?? null);
 
-      const pPosNow = this.playerVehicle.getPosition();
       const pYawNow = this.playerVehicle.getYaw();
       const pGroundNow = this.blueprint.getSurfaceHeightAt(pPosNow.x, pPosNow.z);
       if (p2.spawnAlliedSwat) {
@@ -2929,11 +2930,14 @@ export class GameEngine {
       remaining === 0 ? 'BUSTED!' : 'SUSPECT WRECKED!',
       remaining === 0
         ? `${target.name.toUpperCase()} NEUTRALIZED`
-        : `${remaining} TARGET${remaining > 1 ? 'S' : ''} REMAINING · +40% INSTARAM`,
+        : `${remaining} TARGET${remaining > 1 ? 'S' : ''} LEFT · FULL HEALTH +40% RAM`,
       1.35,
     );
     if (remaining > 0) {
-      // Re-Acquire Grace Window + Instant Boost Recharge so player can pivot cleanly to the next target!
+      // Full health restore + Re-Acquire Grace Window + Boost Recharge on every intermediate takedown!
+      this.playerHp = this.currentVehicleConfig.maxHp;
+      const pNow = this.playerVehicle.getPosition();
+      this.vfx.spawnSparks(pNow.x, 1.2, pNow.z, 18, 0x34d399);
       this.reacquireGraceTimer = 8.5;
       this.escapeTimer = 0;
       this.prevNearestSuspectDist = Infinity;

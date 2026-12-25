@@ -138,7 +138,17 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     lighting: 'day',
     roadblockCount: 1,
     playerSpawn: { x: -146, z: -192, yaw: 0 },
-    suspects: [{ vehicleId: 'street_racer', codename: 'VIPER', x: -146, z: -152, yaw: 0, gadgets: ['smoke_screen'] }],
+    suspects: [
+      {
+        vehicleId: 'street_racer',
+        codename: 'VIPER',
+        x: -146,
+        z: -152,
+        yaw: 0,
+        speedMultiplier: 0.94,
+        gadgets: ['smoke_screen'],
+      },
+    ],
     radioIntro: {
       callsign: 'DISPATCH',
       text: 'Unit 080, target „Viper” spotted speeding on Maple Crescent. Use InstaRam [SHIFT] to shut him down!',
@@ -174,8 +184,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     roadblockCount: 2,
     playerSpawn: { x: 88, z: 22, yaw: 0 },
     suspects: [
-      { vehicleId: 'street_racer', codename: 'SPARK-1', x: 66, z: 102, yaw: 0, gadgets: ['smoke_screen'] },
-      { vehicleId: 'street_racer', codename: 'SPARK-2', x: 188, z: 102, yaw: 0 },
+      { vehicleId: 'street_racer', codename: 'SPARK-1', x: 66, z: 102, yaw: 0, speedMultiplier: 0.96, gadgets: ['smoke_screen'] },
+      { vehicleId: 'street_racer', codename: 'SPARK-2', x: 188, z: 102, yaw: 0, speedMultiplier: 0.96 },
     ],
     radioIntro: {
       callsign: 'DISPATCH',
@@ -222,7 +232,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: 96,
         z: -24,
         yaw: Math.PI,
-        hpMultiplier: 1.05,
+        hpMultiplier: 1.0,
+        speedMultiplier: 0.96,
         gadgets: ['oil_slick'],
       },
     ],
@@ -268,7 +279,7 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: 96,
         z: -126,
         yaw: 0,
-        hpMultiplier: 1.1,
+        hpMultiplier: 1.05,
         gadgets: ['smoke_screen'],
       },
       {
@@ -277,7 +288,7 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: 96,
         z: -98,
         yaw: 0,
-        hpMultiplier: 1.0,
+        hpMultiplier: 0.95,
       },
     ],
     radioIntro: {
@@ -321,7 +332,7 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: -102,
         z: 120,
         yaw: 0,
-        hpMultiplier: 1.35,
+        hpMultiplier: 1.2,
         heavyPlating: true,
       },
       { vehicleId: 'muscle_bandit', codename: 'ESCORT-1', x: -196, z: 130, yaw: 0, gadgets: ['oil_slick'] },
@@ -367,8 +378,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     },
     playerSpawn: { x: -196, z: 122, yaw: Math.PI / 2 },
     suspects: [
-      { vehicleId: 'armored_van', codename: 'SMUGGLER ALPHA', x: -140, z: 100, yaw: Math.PI / 2 },
-      { vehicleId: 'street_racer', codename: 'SCOUT', x: -102, z: 126, yaw: 0, gadgets: ['oil_slick', 'smoke_screen'] },
+      { vehicleId: 'armored_van', codename: 'SMUGGLER ALPHA', x: -140, z: 100, yaw: Math.PI / 2, speedMultiplier: 0.97 },
+      { vehicleId: 'street_racer', codename: 'SCOUT', x: -102, z: 126, yaw: 0, speedMultiplier: 0.97, gadgets: ['oil_slick', 'smoke_screen'] },
     ],
     radioIntro: {
       callsign: 'CHOPPER-04',
@@ -407,8 +418,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     roadblockCount: 2,
     playerSpawn: { x: -256, z: -120, yaw: 0 },
     suspects: [
-      { vehicleId: 'street_racer', codename: 'PHANTOM', x: -256, z: -55, yaw: 0, speedMultiplier: 1.08, gadgets: ['smoke_screen'] },
-      { vehicleId: 'street_racer', codename: 'DRIFT KING', x: -256, z: -20, yaw: 0, speedMultiplier: 1.06, gadgets: ['oil_slick'] },
+      { vehicleId: 'street_racer', codename: 'PHANTOM', x: -256, z: -55, yaw: 0, speedMultiplier: 1.05, gadgets: ['smoke_screen'] },
+      { vehicleId: 'street_racer', codename: 'DRIFT KING', x: -256, z: -20, yaw: 0, speedMultiplier: 1.03, gadgets: ['oil_slick'] },
     ],
     radioIntro: {
       callsign: 'INTERCEPT-2',
@@ -456,7 +467,7 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: -102,
         z: 104,
         yaw: 0,
-        hpMultiplier: 1.45,
+        hpMultiplier: 1.25,
         heavyPlating: true,
         gadgets: ['oil_slick'],
       },
@@ -505,8 +516,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
     roadblockCount: 3,
     playerSpawn: { x: -14, z: -110, yaw: 0 },
     suspects: [
-      { vehicleId: 'street_racer', codename: 'ACE', x: -14, z: -44, yaw: 0, hpMultiplier: 1.15, gadgets: ['smoke_screen'] },
-      { vehicleId: 'muscle_bandit', codename: 'HAMMER', x: 62, z: -78, yaw: Math.PI / 2, hpMultiplier: 1.2, gadgets: ['oil_slick'] },
+      { vehicleId: 'street_racer', codename: 'ACE', x: -14, z: -44, yaw: 0, hpMultiplier: 1.05, gadgets: ['smoke_screen'] },
+      { vehicleId: 'muscle_bandit', codename: 'HAMMER', x: 62, z: -78, yaw: Math.PI / 2, hpMultiplier: 1.1, gadgets: ['oil_slick'] },
     ],
     phase2Boss: {
       suspect: {
@@ -515,8 +526,8 @@ export const CAMPAIGN_MISSIONS: MissionDef[] = [
         x: 110,
         z: -256,
         yaw: Math.PI / 2,
-        hpMultiplier: 1.45,
-        speedMultiplier: 1.04,
+        hpMultiplier: 1.25,
+        speedMultiplier: 1.0,
         isBoss: true,
         heavyPlating: true,
         gadgets: ['oil_slick', 'smoke_screen'],
