@@ -27,6 +27,10 @@ export class InputManager {
   }
 
   private onKeyDown = (e: KeyboardEvent): void => {
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+      return;
+    }
     const code = e.code;
     if (
       code === 'ArrowUp' ||

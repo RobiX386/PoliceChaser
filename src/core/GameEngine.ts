@@ -438,6 +438,13 @@ export class GameEngine {
       onReturnLobby: () => {
         this.openMultiplayerLobbyFromMatch();
       },
+      onChatMessage: (msg) => {
+        this.mpLobby.appendChatMessage(msg);
+        if (this.mode === 'multiplayer' && !this.mpLobby.isVisible()) {
+          this.hud.pushMultiplayerChat(msg.senderName, msg.text, msg.role);
+          this.audio.playUiClick();
+        }
+      },
       onPeerLeft: (peerId) => {
         this.remotePlayers.removePlayer(peerId, this.physics);
         if (this.mode === 'multiplayer' && this.mpMatchActive) {
@@ -465,6 +472,15 @@ export class GameEngine {
       onUpdateConfig: (patch) => {
         this.audio.playUiClick();
         this.mpClient.updateRoomConfig(patch);
+      },
+      onSetReady: (ready) => {
+        this.audio.playUiClick();
+        this.mpClient.setReady(ready);
+      },
+      onSendChat: (text) => {
+        if (this.mpClient.sendChat(text)) {
+          this.audio.playUiClick();
+        }
       },
       onStartMatch: () => {
         this.audio.playUiClick();
@@ -642,6 +658,11 @@ export class GameEngine {
         if (this.camera.isInCutscene()) {
           this.audio.playUiClick();
           this.camera.skipCutscene();
+        }
+      },
+      (text) => {
+        if (this.mpClient.sendChat(text)) {
+          this.audio.playUiClick();
         }
       },
     );
@@ -1155,6 +1176,7 @@ export class GameEngine {
     this.camera.skipCutscene();
     this.hud.setCutsceneBanner(null);
     this.hud.hideEndModal();
+    this.hud.clearMultiplayerChat();
 
     this.mode = 'multiplayer';
     this.mpMatchActive = true;
@@ -3444,7 +3466,7 @@ export class GameEngine {
         const sy = -ny; // screen Y grows downward
         const angleRad = Math.atan2(sy, sx);
         const halfW = W * 0.5 - 56;
-        const topSafe = H <= 520 ? 116 : 96;
+        const topSafe = H <= 520 ? 64 : 96;
         const botSafe = H <= 520 ? 84 : 96;
         const halfH = Math.max(40, H * 0.5 - Math.max(topSafe, botSafe));
         const tx = Math.abs(sx) > 1e-4 ? halfW / Math.abs(sx) : Infinity;

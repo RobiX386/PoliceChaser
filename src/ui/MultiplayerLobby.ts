@@ -1,12 +1,15 @@
 import type { LightingPreset } from '../core/EventBus';
 import {
   MAX_MULTIPLAYER_PLAYERS,
+  type ChatNetMessage,
   type LobbyRoleChoice,
   type RoomConfig,
   type RoomPlayerInfo,
 } from '../net/MultiplayerTypes';
 
 const NAME_STORAGE_KEY = 'police_chaser_mp_name_v1';
+
+const LOBBY_QUICK_CHATS = ['GATA!', 'STAI 10s', 'SCHIMBĂM?', 'GG!'];
 
 const MP_COP_PRESETS: Array<{ id: string; label: string }> = [
   { id: 'patrol_t2', label: 'PATROL · EMP' },
@@ -51,6 +54,8 @@ export interface MultiplayerLobbyCallbacks {
     robberVehicleId?: 'street_racer' | 'muscle_bandit';
   }) => void;
   onUpdateConfig: (patch: Partial<RoomConfig>) => void;
+  onSetReady: (ready: boolean) => void;
+  onSendChat: (text: string) => void;
   onStartMatch: () => void;
   onLeaveRoom: () => void;
   onClose: () => void;
@@ -75,6 +80,8 @@ export class MultiplayerLobby {
   private localId = '';
   private config: RoomConfig = { durationSec: 120, lighting: 'day' };
   private players: RoomPlayerInfo[] = [];
+  private chatMessages: ChatNetMessage[] = [];
+  private chatDraft = '';
 
   private readonly callbacks: MultiplayerLobbyCallbacks;
 
@@ -133,8 +140,34 @@ export class MultiplayerLobby {
     this.isHost = false;
     this.localId = '';
     this.players = [];
+    this.chatMessages = [];
+    this.chatDraft = '';
     this.copiedHint = false;
     if (this.visible) this.render();
+  }
+
+  appendChatMessage(msg: ChatNetMessage): void {
+    this.chatMessages.push(msg);
+    if (this.chatMessages.length > 24) {
+      this.chatMessages.shift();
+    }
+    const logEl = this.container.querySelector<HTMLElement>('#mp-chat-log');
+    if (logEl) {
+      logEl.innerHTML = this.renderChatLinesHtml();
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+  }
+
+  private renderChatLinesHtml(): string {
+    if (this.chatMessages.length === 0) {
+      return '<div class="mp-chat-empty">Niciun mesaj încă — scrie sau apasă un Quick-Chat.</div>';
+    }
+    return this.chatMessages
+      .map((m) => {
+        const cls = m.role === 'robber' ? 'chat-robber' : m.role === 'cop' ? 'chat-cop' : '';
+        return `<div class="mp-chat-line"><strong class="${cls}">${escapeHtml(m.senderName)}:</strong> <span>${escapeHtml(m.text)}</span></div>`;
+      })
+      .join('');
   }
 
   private saveName(): void {
@@ -156,6 +189,10 @@ export class MultiplayerLobby {
 
   private render(): void {
     const inRoom = this.roomCode.length > 0 && this.players.length > 0;
+    const me = this.players.find((p) => p.id === this.localId);
+    const myReady = Boolean(me?.ready);
+    const readyCount = this.players.filter((p) => p.ready).length;
+    const allReady = this.players.length > 0 && readyCount === this.players.length;
 
     const statusHtml = this.statusMsg
       ? `<div class="mp-status ${this.statusError ? 'mp-status-err' : ''}">${escapeHtml(this.statusMsg)}</div>`
@@ -209,7 +246,7 @@ export class MultiplayerLobby {
               </button>
             </div>
 
-            <div class="dock-section-label">PLAYERS (${this.players.length}/${MAX_MULTIPLAYER_PLAYERS})</div>
+            <div class="dock-section-label">PLAYERS (${this.players.length}/${MAX_MULTIPLAYER_PLAYERS}) · READY ${readyCount}/${this.players.length}</div>
             <div class="mp-player-list">
               ${this.players
                 .map((p) => {
@@ -221,14 +258,37 @@ export class MultiplayerLobby {
                       : p.roleChoice === 'cop'
                         ? '<span class="mp-role-pill role-cop">COP</span>'
                         : '<span class="mp-role-pill role-auto">AUTO</span>';
+                  const readyTag = p.ready
+                    ? '<span class="mp-ready-pill ready">✓ READY</span>'
+                    : '<span class="mp-ready-pill wait">WAIT</span>';
                   return `
                     <div class="mp-player-row ${isMe ? 'me' : ''}">
                       <span class="mp-player-name">${p.isHost ? '★ ' : ''}${safeName}${isMe ? ' (YOU)' : ''}</span>
-                      ${roleTag}
+                      <div class="mp-player-badges">${roleTag}${readyTag}</div>
                     </div>
                   `;
                 })
                 .join('')}
+            </div>
+
+            <div class="mp-chat-box">
+              <div class="mp-chat-log" id="mp-chat-log">${this.renderChatLinesHtml()}</div>
+              <div class="mp-quick-row">
+                ${LOBBY_QUICK_CHATS.map(
+                  (q) => `<button type="button" class="mp-quick-chip" data-qchat="${escapeHtml(q)}">${escapeHtml(q)}</button>`,
+                ).join('')}
+              </div>
+              <div class="mp-chat-input-row">
+                <input
+                  type="text"
+                  maxlength="80"
+                  class="mp-chat-input"
+                  id="mp-chat-input"
+                  value="${escapeHtml(this.chatDraft)}"
+                  placeholder="Scrie un mesaj..."
+                />
+                <button type="button" class="studio-toggle on" id="mp-chat-send">SEND</button>
+              </div>
             </div>
 
             ${statusHtml}
@@ -274,13 +334,19 @@ export class MultiplayerLobby {
               </div>
 
               <div class="mp-actions-row">
-                <button type="button" class="tac-cta" id="mp-start-btn">START COPS VS ROBBERS</button>
+                <button type="button" class="tac-cta ${allReady ? 'tac-cta-buy' : ''}" id="mp-start-btn">
+                  ${allReady ? 'START MATCH' : `START (${readyCount}/${this.players.length} READY)`}
+                </button>
                 <button type="button" class="tac-btn-danger" id="mp-leave-btn">LEAVE</button>
               </div>
             `
                 : `
-              <div class="mp-wait-box">WAITING FOR HOST TO START...</div>
-              <button type="button" class="tac-btn-danger" id="mp-leave-btn">LEAVE ROOM</button>
+              <div class="mp-actions-row">
+                <button type="button" class="tac-cta ${myReady ? 'tac-cta-buy' : ''}" id="mp-ready-btn">
+                  ${myReady ? '✓ READY (TAP TO CANCEL)' : 'READY UP'}
+                </button>
+                <button type="button" class="tac-btn-danger" id="mp-leave-btn">LEAVE</button>
+              </div>
             `
             }
           </section>
@@ -396,6 +462,38 @@ export class MultiplayerLobby {
 
     this.container.querySelector('#mp-start-btn')?.addEventListener('click', () => {
       this.callbacks.onStartMatch();
+    });
+
+    this.container.querySelector('#mp-ready-btn')?.addEventListener('click', () => {
+      this.callbacks.onSetReady(!myReady);
+    });
+
+    const chatLog = this.container.querySelector<HTMLElement>('#mp-chat-log');
+    if (chatLog) chatLog.scrollTop = chatLog.scrollHeight;
+
+    const chatInput = this.container.querySelector<HTMLInputElement>('#mp-chat-input');
+    const submitChat = () => {
+      const text = (chatInput?.value ?? this.chatDraft).trim();
+      if (!text) return;
+      this.chatDraft = '';
+      if (chatInput) chatInput.value = '';
+      this.callbacks.onSendChat(text);
+    };
+    chatInput?.addEventListener('input', () => {
+      this.chatDraft = chatInput.value.slice(0, 80);
+    });
+    chatInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitChat();
+      }
+    });
+    this.container.querySelector('#mp-chat-send')?.addEventListener('click', submitChat);
+    this.container.querySelectorAll<HTMLButtonElement>('[data-qchat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.qchat;
+        if (text) this.callbacks.onSendChat(text);
+      });
     });
 
     this.container.querySelector('#mp-leave-btn')?.addEventListener('click', () => {

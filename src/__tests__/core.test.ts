@@ -496,12 +496,12 @@ describe('Multiplayer Cops vs. Robbers', () => {
 
   it('balances Cop and Robber assignments for 2-6 players with unique road spawns', () => {
     const players: RoomPlayerInfo[] = [
-      { id: 'p1', name: 'Robert', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: true },
-      { id: 'p2', name: 'Verisor1', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false },
-      { id: 'p3', name: 'Verisor2', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'muscle_t2', robberVehicleId: 'street_racer', isHost: false },
-      { id: 'p4', name: 'Verisor3', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'hyper_t2', robberVehicleId: 'muscle_bandit', isHost: false },
-      { id: 'p5', name: 'Verisor4', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: false },
-      { id: 'p6', name: 'Verisor5', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false },
+      { id: 'p1', name: 'Robert', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: true, ready: true },
+      { id: 'p2', name: 'Verisor1', roleChoice: 'cop', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false, ready: true },
+      { id: 'p3', name: 'Verisor2', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'muscle_t2', robberVehicleId: 'street_racer', isHost: false, ready: true },
+      { id: 'p4', name: 'Verisor3', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'hyper_t2', robberVehicleId: 'muscle_bandit', isHost: false, ready: false },
+      { id: 'p5', name: 'Verisor4', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'patrol_t2', robberVehicleId: 'street_racer', isHost: false, ready: true },
+      { id: 'p6', name: 'Verisor5', roleChoice: 'auto', assignedRole: 'cop', copVehicleId: 'heavy_t2', robberVehicleId: 'muscle_bandit', isHost: false, ready: false },
     ];
     const spawns = buildCopsRobbersSpawns(players);
     expect(spawns.length).toBe(6);

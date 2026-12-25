@@ -2,6 +2,7 @@ import Peer, { type DataConnection } from 'peerjs';
 import {
   MAX_MULTIPLAYER_PLAYERS,
   buildCopsRobbersSpawns,
+  type ChatNetMessage,
   type CombatHitEvent,
   type GadgetNetEvent,
   type LobbyRoleChoice,
@@ -40,6 +41,7 @@ export interface MultiplayerCallbacks {
   onGadgetEvent: (event: GadgetNetEvent) => void;
   onMatchEnd: (result: MatchEndPayload) => void;
   onReturnLobby: () => void;
+  onChatMessage: (msg: ChatNetMessage) => void;
   onPeerLeft: (peerId: string) => void;
 }
 
@@ -54,6 +56,7 @@ export class MultiplayerClient {
   private roomStatus: 'lobby' | 'playing' = 'lobby';
   private config: RoomConfig = { durationSec: 120, lighting: 'day' };
   private players: RoomPlayerInfo[] = [];
+  private lastChatSentAt = 0;
 
   private readonly callbacks: MultiplayerCallbacks;
 
@@ -119,6 +122,7 @@ export class MultiplayerClient {
           copVehicleId: profile.copVehicleId,
           robberVehicleId: profile.robberVehicleId,
           isHost: true,
+          ready: true,
         },
       ];
       this.callbacks.onStatusChange(`Room ${code} live! Share code or link.`);
@@ -238,6 +242,45 @@ export class MultiplayerClient {
     this.broadcastLobbyState();
   }
 
+  setReady(ready: boolean): void {
+    if (!this.isConnected()) return;
+    if (this.isHostFlag) {
+      const me = this.players.find((p) => p.id === this.localId);
+      if (me) {
+        me.ready = ready;
+        this.broadcastLobbyState();
+      }
+    } else {
+      this.sendToHost({ type: 'set_ready', ready });
+    }
+  }
+
+  sendChat(rawText: string): boolean {
+    if (!this.isConnected()) return false;
+    const now = performance.now();
+    if (now - this.lastChatSentAt < 650) return false;
+    const clean = rawText.replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!clean) return false;
+    this.lastChatSentAt = now;
+
+    const me = this.players.find((p) => p.id === this.localId);
+    const msg: ChatNetMessage = {
+      senderId: this.localId,
+      senderName: me?.name ?? 'PLAYER',
+      role: me?.roleChoice ?? 'auto',
+      text: clean,
+      ts: Date.now(),
+    };
+    const packet: NetMessage = { type: 'chat', msg };
+    if (this.isHostFlag) {
+      this.broadcastFromHost(packet);
+      this.callbacks.onChatMessage(msg);
+    } else {
+      this.sendToHost(packet);
+    }
+    return true;
+  }
+
   startMatch(): void {
     if (!this.isHostFlag || this.players.length === 0) return;
     this.roomStatus = 'playing';
@@ -293,11 +336,12 @@ export class MultiplayerClient {
   returnToLobby(swapRoles = false): void {
     if (!this.isHostFlag) return;
     this.roomStatus = 'lobby';
-    if (swapRoles) {
-      for (const p of this.players) {
+    for (const p of this.players) {
+      if (swapRoles) {
         p.roleChoice = p.assignedRole === 'robber' ? 'cop' : 'robber';
         p.assignedRole = p.roleChoice;
       }
+      p.ready = p.isHost;
     }
     this.broadcastFromHost({ type: 'return_lobby', swapRoles });
     this.broadcastLobbyState();
@@ -390,6 +434,7 @@ export class MultiplayerClient {
           copVehicleId: msg.copVehicleId,
           robberVehicleId: msg.robberVehicleId,
           isHost: false,
+          ready: false,
         });
       }
       this.broadcastLobbyState();
@@ -399,8 +444,28 @@ export class MultiplayerClient {
         if (msg.roleChoice) p.roleChoice = msg.roleChoice;
         if (msg.copVehicleId) p.copVehicleId = msg.copVehicleId;
         if (msg.robberVehicleId) p.robberVehicleId = msg.robberVehicleId;
+        p.ready = false;
         this.broadcastLobbyState();
       }
+    } else if (msg.type === 'set_ready') {
+      const p = this.players.find((pl) => pl.id === conn.peer);
+      if (p) {
+        p.ready = Boolean(msg.ready);
+        this.broadcastLobbyState();
+      }
+    } else if (msg.type === 'chat') {
+      const sender = this.players.find((pl) => pl.id === conn.peer);
+      const cleanText = String(msg.msg?.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (!cleanText) return;
+      const safeChat: ChatNetMessage = {
+        senderId: conn.peer,
+        senderName: sender?.name ?? 'PLAYER',
+        role: sender?.roleChoice ?? 'auto',
+        text: cleanText,
+        ts: Date.now(),
+      };
+      this.callbacks.onChatMessage(safeChat);
+      this.broadcastFromHost({ type: 'chat', msg: safeChat });
     } else if (msg.type === 'player_state') {
       this.callbacks.onRemoteState(msg.state);
       this.broadcastFromHost(msg, conn.peer);
@@ -440,6 +505,8 @@ export class MultiplayerClient {
     } else if (msg.type === 'return_lobby') {
       this.roomStatus = 'lobby';
       this.callbacks.onReturnLobby();
+    } else if (msg.type === 'chat') {
+      this.callbacks.onChatMessage(msg.msg);
     }
   }
 }

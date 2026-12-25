@@ -16,6 +16,15 @@ export interface RoomPlayerInfo {
   copVehicleId: string;
   robberVehicleId: 'street_racer' | 'muscle_bandit';
   isHost: boolean;
+  ready: boolean;
+}
+
+export interface ChatNetMessage {
+  senderId: string;
+  senderName: string;
+  role: LobbyRoleChoice;
+  text: string;
+  ts: number;
 }
 
 export interface MatchSpawnAssignment {
@@ -119,6 +128,14 @@ export type NetMessage =
   | {
       type: 'return_lobby';
       swapRoles?: boolean;
+    }
+  | {
+      type: 'set_ready';
+      ready: boolean;
+    }
+  | {
+      type: 'chat';
+      msg: ChatNetMessage;
     };
 
 export const MAX_MULTIPLAYER_PLAYERS = 6;

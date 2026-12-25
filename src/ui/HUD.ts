@@ -130,10 +130,14 @@ export class HUD {
   private readonly touchBoostBtnEl: HTMLButtonElement;
   private readonly touchAbilityBtnEl: HTMLButtonElement;
   private readonly touchAbilityLblEl: HTMLElement;
+  private readonly mpChatFeedEl: HTMLElement;
+  private readonly mpQuickToggleBtnEl: HTMLButtonElement;
+  private readonly mpQuickBarEl: HTMLElement;
 
   private bannerTimer = 0;
   private takedownFlashTimer = 0;
   private radioCommTimer = 0;
+  private mpChatEntries: Array<{ el: HTMLElement; life: number }> = [];
 
   constructor(
     root: HTMLElement,
@@ -154,6 +158,7 @@ export class HUD {
     onTriggerAbility: () => void,
     onNextMission?: () => void,
     onSkipCutscene?: () => void,
+    onSendQuickChat?: (text: string) => void,
   ) {
     this.root = root;
     this.root.innerHTML = `
@@ -170,6 +175,7 @@ export class HUD {
           </div>
           <div class="radio-comm-text" id="hud-radio-text"></div>
         </div>
+        <div class="mp-chat-feed hidden" id="hud-mp-chat-feed"></div>
       </div>
 
       <div class="hud-top-center">
@@ -194,9 +200,16 @@ export class HUD {
           <div class="live-timer" id="hud-live-timer">00:00.00</div>
         </div>
         <div class="top-right-actions">
+          <button type="button" class="pill-btn hidden" id="hud-mp-chat-btn" title="Quick Chat">CHAT</button>
           <button type="button" class="pill-btn pill-mobile-only" id="hud-fs-btn" title="Fullscreen">⛶</button>
           <button type="button" class="pill-btn" id="hud-map-btn">MAP <kbd>M</kbd></button>
           <button type="button" class="pill-btn pill-highlight" id="hud-menu-btn">PAUSE <kbd>ESC</kbd></button>
+        </div>
+        <div class="mp-quick-bar hidden" id="hud-mp-quick-bar">
+          <button type="button" class="mp-quick-chip" data-igchat="HELP!">HELP!</button>
+          <button type="button" class="mp-quick-chip" data-igchat="PRINDEL!">PRINDEL!</button>
+          <button type="button" class="mp-quick-chip" data-igchat="SCAP!">SCAP!</button>
+          <button type="button" class="mp-quick-chip" data-igchat="GG!">GG!</button>
         </div>
       </div>
 
@@ -363,6 +376,24 @@ export class HUD {
     this.touchBoostBtnEl = this.root.querySelector('#touch-boost')!;
     this.touchAbilityBtnEl = this.root.querySelector('#touch-ability')!;
     this.touchAbilityLblEl = this.root.querySelector('#touch-ability-lbl')!;
+    this.mpChatFeedEl = this.root.querySelector('#hud-mp-chat-feed')!;
+    this.mpQuickToggleBtnEl = this.root.querySelector('#hud-mp-chat-btn')!;
+    this.mpQuickBarEl = this.root.querySelector('#hud-mp-quick-bar')!;
+
+    this.mpQuickToggleBtnEl.addEventListener('click', () => {
+      this.mpQuickBarEl.classList.toggle('hidden');
+    });
+    this.radioCommEl.addEventListener('click', () => {
+      this.radioCommEl.classList.add('hidden');
+      this.radioCommTimer = 0;
+    });
+    this.mpQuickBarEl.querySelectorAll<HTMLButtonElement>('[data-igchat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.igchat;
+        this.mpQuickBarEl.classList.add('hidden');
+        if (text) onSendQuickChat?.(text);
+      });
+    });
 
     this.modalRestartBtnEl.addEventListener('click', onRestart);
     this.root.querySelector('#hud-cutscene-skip')!.addEventListener('click', () => onSkipCutscene?.());
@@ -488,7 +519,8 @@ export class HUD {
     this.radioCallsignEl.textContent = callsign;
     this.radioTextEl.textContent = text;
     this.radioCommEl.classList.remove('hidden');
-    this.radioCommTimer = duration;
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    this.radioCommTimer = isCoarse ? Math.min(duration, 3.6) : duration;
   }
 
   setCutsceneBanner(card: { kicker: string; title: string; subtitle: string } | null): void {
@@ -531,9 +563,37 @@ export class HUD {
     this.root.classList.toggle('hud-menu-mode', active);
   }
 
+  pushMultiplayerChat(senderName: string, text: string, role: string): void {
+    const row = document.createElement('div');
+    row.className = 'mp-feed-row';
+    const nameSpan = document.createElement('strong');
+    nameSpan.className = role === 'robber' ? 'chat-robber' : role === 'cop' ? 'chat-cop' : '';
+    nameSpan.textContent = `${senderName}: `;
+    const textSpan = document.createElement('span');
+    textSpan.textContent = text;
+    row.append(nameSpan, textSpan);
+
+    this.mpChatFeedEl.appendChild(row);
+    this.mpChatFeedEl.classList.remove('hidden');
+    this.mpChatEntries.push({ el: row, life: 5.0 });
+    while (this.mpChatEntries.length > 4) {
+      const oldest = this.mpChatEntries.shift();
+      oldest?.el.remove();
+    }
+  }
+
+  clearMultiplayerChat(): void {
+    for (const item of this.mpChatEntries) item.el.remove();
+    this.mpChatEntries = [];
+    this.mpChatFeedEl.classList.add('hidden');
+    this.mpQuickBarEl.classList.add('hidden');
+  }
+
   update(snap: HudSnapshot, dt: number): void {
     const isPursuit = snap.mode === 'pursuit';
     const isMp = snap.mode === 'multiplayer';
+    this.mpQuickToggleBtnEl.classList.toggle('hidden', !isMp);
+    if (!isMp) this.mpQuickBarEl.classList.add('hidden');
     const showTargetPanel = isPursuit || isMp;
     this.suspectPanelEl.classList.toggle('hidden', !showTargetPanel);
     this.liveBadgeEl.textContent = isMp
@@ -571,10 +631,11 @@ export class HUD {
       }
 
       if (snap.extractionStatus) {
-        this.extractionPillEl.classList.remove('hidden');
+        this.extractionPillEl.classList.remove('hidden', 'is-bonus', 'bonus-done');
         this.extractionPillEl.textContent = snap.extractionStatus;
       } else if (snap.bonusLabel) {
         this.extractionPillEl.classList.remove('hidden');
+        this.extractionPillEl.classList.add('is-bonus');
         this.extractionPillEl.textContent = snap.bonusCompleted
           ? `✓ BONUS: ${snap.bonusLabel}`
           : `BONUS: ${snap.bonusLabel}`;
@@ -637,6 +698,19 @@ export class HUD {
       this.radioCommTimer -= dt;
       if (this.radioCommTimer <= 0) {
         this.radioCommEl.classList.add('hidden');
+      }
+    }
+
+    if (this.mpChatEntries.length > 0) {
+      for (let i = this.mpChatEntries.length - 1; i >= 0; i--) {
+        this.mpChatEntries[i].life -= dt;
+        if (this.mpChatEntries[i].life <= 0) {
+          this.mpChatEntries[i].el.remove();
+          this.mpChatEntries.splice(i, 1);
+        }
+      }
+      if (this.mpChatEntries.length === 0) {
+        this.mpChatFeedEl.classList.add('hidden');
       }
     }
 
